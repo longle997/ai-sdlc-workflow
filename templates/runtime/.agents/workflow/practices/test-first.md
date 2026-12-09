@@ -18,3 +18,6 @@ Select a public or observable test seam already supported by the project (unit, 
 For documentation, mechanical renames, configuration or behavior-preserving refactors use relevant pre/post, static or characterization checks rather than artificial failing tests. SQL/infra use safe existing migration/plan/contract seams where practical; never apply to production. If the suite, permissions or environment make RED impossible, record exactly why and propose a direct alternative. A missing test seam does not justify claiming PASS or delivering risky code unverified.
 
 Evidence per slice: AC/symptom | root and snapshot | check and exact command | RED result/reason or exception | GREEN result | broader checks | limitations. No invented test output. Reuse current evidence only when relevant code, dependencies and environment remain unchanged. Bug outcomes follow the fix-bug skill; a passing build is not a regression check.
+
+## Proof integrity (v2.4)
+Use [verification controls](../lifecycle/verification-controls.md) to capture frozen proof identity after meaningful RED (or baseline GREEN), verify unchanged checks/selection after fix, and escalate legitimate test corrections before weakening or replacing proof. No new test edit authority, no artificial RED for refactor.

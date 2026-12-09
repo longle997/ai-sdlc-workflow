@@ -15,7 +15,7 @@ Run only on explicit user invocation. Read the workflow home's `AGENTS.md` and t
 Read `../../workflow/development-tools.md` before investigation. Resolve a supplied issue through the selected approved tracker adapter, capture each Git baseline and choose approved index-assisted discovery for nontrivial code paths when the approved graph is usable. Verify actual source; use direct search when needed. Use only recorded capabilities; never install or expand access during a task. At Stop 2 use Git CLI or verified native equivalent and the configured provider adapter for separately approved delivery; at Stop 3 obtain approval for the exact issue tracker comment. Record actual evidence, not assumed tool success.
 
 ## Preventive engineering quality
-Before planning, use the [shared quality catalog](../../workflow/practices/engineering-quality/README.md) to select applicable stack-specific practices; identify component/module boundaries, contracts, state/data ownership, failure and security considerations, verification, and reuse where relevant. Pass exact selected references to builders and independent reviewers. No automatic architecture, library or dependency migration. Quick remains compact.
+Before planning, use the [project knowledge protocol](../../workflow/project-knowledge.md) to select applicable stack-specific practices; identify component/module boundaries, contracts, state/data ownership, failure and security considerations, verification, and reuse where relevant. Pass exact selected references to builders and independent reviewers. No automatic architecture, library or dependency migration. Quick remains compact.
 
 ## Invocation and level
 
@@ -40,3 +40,6 @@ Read exactly one of `references/quick.md`, `references/standard.md`, `references
 | AC-01 | <approved criterion> | <test command/result, inspected behavior or manual evidence> | PASS / FAIL / UNVERIFIED |
 
 A build passing alone does not establish feature behavior. If an AC cannot be tested in the current environment, label it unverified and provide a manual verification step.
+
+## Explicit PR feedback continuation (v2.4)
+Accept `resume <confirmed ID or folder>` with a separately stated request to inspect PR/MR feedback. Resolve only the ID/path, not the trailing request text. Reconcile the existing record and observed remote head; read [review and release](../../workflow/lifecycle/review-and-release.md). A completed/delivered task remains complete if merely reading feedback. If user asks for a repair, reopen only affected stages/slices after recording the change in the authorized journal, invalidate affected proof/review/delivery receipts for the new revision (retain history), and obtain fresh Stop 1 and affected Extended confirmations. No new writes from resume alone; Stop 2/3 and remote reply authority remain separate. If task authority or remote head cannot be confirmed, report blocker.

@@ -12,7 +12,7 @@ Run only on explicit user invocation. Read workflow-home `AGENTS.md` and the com
 
 ## Tool-enabled execution
 
-Read `../../workflow/development-tools.md` before investigation. Resolve a supplied issue through the selected approved tracker adapter, capture each Git baseline and choose approved index-assisted discovery for nontrivial code paths when the approved graph is usable. Verify actual source; use direct search when needed. Use only recorded capabilities; never install or expand access during a task. At Stop 2 use Git CLI and the configured GitHub/GitLab adapter for separately approved delivery; at Stop 3 obtain approval for the exact issue tracker comment. Record actual evidence, not assumed tool success.
+Read `../../workflow/development-tools.md` before investigation. Resolve a supplied issue through the selected approved tracker adapter, capture each Git baseline and choose approved index-assisted discovery for nontrivial code paths when the approved graph is usable. Verify actual source; use direct search when needed. Use only recorded capabilities; never install or expand access during a task. At Stop 2 use Git CLI and the configured provider adapter for separately approved delivery; at Stop 3 obtain approval for the exact issue tracker comment. Record actual evidence, not assumed tool success.
 
 #### 1. Establish the defect (read-only)
 
@@ -61,4 +61,4 @@ Delivery readiness / remaining risks:
 ```
 
 ## Targeted quality checks
-Use the [engineering quality catalog](../../workflow/practices/engineering-quality/README.md) only for relevant defect paths and repair verification. Identify applicable rule and actual causal evidence before proposing a change. Do not expand bug repair into a general architecture or style cleanup.
+Use the [project knowledge protocol](../../workflow/project-knowledge.md) only for relevant defect paths and repair verification. Identify applicable rule and actual causal evidence before proposing a change. Do not expand bug repair into a general architecture or style cleanup.

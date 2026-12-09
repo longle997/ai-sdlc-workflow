@@ -9,6 +9,8 @@
 - Proposed design and why it is the smallest complete approach:
 - Alternatives and trade-offs (if material):
 - Applicable engineering practice IDs / sources / rationale:
+- Authoritative inputs and exact applicable rule/skill/policy identities; concerns/owners:
+- Approved proof commands and expected output; frozen test/fixture scope and control assurance:
 - Component/module boundaries, state/data ownership and reuse:
 - Contracts, consumers, dependencies and compatibility:
 - Allowed roots/paths, excluded files and branch strategy:
@@ -51,3 +53,6 @@ Record approved action identity, actual result, commit/PR/MR links and status pe
 
 ### Monitoring observations (use existing journal entries)
 For material slice/worker transitions, include actual executor kind, role, observed dispatch/return status, safe observation reference and reconciliation outcome in the existing checkpoint/review entries. Model only when observed. No duplicated status ledger, secret logs, or change to the contract region.
+
+### Lifecycle evidence (existing journal)
+Record proof capture/verification identities and actual commands, scope drift classification and disposition, policy changes and affected revisions, review pass/severity and CI/remote review status when observed. Distinguish local readiness, PR creation, merge and deployment; no inferred production state. Incident feedback/eval candidate only when supplied/requested. Do not modify the contract region for journal-only entries.

@@ -60,3 +60,6 @@ If the issue tracker is approved and a relevant ticket exists, prepare a concise
 | Provider adapter | authorized PR/MR and CI reads | local delivery or manual PR/MR handoff per policy |
 
 For features, keep capability evidence in plan.md execution journal and state.json pointers; other workflows keep results in existing plan/task note/final report rather than separate mandatory logs. Report actual commands/tools, evidence and status; no credentials. Re-enter setup with approval for missing or changed tools. An enabled tool is not automatically authorized for every action.
+
+## Lifecycle adapter boundaries (v2.4)
+For explicit PR feedback/release preparation use [review and release](lifecycle/review-and-release.md) with selected provider read capability; new repair edits require fresh Stop 1, push fresh Stop 2, comments/resolution separate explicit authority. Stop 3 remains external issue update approval. No automatic CI trigger, deployment, production access or rollback. Use [maintenance feedback](lifecycle/maintenance-feedback.md) for supplied operational evidence only. Control and eval adapters follow setup approvals; no runtime installs.

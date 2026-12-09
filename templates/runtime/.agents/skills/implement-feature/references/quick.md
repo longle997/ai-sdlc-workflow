@@ -28,7 +28,7 @@ Apply development-tools.md A/B: retrieve explicitly supplied issue if approved; 
 
 ## Q2 — Compact implementation plan (Stop 1)
 
-**Quality inputs:** Apply selected records from the [engineering quality catalog](../../../workflow/practices/engineering-quality/README.md). Add practice IDs, actual code/stack rationale, relevant structural boundaries and verification to the plan; use proportionate detail. Reject unnecessary patterns/dependencies. No new scope without approval.
+**Quality inputs:** Apply selected records from the [project knowledge protocol](../../../workflow/project-knowledge.md). Add practice IDs, actual code/stack rationale, relevant structural boundaries and verification to the plan; use proportionate detail. Reject unnecessary patterns/dependencies. No new scope without approval.
 
 **Objective:** secure permission for a small complete change, with verification decided before edits.
 
@@ -97,3 +97,6 @@ Persist final AC evidence, review, delivery decisions and next action in the jou
 
 ## Visible execution progress
 Follow the shared [monitoring protocol](../../../workflow/execution-monitoring.md) for Q1–Q4, including the actual executor and slice/worker status. Persist the fine-grained progress at authorized task-record checkpoints; do not change the approved plan contract or advance a gate merely to update status. Combine adjacent brief events without hiding approval or delegation boundaries.
+
+## Lifecycle quality overlay (v2.4)
+The [shared lifecycle selector](../../../workflow/lifecycle/README.md) applies within the existing stage IDs and gates: before intent/spec, resolve artifact authority, policy and owners; before plan approval include exact policy basis, proof commands and test protection; during each approved slice capture proof identity and reconcile actual diff; before review verify proof integrity and material drift disposition; before Stop 2 report local and remote/release status separately. Record in existing task artifacts only. No new mandatory tools or approvals except owner decisions required by actual policy and fresh approval for material scope changes.

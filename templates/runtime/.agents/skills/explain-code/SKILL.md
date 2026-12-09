@@ -32,3 +32,9 @@ Paths are relative to this canonical SKILL.md, not a native wrapper. Read the fo
 - Validate references and consistency of example, diagram and source; return the answer in chat, with limitations and key files as appropriate. Do not claim runtime behavior, rendering or tool use without evidence.
 
 Stop when the requested understanding is supported by enough source evidence; do not turn a focused question into a full repository wiki. No persistent artifacts by default. If the user requests a visual file or documentation separately, agree on output path/format and safe tooling first; never treat an upstream skill's file-writing instructions as implicit permission.
+
+## Lifecycle boundary (v2.4)
+When explaining a task or policy, distinguish authoritative source from a working copy and state from actual evidence. Read only authorized local source/records; do not load the shared implementation lifecycle, run control/eval tools, contact incident/CI systems or write policy/task files. Existing read-only restrictions prevail.
+
+## Project knowledge (v2.5)
+Use [project knowledge](../../workflow/project-knowledge.md) for relevant project-owned technical references; load only matching local guidance. No runtime retrieval or writes to knowledge. Preserve this skill’s existing read-only or approved browser/write boundaries.

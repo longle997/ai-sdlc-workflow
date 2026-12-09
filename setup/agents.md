@@ -103,3 +103,6 @@ Do not add unsupported tool names, model names or sandbox fields. Test native re
 
 ## Worker progress return contract
 For actual delegated work, return role and assigned root/slice, last completed meaningful activity, actual changed files or findings, check commands/results, evidence references, blockers and next action. Report worker/model identity only if observed. Native dispatch and independence are verified by main, not by self-reported role. Do not write canonical feature state; main owns monitoring and state checkpoints. No new worker is required for monitoring.
+
+## Project knowledge handoff (v2.5)
+For technical implementation and review, the main agent provides selected project-owned reference IDs/paths/versions from the generated index. Builders and reviewers consult [runtime resolver](../templates/runtime/.agents/workflow/project-knowledge.md) as applicable in the installed workflow home. No runtime downloads or automatic knowledge updates; report missing required guidance.

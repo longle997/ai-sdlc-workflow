@@ -89,7 +89,7 @@ Persist spec.md and state before showing the full specification revision and ask
 
 ## E3 — Architecture and implementation plan: HOW (Stop 1)
 
-**Quality inputs:** Apply selected records from the [engineering quality catalog](../../../workflow/practices/engineering-quality/README.md). Add practice IDs, actual code/stack rationale, relevant structural boundaries and verification to the plan; use proportionate detail. Reject unnecessary patterns/dependencies. No new scope without approval.
+**Quality inputs:** Apply selected records from the [project knowledge protocol](../../../workflow/project-knowledge.md). Add practice IDs, actual code/stack rationale, relevant structural boundaries and verification to the plan; use proportionate detail. Reject unnecessary patterns/dependencies. No new scope without approval.
 
 **Objective:** translate confirmed behavior into the smallest complete safe architecture and an executable, scoped plan with clear verification and dependency ownership.
 
@@ -215,3 +215,6 @@ Use the task templates as the authoritative document format; adapt these stage o
 
 ## Visible execution progress
 Follow the shared [monitoring protocol](../../../workflow/execution-monitoring.md) for E0–E6, including the actual executor and slice/worker status. Persist the fine-grained progress at authorized task-record checkpoints; do not change the approved plan contract or advance a gate merely to update status. Combine adjacent brief events without hiding approval or delegation boundaries.
+
+## Lifecycle quality overlay (v2.4)
+The [shared lifecycle selector](../../../workflow/lifecycle/README.md) applies within the existing stage IDs and gates: before intent/spec, resolve artifact authority, policy and owners; before plan approval include exact policy basis, proof commands and test protection; during each approved slice capture proof identity and reconcile actual diff; before review verify proof integrity and material drift disposition; before Stop 2 report local and remote/release status separately. Record in existing task artifacts only. No new mandatory tools or approvals except owner decisions required by actual policy and fresh approval for material scope changes.

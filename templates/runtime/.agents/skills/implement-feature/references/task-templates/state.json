@@ -100,5 +100,14 @@
     },
     "active_workers": [],
     "latest_evidence_ids": []
+  },
+  "lifecycle": {
+    "authority_refs": [],
+    "policy_refs": [],
+    "proof_evidence_ids": [],
+    "drift_evidence_ids": [],
+    "control_evidence_ids": [],
+    "remote_review_status": null,
+    "release_status": null
   }
 }

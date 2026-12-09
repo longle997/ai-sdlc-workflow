@@ -2,6 +2,8 @@
 
 - Revision: 1
 - Request source: <ticket/description and relevant reference>
+- Authoritative intent/requirements source, record ID, revision and originator/owner (observed or UNKNOWN):
+- Copy/link and record commit policy:
 - Problem / current experience: <observed facts and source evidence>
 - Users / stakeholders: <who needs this and why>
 - Desired outcome and success signals: <observable business value>
