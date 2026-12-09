@@ -4,6 +4,10 @@ description: Audit code quality, component/module organization and architecture 
 ---
 # Refactor code
 
+## Execution monitoring (required)
+
+Read [execution-monitoring.md](../../workflow/execution-monitoring.md) at invocation. Announce actual stage, mode and executor; report meaningful stage transitions, real worker dispatch/return, evidence, blockers, approval waits and final outcome using its stage map. This does not change this skill’s scope, read/write permissions, delegation rules or gates. No invented worker/model or live telemetry. If required reference is missing, disclose the setup defect and use only the workflow’s permitted bounded actions; do not claim full compliance.
+
 Run only on explicit invocation. Default mode is `audit`; accept `audit` or `apply` as optional first word followed by scope/objective. `apply` requests a proposal followed by implementation only after Stop 1; it is not pre-approval. Audit stops with recommendations, even if user asks to continue a previous audit: establish current snapshot and obtain approval before editing. With no scope, inventory included roots and propose a bounded audit of them; never access excluded roots. Ask only material unresolved questions. Read workflow-home and target-root AGENTS.md and applicable rules; read [shared workflow](../../workflow/shared.md) and [development tools](../../workflow/development-tools.md). Missing required instructions block affected work. Preserve dirty work. Reference-only roots may be inspected but never edited.
 
 ## R0 — Scope and baseline

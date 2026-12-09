@@ -14,12 +14,15 @@ project-be/
     roles/ui.md                       # shared roles for other included roots
     roles/ui-code-reviewer.md
     workflow/shared.md                # shared quality, delivery, continuation
+    workflow/execution-monitoring.md  # shared visible execution progress
     workflow/development-tools.md     # runtime capability-based tool procedures
     workflow/practices/               # five SDLC references plus engineering-quality catalog
     skills/implement-feature/SKILL.md
     skills/implement-feature/references/quick.md
     skills/implement-feature/references/standard.md
     skills/implement-feature/references/extended.md
+    skills/implement-feature/references/task-record.md
+    skills/implement-feature/references/task-templates/ # three Markdown + state.json
     skills/fix-bug/SKILL.md
     skills/explain-code/SKILL.md
     skills/explain-code/references/  # six canonical explanation references
@@ -36,7 +39,12 @@ project-be/
   .claude/skills/                     # thin entries when required
   .codex/agents/                      # only if Codex custom agents supported
   CLAUDE.md                           # optional compatibility import
-  docs/development/                   # task notes as needed
+  docs/development/                   # example approved task parent
+    APP-101/                          # created at runtime, after confirmation
+      intent.md
+      spec.md
+      plan.md
+      state.json
 project-fe/
   AGENTS.md                           # FE standing rules and path to home
   .agents/rules/architecture.md        # FE conventions, not BE conventions
@@ -56,7 +64,7 @@ Keep universal working constraints and important local rules directly in `AGENTS
 # Project guidance
 
 ## Project setup
-- Setup guide version: 1.9
+- Setup guide version: 2.2
 - Repository/root alias: <alias>
 - Technical areas and paths: <area -> path>
 - Workflow home: <root alias and path>
@@ -75,7 +83,8 @@ Keep universal working constraints and important local rules directly in `AGENTS
 - Issue source: <selected tracker or manual, approved site/project, adapter, verified read and comment policy, fallback>
 - Git and provider: <per-root actual remote/host/project, branch policy, selected CLI/native/MCP/API adapter, read readiness, commit/push/review policy, manual fallback; no credentials>
 - UI enhancement (if enabled): <FE root, approved browser adapter and vendor skill path if applicable, exact safe startup/check commands and cwd, allowed local origins, test account/data policy, local ignored evidence path, capability status; no secrets>
-- Task notes: <approved path and commit policy>
+- Feature task records: <one approved parent in workflow home; record commit policy; exact task folder and write grant confirmed per invocation>
+- Other workflow notes: <approved path and commit policy>
 - Canonical roles: <workflow-home root>/.agents/roles/
 - Existing and canonical rules/skills: <root-relative paths>
 - Host discovery/invocation: <confirmed per host>
@@ -98,7 +107,7 @@ For each root, add confirmed project conventions and require reading applicable 
 
 ## Skills and runtime content
 
-Copy the approved contents of the package's `templates/runtime/.agents/` tree into the approved workflow home, retaining structure: always four core daily skills, shared.md, development-tools.md and all practices; include the complete enhance-ui directory only when enabled for writable FE. Reconcile existing installations rather than deleting disabled skills without approval. Follow [tools.md](tools.md) for official browser skill installation, separate from kit templates. Copy the complete `.agents/workflow/practices/` tree (five SDLC references and engineering-quality catalog including all nine domains and selector) along with shared.md; do not omit them or duplicate into host folders. The common implementation workflow reference is shared by feature, bug, refactor and enabled UI enhancement skills. Explain-code has its own strictly read-only procedure and does not load the implementation/delivery reference. Copy its entire directory including six references; do not duplicate references into host wrappers. Mode selection loads exactly one of simple.md/technical.md. Public-skill methods are already adapted locally; optional upstream references must follow tools.md and are not required for discovery. Feature SKILL.md loads exactly one level reference; no duplicated level instructions. Core daily skill names are `implement-feature`, `fix-bug`, `explain-code` and `refactor-code`; optional fifth is `enhance-ui` for approved writable FE; manual invocation only, with host-specific policy where supported. Use the `run-tests` example in [agents.md](agents.md) only when tests are configured. Technical skills should be short, area-specific and created only for actual repeatable work. Use unique names (e.g. `be-run-tests`, `ui-run-tests`). A technical skill need not be globally discoverable: a worker can explicitly read the canonical file under its assigned root. Never rely on automatic discovery across Git roots.
+Copy the approved contents of the package's `templates/runtime/.agents/` tree into the approved workflow home, retaining structure: always four core daily skills, shared.md, development-tools.md, execution-monitoring.md and all practices; include the complete enhance-ui directory only when enabled for writable FE. Reconcile existing installations rather than deleting disabled skills without approval. Follow [tools.md](tools.md) for official browser skill installation, separate from kit templates. Copy the complete `.agents/workflow/practices/` tree (five SDLC references and engineering-quality catalog including all nine domains and selector) along with shared.md; do not omit them or duplicate into host folders. The common implementation workflow reference is shared by feature, bug, refactor and enabled UI enhancement skills. Explain-code has its own strictly read-only procedure and does not load the implementation/delivery reference. Copy its entire directory including six references; do not duplicate references into host wrappers. Mode selection loads exactly one of simple.md/technical.md. Public-skill methods are already adapted locally; optional upstream references must follow tools.md and are not required for discovery. Feature SKILL.md loads task-record.md and exactly one level reference; copy all nested task templates including state.json. No duplicated level instructions. Do not create task folders during setup. Core daily skill names are `implement-feature`, `fix-bug`, `explain-code` and `refactor-code`; optional fifth is `enhance-ui` for approved writable FE; manual invocation only, with host-specific policy where supported. Use the `run-tests` example in [agents.md](agents.md) only when tests are configured. Technical skills should be short, area-specific and created only for actual repeatable work. Use unique names (e.g. `be-run-tests`, `ui-run-tests`). A technical skill need not be globally discoverable: a worker can explicitly read the canonical file under its assigned root. Never rely on automatic discovery across Git roots.
 
 ### Discovery strategy (per host, per skill)
 
@@ -130,3 +139,6 @@ Store full role bodies once in home `.agents/roles/<name>.md`. Each host's nativ
 Modify canonical rules, skills, common workflow guidance, engineering practices or roles once. Preserve the practice routing and mandatory quality gates when customizing. Re-run discovery and reference checks for selected hosts after changes, and validate discovery metadata if names/descriptions changed. Native entries own only discovery and permissions/model metadata. Do not change shared behavioral instructions as part of normal feature or bug work. Propose policy changes for developer approval. No external framework or synchronization service.
 
 Any selected code-discovery/vendor skill follows [tools.md](tools.md) and uses one canonical approved location. Runtime development-tools.md restricts access to approved scope and privacy/cache policy regardless of vendor instructions. Tool records do not grant permissions; main agent owns delivery; workers receive least-privilege access.
+
+## Execution monitoring
+Install exactly one canonical `workflow/execution-monitoring.md` in the workflow home. All enabled daily skill entries explicitly read it, including read-only explain-code (without shared implementation gates). Do not duplicate bodies in wrappers or add always-on agent instructions. Feature templates include the additive monitoring projection in the existing state.json; retain old records and reconcile on authorized resume. Record host limitations in setup acceptance, not as guessed telemetry.

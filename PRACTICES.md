@@ -37,3 +37,6 @@ The five existing practice bodies are unchanged. The optional enhance-ui workflo
 
 ## v2.1 — shared technical quality knowledge
 The [engineering quality selector](templates/runtime/.agents/workflow/practices/engineering-quality/README.md) provides 55 original practice records across nine domains, selected by stack and risk. Unlike the five SDLC process practices, these guide concrete technical design, audit and independent review. They are sourced guidance, not universal rules; validate actual versions and applicability. Feature planning uses the same catalog as refactoring, and bug repair uses only relevant entries. No new mandatory dependencies.
+
+## v2.2 feature persistence
+The four-file feature record is an original adaptation of Pirates SDLC's stage-artifact, state and approval/resume mechanism; see [task-record.md](templates/runtime/.agents/skills/implement-feature/references/task-record.md). All our feature levels persist records; other workflows retain their prior note policy. No upstream runtime or state schema imported.

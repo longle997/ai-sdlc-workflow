@@ -62,3 +62,9 @@ Register one native entry for `refactor-code` using the same canonical discovery
 
 ## v2.1 quality reference discovery
 Verify the host can explicitly read the canonical `workflow/practices/engineering-quality/README.md` and selected nested domain references from the approved workflow home. Do not create new discoverable skills for catalog files or duplicate their bodies. Reconcile upgrades at Stop 0.
+
+## Feature task-record discovery (v2.2)
+The native entry must resolve the canonical implement-feature directory including `references/task-record.md` and `references/task-templates/` (intent.md, spec.md, plan.md, state.json). Verify `implement-feature resume <task-id-or-folder>` with the host-native invocation in an approved fixture. Do not duplicate task records in native skill folders. Confirm actual local write capability for the approved task-record parent, independent of source-edit scope. Follow setup/validation.md; no task creation during setup.
+
+## Execution monitoring (v2.3)
+Ensure every enabled skill can read the single workflow-home `.agents/workflow/execution-monitoring.md` explicitly. Use this host’s verified visible progress and actual native dispatch metadata when exposed; otherwise concise chat events and UNKNOWN for unavailable live status/model. No wrapper duplication, extra agents or new dependency. Do not imply terminal commands or role files are native sub-agents. Verify in approved disposable fixtures per setup validation; report untested streaming, worker visibility and dispatch support.

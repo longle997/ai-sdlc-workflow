@@ -100,3 +100,6 @@ Return actual evidence and a concise result to the main agent.
 ```
 
 Do not add unsupported tool names, model names or sandbox fields. Test native restrictions rather than relying on prompt-only constraints. Model choices are host-specific: preserve inheritance when supported; prefer a confirmed lower-cost capable support model; report any actual fallback or unknown model. Never force a provider/model unavailable on the host.
+
+## Worker progress return contract
+For actual delegated work, return role and assigned root/slice, last completed meaningful activity, actual changed files or findings, check commands/results, evidence references, blockers and next action. Report worker/model identity only if observed. Native dispatch and independence are verified by main, not by self-reported role. Do not write canonical feature state; main owns monitoring and state checkpoints. No new worker is required for monitoring.

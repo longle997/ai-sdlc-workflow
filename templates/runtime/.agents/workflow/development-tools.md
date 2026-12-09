@@ -59,4 +59,4 @@ If the issue tracker is approved and a relevant ticket exists, prepare a concise
 | Selected issue adapter | explicit supplied ticket on approved site | developer-supplied requirements; report read/write unavailable |
 | Provider adapter | authorized PR/MR and CI reads | local delivery or manual PR/MR handoff per policy |
 
-Keep capability results in existing plan/task note/final report rather than separate mandatory logs. Report actual commands/tools, evidence and status; no credentials. Re-enter setup with approval for missing or changed tools. An enabled tool is not automatically authorized for every action.
+For features, keep capability evidence in plan.md execution journal and state.json pointers; other workflows keep results in existing plan/task note/final report rather than separate mandatory logs. Report actual commands/tools, evidence and status; no credentials. Re-enter setup with approval for missing or changed tools. An enabled tool is not automatically authorized for every action.

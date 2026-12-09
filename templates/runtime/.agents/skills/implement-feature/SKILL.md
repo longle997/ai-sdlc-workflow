@@ -4,7 +4,11 @@ description: Implement an approved feature using quick, standard or extended wor
 ---
 # Implement feature
 
-Run only on explicit user invocation. Read the workflow home's `AGENTS.md` and the complete shared reference at `../../workflow/shared.md` relative to this canonical skill directory before planning. If inaccessible, stop and report the blocker. Apply all shared requirements and approvals; never bypass them based on the selected level. If resuming, load the existing task note and validate approvals and current evidence before continuing.
+## Execution monitoring (required)
+
+Read [execution-monitoring.md](../../workflow/execution-monitoring.md) at invocation. Announce actual stage, mode and executor; report meaningful stage transitions, real worker dispatch/return, evidence, blockers, approval waits and final outcome using its stage map. This does not change this skill’s scope, read/write permissions, delegation rules or gates. No invented worker/model or live telemetry. If required reference is missing, disclose the setup defect and use only the workflow’s permitted bounded actions; do not claim full compliance.
+
+Run only on explicit user invocation. Read the workflow home's `AGENTS.md` and the complete shared reference at `../../workflow/shared.md` relative to this canonical skill directory before planning. If inaccessible, stop and report the blocker. Apply all shared requirements and approvals; never bypass them based on the selected level. Read [task-record.md](references/task-record.md) before creating or resuming any feature. It is the sole feature persistence protocol; all levels require one confirmed task folder with intent.md, spec.md, plan.md and state.json before Stop 1. Record-write approval is separate from source-edit approval.
 
 ## Tool-enabled execution
 
@@ -15,7 +19,7 @@ Before planning, use the [shared quality catalog](../../workflow/practices/engin
 
 ## Invocation and level
 
-Interpret an optional first word `quick`, `standard` or `extended` (`extends` aliases `extended`). If omitted, use `standard`. The remaining text is the request. Treat unknown options as clarification, not a different workflow. A ticket ID is input, not implicit delivery authorization.
+If the first word is `resume`, resolve the supplied confirmed task ID or task-folder path using task-record.md; restore the recorded effective level and reconcile live evidence before loading its reference. Otherwise, interpret an optional first word `quick`, `standard` or `extended` (`extends` aliases `extended`). If omitted, use `standard`. The remaining text is the request. Treat unknown options as clarification, not a different workflow. A ticket ID is input, not implicit delivery authorization.
 
 | Level | Use when | Planning and approvals |
 |---|---|---|
@@ -27,7 +31,7 @@ State requested level, effective level and reason at the start. If the requested
 
 ## Load selected level
 
-Read exactly one of `references/quick.md`, `references/standard.md`, `references/extended.md` relative to this canonical skill directory. Do not load unrelated level files. Use the shared procedure for all levels; if risk requires escalation, ask first and load the approved level. Execute the selected reference stage by stage: load each required practice before its activity, produce its required output and check its exit criteria. Do not advance past an unmet gate or unresolved material decision. Keep outputs proportional to the selected level; do not reproduce the practice documents in chat. Confirm permission to persist notes before writing them. Extended requires a durable note; if unavailable, pause and obtain an approved location before proceeding.
+Read exactly one of `references/quick.md`, `references/standard.md`, `references/extended.md` relative to this canonical skill directory. Do not load unrelated level files. Use the shared procedure for all levels; if risk requires escalation, ask first and load the approved level. Execute the selected reference stage by stage: load each required practice before its activity, produce its required output and check its exit criteria. Do not advance past an unmet gate or unresolved material decision. Keep outputs proportional to the selected level; do not reproduce the practice documents in chat. Use task-record.md and its templates to persist each stage and checkpoint. No implementation without the authorized durable four-file record and current Stop 1 approval. If persistence is unavailable, pause and report the blocker. A plan-only request without record-write permission may return a chat draft, but cannot advance to implementation.
 
 ## Feature verification summary
 

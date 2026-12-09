@@ -2,7 +2,7 @@
 
 ## Operating contract
 
-Use only for a clearly understood, low-risk change that follows an existing pattern. Keep the plan and evidence compact, not the engineering standards. The main agent owns the whole task. Read `../../../workflow/shared.md` and the applicable practice references before their activities; their safety, testing, review, and delivery rules remain mandatory. Do not load Standard or Extended unless the developer approves escalation. No note by default; if continuity becomes necessary, obtain permission for the agreed note location.
+Use only for a clearly understood, low-risk change that follows an existing pattern. Keep the plan and evidence compact, not the engineering standards. The main agent owns the whole task. Read `../../../workflow/shared.md` and the applicable practice references before their activities; their safety, testing, review, and delivery rules remain mandatory. Do not load Standard or Extended unless the developer approves escalation. Apply [task-record.md](task-record.md): confirm task folder and record-write grant, maintain the four canonical files, keep documents compact and update state at every required checkpoint.
 
 Throughout: distinguish observed facts, inferred behavior and unknowns. Cite real repository aliases, paths and symbols when describing the implementation. Never claim that a stage completed merely because instructions were read.
 
@@ -20,7 +20,9 @@ Apply development-tools.md A/B: retrieve explicitly supplied issue if approved; 
 - Apply compact Example Mapping: identify accepted behavior rules, a representative example and any meaningful failure/boundary case. Do not add an AC for every input example. Use existing requirements as evidence; do not invent new business decisions.
 - Ask only questions whose answers materially change behavior, scope, risk or verification. If the request is a defect rather than new behavior, propose `fix-bug`. If shared contracts, data migrations, authorization, rollout compatibility or unclear behavior create substantial risk, propose Standard/Extended instead and wait; do not silently continue as Quick.
 
-**Output (chat):** current → desired behavior, relevant code and test references, affected scope, material assumptions/questions, and why Quick fits.
+**Persist:** initialize state.json immediately when the folder is confirmed, and write intent.md during Q1; record unresolved decisions and the actual baseline.
+
+**Output (chat and intent.md):** current → desired behavior, relevant code and test references, affected scope, material assumptions/questions, and why Quick fits.
 
 **Exit:** the behavior is clear, the scope is bounded, and no material decision remains unresolved. Otherwise stop at the relevant question or escalation proposal.
 
@@ -34,7 +36,7 @@ Apply development-tools.md A/B: retrieve explicitly supplied issue if approved; 
 
 **Do:** choose the simplest local pattern that satisfies the whole requirement; include necessary validation and affected consumers. Do not add speculative abstractions, dependencies, configuration or unrelated cleanup. Define a test-first seam or a precise alternative for non-testable/mechanical changes. Decide whether a bounded specialist builder is worthwhile; keep small investigations inline, never substitute self-review for independent review. Record exact target root and paths (mark uncertain paths as such, resolve before edits), branch strategy and safe checks.
 
-**Required output — one compact plan:**
+**Required output — compact spec.md and plan.md:** use the templates in task-record.md. Keep ACs canonical in spec.md, reference IDs from plan.md; the following is an outline for the combined chat summary, not an extra file:
 
 ```markdown
 ### Quick plan — <task / revision>
@@ -49,7 +51,7 @@ Apply development-tools.md A/B: retrieve explicitly supplied issue if approved; 
 - Delegation / independent review: ...
 ```
 
-Add ACs as necessary, not to meet a quota. Do not promise checks that are not configured. Present the exact plan and ask for Stop 1 approval; wait for explicit confirmation. No test edits, source edits, branch creation, staging or delivery before applicable authority. If the plan changes materially, return to the affected approval.
+Add ACs as necessary, not to meet a quota. Do not promise checks that are not configured. Persist all three current document revisions and state.json before the gate. Present the exact intent, spec and plan contract and ask for combined Stop 1 approval; wait for explicit confirmation. No test edits, source edits, branch creation, staging or delivery before applicable authority. If the plan changes materially, return to the affected approval.
 
 **Exit:** approved scope, accepted ACs and checks are sufficient and feasible; permissions and limitations are understood. A required check that cannot run remains a delivery limitation, not a pass.
 
@@ -64,6 +66,8 @@ Add ACs as necessary, not to meet a quota. Do not promise checks that are not co
 2. Where authorized and appropriate, create/update the observable test first, run it, and record its actual failure for the intended reason (RED). A passing characterization test or broken environment is not RED. Otherwise record why test-first is unsuitable and the alternative verification.
 3. Implement the minimum complete behavior. Rerun the same test (GREEN); refactor only if needed and rerun affected checks. Do not weaken tests, remove safeguards or broaden scope to fix unrelated failures.
 4. Inspect the resulting diff for scope, unrelated formatting, public contract effects and test coverage; run configured targeted checks. Reuse fresh evidence rather than repeating unchanged tests. If a worker was used, reconcile its real diff/results; a worker report is not itself proof.
+
+**Persist:** checkpoint the slice and actual evidence in the plan journal and state before/after implementation and verification.
 
 **Output:** changed files and purpose, AC-to-test mapping, actual commands/results, RED/GREEN or exception, limitations and any contract impact.
 
@@ -87,4 +91,9 @@ Apply development-tools.md D/E: propose per-root Git and provider actions, verif
 
 Also report per-root change scope, RED/GREEN or exception, required check status (PASS/FAIL/NOT RUN/NOT APPLICABLE/UNVERIFIED), independent reviewer findings and snapshot freshness, security/docs impact, remaining limitations, and proposed delivery actions. Use READY FOR APPROVAL only when shared readiness conditions hold; otherwise report BLOCKED or NOT VERIFIED with next action.
 
+Persist final AC evidence, review, delivery decisions and next action in the journal and state at each gate and after authorized actions.
+
 **Exit:** no unresolved material findings, all required evidence and review current for readiness, or an honest blocked handoff. Wait at Stop 2 for exact delivery authority; Stop 3 for any external issue update. Never merge or deploy. If no delivery is requested, leave changes local.
+
+## Visible execution progress
+Follow the shared [monitoring protocol](../../../workflow/execution-monitoring.md) for Q1–Q4, including the actual executor and slice/worker status. Persist the fine-grained progress at authorized task-record checkpoints; do not change the approved plan contract or advance a gate merely to update status. Combine adjacent brief events without hiding approval or delegation boundaries.

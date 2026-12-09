@@ -4,6 +4,10 @@ description: Diagnose an existing behavior defect, apply the smallest justified 
 ---
 # Fix bug
 
+## Execution monitoring (required)
+
+Read [execution-monitoring.md](../../workflow/execution-monitoring.md) at invocation. Announce actual stage, mode and executor; report meaningful stage transitions, real worker dispatch/return, evidence, blockers, approval waits and final outcome using its stage map. This does not change this skill’s scope, read/write permissions, delegation rules or gates. No invented worker/model or live telemetry. If required reference is missing, disclose the setup defect and use only the workflow’s permitted bounded actions; do not claim full compliance.
+
 Run only on explicit user invocation. Read workflow-home `AGENTS.md` and the complete shared reference at `../../workflow/shared.md` relative to this canonical skill directory. If inaccessible, stop and report the blocker. Apply every relevant shared approval, review, verification and delivery rule. If resuming, validate note approvals and current evidence before continuing. Do not add another execution mode; diagnosis depth follows the actual risk.
 
 ## Tool-enabled execution

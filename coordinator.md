@@ -1,6 +1,6 @@
 # AI Agent Workflow — Setup Coordinator
 
-Version 1.9 | New projects | Copilot · Cursor · Claude Code · Codex
+Version 2.3 | New projects | Copilot · Cursor · Claude Code · Codex
 
 This is the internal setup procedure invoked by the public [README.md](README.md). It is a setup guide, not a runtime agent, skill, plugin or service. Do not install it into the project's always-on context. Keep this folder intact while setting up. The selected coding assistant remains the main agent during daily development.
 
@@ -28,7 +28,7 @@ Read [setup/tools.md](setup/tools.md), [setup/shared-configuration.md](setup/sha
 - Per root: stack, architecture and approved company rules/skills; exact build, lint, test and validation commands; safe local environment and test policy (including whether new tests are allowed).
 - Agent roster: one builder and independent reviewer per writable area; test runner, docs-sync and security-reviewer only where enabled. Who handles missing capabilities? Confirm FE alias (`ui` by default, or `fe` consistently).
 - Model policy per selected host: default/inherit for builders where supported; preferred available model for supporting roles. Never assume Sonnet is available in Codex. Respect organization policy; request approval for material fallback.
-- Delivery per root: confirm actual source-control interface, remote provider/host/project (or local only), base branch, branch naming, commit/push/review policy and notes location. Ask which issue tracker and collaboration adapter the developer already uses, or whether manual handoff is preferred. No product defaults.
+- Delivery per root: confirm actual source-control interface, remote provider/host/project (or local only), base branch, branch naming, commit/push/review policy and feature task-record parent and record commit policy, plus other-workflow notes location. Ask which issue tracker and collaboration adapter the developer already uses, or whether manual handoff is preferred. No product defaults.
 - Tool plan: follow tools.md capability catalog and generic profile; inspect first and ask which tools the developer uses or wants to enable, including native, CLI, MCP, internal, manual or disabled options. Resolve exact official/approved installation and configuration per host/environment/root. For writable FE offer enhance-ui and confirm chosen browser adapter, startup/origins, test data, artifact path and screenshot viewing. Do not install yet.
 - Refactoring: confirm supported language/framework targets, project conventions, approved reference sources, optional read-only analyzer capabilities, and characterization-test policy. No product is required; record limitations and read-only audit scope.
 - Code explanation: confirm any approved source-discovery adapter supports strictly read-only local queries (including no cache/log writes); otherwise use direct source. Optional local renderer and upstream reference-only skills follow the same generic profile. Bundled practices need no extra installation.
@@ -50,7 +50,7 @@ Show a concise proposal containing:
 | UI enhancement | enabled/disabled, FE scope, browser adapter, local startup/auth/data/evidence plan |
 | Refactoring | full canonical skill and six references; audit scope, approved guidance/analyzers, verification policy |
 | Code explanation | canonical six references, approved read-only discovery capability or source fallback, optional renderer/reference-only skill plan |
-| Delivery / notes | per-root policy and one notes location |
+| Delivery / notes | per-root delivery policy, one feature task-record parent and other-workflow notes location |
 | File changes | create, retain, approved diffs; existing customizations |
 | Limitations | missing roots, discovery/dispatch, test environment |
 
@@ -100,3 +100,9 @@ Install the complete refactor-code directory including both organization referen
 
 ## Engineering quality library (v2.1)
 Copy the complete [engineering quality catalog](templates/runtime/.agents/workflow/practices/engineering-quality/README.md) with its nine domains as part of the canonical runtime tree. Do not make external tool/skill installation mandatory. During setup record supported languages/frameworks/versions and approved policy/source access, using existing generic tool profiles. On upgrade reconcile shared workflow, feature/bug/refactor routing and the catalog at Stop 0; preserve local customizations and existing gates. Verify all selected hosts can read nested references.
+
+## Feature task persistence (v2.2)
+During setup, ask for the feature record parent relative to the single workflow-home root (suggest `docs/development/` only if no existing convention) and whether record files are local-only or eligible for explicitly approved delivery. Record in home AGENTS.md; verify containment/access and commit policy without creating task folders at setup. Install the complete feature skill directory, including task-record.md and all four nested templates (including JSON), not just Markdown files. At runtime each task requires confirmation of the exact ID/name, folder and record-write grant. Do not infer approval from setup. For upgrades, reconcile existing notes without silent migration. Validate folder collisions, revision gates, persistence failure and resume in a disposable authorized fixture. Other workflow notes are unchanged.
+
+## Execution monitoring (v2.3)
+Include the canonical `workflow/execution-monitoring.md`, updated skill entries, shared delegation instructions and feature template/checkpoint updates in the approved generation plan. Inspect selected hosts for actual progress reporting and native dispatch visibility where available; use ordinary chat as fallback. No extra service, telemetry, installs, new agents or automatic active task migration. Validate each enabled skill resolves the canonical monitoring reference, and report observed vs untested host behavior. Feature records retain schema_version 1 with optional monitoring projection; preserve local customizations and existing gates.

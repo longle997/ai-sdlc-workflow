@@ -5,6 +5,10 @@ description: Audit the running local frontend, propose evidence-backed UI/UX imp
 
 # Enhance UI — browser-driven visual and UX engineering
 
+## Execution monitoring (required)
+
+Read [execution-monitoring.md](../../workflow/execution-monitoring.md) at invocation. Announce actual stage, mode and executor; report meaningful stage transitions, real worker dispatch/return, evidence, blockers, approval waits and final outcome using its stage map. This does not change this skill’s scope, read/write permissions, delegation rules or gates. No invented worker/model or live telemetry. If required reference is missing, disclose the setup defect and use only the workflow’s permitted bounded actions; do not claim full compliance.
+
 Explicit invocation only. Accept a page, journey, issue or goal; no mode required. A request to audit only ends with the proposal without editing. The native main agent coordinates; reuse existing UI builder/reviewer. Do not add a designer agent or external framework. Use the confirmed workflow home, not the current terminal directory, to resolve references. Read home AGENTS.md, relevant FE and dependency-root guidance and [shared workflow](../../workflow/shared.md) in full. All shared safety, independent review, evidence and delivery gates apply; this skill specializes discovery and verification. Before Stop 1, the only exception to read-only planning is explicitly approved local process startup, isolated browser interactions and sanitized evidence capture; no application code/config edits, real data writes or installs.
 
 ## Required inputs and capabilities

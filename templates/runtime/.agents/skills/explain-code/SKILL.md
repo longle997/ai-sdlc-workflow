@@ -4,6 +4,10 @@ description: Explain actual project code using source-grounded investigation, di
 ---
 # Explain code — evidence-driven visual learning
 
+## Execution monitoring (required)
+
+Read [execution-monitoring.md](../../workflow/execution-monitoring.md) at invocation. Announce actual stage, mode and executor; report meaningful stage transitions, real worker dispatch/return, evidence, blockers, approval waits and final outcome using its stage map. This does not change this skill’s scope, read/write permissions, delegation rules or gates. No invented worker/model or live telemetry. If required reference is missing, disclose the setup defect and use only the workflow’s permitted bounded actions; do not claim full compliance.
+
 ## 1. Entry and boundaries
 
 Run on explicit invocation: `explain-code [simple|technical] <question, file, symbol, selected code or flow>`. Default simple. Preserve arguments through host wrappers; clarify an explicit invalid mode or missing target only when needed. Answer in the user's language unless requested otherwise. The native main agent owns the answer; no new runtime agent. Read the workflow home's AGENTS.md, repository map and relevant target-root guidance. Respect authorized roots; reference-only roots may be read within approved scope, excluded roots never inspected.

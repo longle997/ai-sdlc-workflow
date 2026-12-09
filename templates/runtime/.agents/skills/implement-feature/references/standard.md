@@ -4,7 +4,7 @@
 
 Use for ordinary features requiring meaningful discovery, design or coordinated changes. Standard combines requirements and plan approval into Stop 1, but requires distinct analysis outputs before that gate. Do not turn it into Extended paperwork or a Quick shortcut. The main agent owns decisions, scope, evidence and integrated outcome; specialists own assigned work only.
 
-Read `../../../workflow/shared.md` and applicable canonical practices under `../../../workflow/practices/` in full before their activities. Follow common safety, approval, test-first, independent review and delivery rules. Use one approved Markdown task note for multi-root, multi-session or explicitly requested work; otherwise keep structured outputs in chat. Do not write notes without authorization. Escalate to Extended with developer agreement if major security/data/compatibility risk, unresolved architecture or rollout complexity requires separate intent/spec gates. Preserve already agreed facts; never silently change level.
+Read `../../../workflow/shared.md` and applicable canonical practices under `../../../workflow/practices/` in full before their activities. Follow common safety, approval, test-first, independent review and delivery rules. Use [task-record.md](task-record.md) for every feature: confirm the folder, initialize state.json and persist each stage document and execution checkpoint. No competing single note. Escalate to Extended with developer agreement if major security/data/compatibility risk, unresolved architecture or rollout complexity requires separate intent/spec gates. Preserve already agreed facts; never silently change level.
 
 ## S1 — Evidence-first discovery
 
@@ -21,6 +21,8 @@ Apply development-tools.md A/B: retrieve explicitly supplied issue if approved; 
 - Apply decision-driven Grilling. List material behavior decisions with prerequisites, feasible options, recommendation and reason. Resolve source-answerable questions yourself. Ask independent unanswered decisions together; ask dependent decisions after prerequisites are settled. Do not use a recommended default as acceptance of a consequential product decision.
 - Distinguish defect vs new behavior, accepted requirement vs idea, and business uncertainty vs technical choice. If this is a defect propose `fix-bug`. Record scope and non-goals; do not expand the feature merely because adjacent code could be improved.
 
+**Persist:** initialize state.json immediately when the folder is confirmed, and write intent.md during S1.
+
 **Required output:** problem and outcome, evidence map (root/path/symbol and finding), affected components/contracts, material questions/decisions and exclusions. Show only useful evidence, not a transcript of every search.
 
 **Exit:** material behavior decisions resolved or explicitly excluded, enough evidence to describe current and target behavior, affected roots identified. Pause for unresolved choices or access blockers before planning.
@@ -36,6 +38,8 @@ Apply development-tools.md A/B: retrieve explicitly supplied issue if approved; 
 - Apply Example Mapping: positive flow, relevant empty/invalid/boundary/failure inputs, permissions, data integrity and compatibility. Associate scenarios with ACs rather than creating artificial requirements. Investigate meaningful hazards; record irrelevant categories as such only where useful.
 - Identify what existing behavior must remain unchanged. Document non-goals, assumptions, dependencies and open questions. Resolve material uncertainty with developer before accepting a plan.
 - Select a verification seam for each AC. Prefer existing public behavior seams rather than private implementation details; label manual or unavailable evidence honestly. Do not introduce tests or source edits during this stage.
+
+**Persist:** write spec.md from its template; reference intent revision and update state.
 
 **Required output:**
 
@@ -62,7 +66,7 @@ Include scope, non-goals, and material decisions separately. Maintain one author
 4. Decide delegation based on value and dependency, not the number of agents available. Parallelize only disjoint approved paths with settled contracts and verified host support. Define integration reconciliation and independent reviewer route; identify any required separate security review/sign-off. Plan documentation changes only when relevant.
 5. Record assumptions, material failure modes, safety constraints, rollback or manual dependencies when meaningful, branch/target strategy and expected delivery per root. Specify which required checks may be blocked by environment and how that affects readiness.
 
-**Required plan (chat or agreed note):**
+**Required plan (plan.md contract):** use the canonical template and keep ACs in spec.md. This outline is the combined chat summary, not an extra record:
 
 ```markdown
 # Standard plan — <task / revision>
@@ -79,7 +83,7 @@ Include scope, non-goals, and material decisions separately. Maintain one author
 |---|---|---|---|---|---|---|
 | S1 | AC-01 | ... | ... | none | ... | ... |
 
-Present ACs and plan together, with actionable questions if any. **Stop 1:** obtain explicit approval of this revision and local actions; no source/test edits or branch creation before approval. Approval does not authorize deployment, external issue changes or destructive/privileged commands.
+Persist all three document revisions and state before the gate. Present intent, ACs and plan together, with actionable questions if any. **Stop 1:** obtain explicit approval of this revision and local actions; no source/test edits or branch creation before approval. Approval does not authorize deployment, external issue changes or destructive/privileged commands.
 
 **Exit:** accepted ACs, bounded paths, contracts, dependencies, owners, verification and risks are sufficiently defined; explicit approval recorded. Return to the affected decision/plan if material changes emerge.
 
@@ -94,7 +98,9 @@ Present ACs and plan together, with actionable questions if any. **Stop 1:** obt
 - For each dependency-ready slice, send the shared brief to the relevant builder, or perform the scoped work inline if allowed and justified. Specify paths, ACs, contracts, exclusions and test seam; require actual commands/results and blockers. Do not send entire transcripts or duplicate instructions.
 - Before production edits for observable behavior, run the permitted meaningful test to observe intended RED; record exact command/assertion/failure. Then make the smallest complete change and run GREEN. Refactor only for justified local improvement; retest. Record test-first exceptions precisely; use appropriate characterization/static/migration/contract verification instead. Do not weaken tests to make them pass.
 - After each slice, compare actual changes with allowed scope and approved contracts; inspect relevant consumers, failure handling and edge cases. Reconcile worker results against live source and check evidence. Report any material new requirement or change in contract/paths for reapproval before implementing it.
-- Run targeted checks and update the note at meaningful transitions. Identify introduced failures separately from pre-existing failures; bound automatic fixes to the shared limit. Avoid rerunning current unchanged evidence without reason.
+- Run targeted checks and checkpoint each slice in plan.md journal and state.json at meaningful transitions. Identify introduced failures separately from pre-existing failures; bound automatic fixes to the shared limit. Avoid rerunning current unchanged evidence without reason.
+
+**Persist:** record each slice start/end, checks and blockers using the task-record protocol.
 
 **Required output per slice:**
 
@@ -119,6 +125,8 @@ Use actual observable results, not proposed output. Keep evidence associated wit
 - Inspect diff scope, existing behavior preservation, data/permission safety, unintended configuration changes and documentation impact. Invoke docs-sync if affected or uncertain and security reviewer/sign-off as required by shared rules. Keep AI instructions unchanged without separate authorization.
 - Capture actual per-root review identity, including relevant staged/unstaged/untracked content. Dispatch fresh independent reviewer(s) with the exact scope, contracts, ACs, evidence and identity. Request severity, path/line, supporting evidence, consequence and recommendation for each finding; reviewers do not edit. Main agent verifies dispatch and snapshot freshness after results.
 - Route material findings to builder within approved scope; rerun affected verification and independent review for new snapshots. Bound review/test-fix cycles per shared procedure. Escalate material disagreements or scope changes rather than hiding findings. If independent review unavailable, obtain a separate review or mark pending.
+
+**Persist:** record integrated checks, AC results, review snapshot and findings in plan.md journal and state.json.
 
 **Required output:** AC evidence matrix, required checks with real results, current review identity and reviewer findings/disposition, cross-root compatibility results, security/docs assessment, residual limitations.
 
@@ -145,4 +153,7 @@ Apply development-tools.md D/E: propose per-root Git and provider actions, verif
 - Proposed delivery (exact roots, branches, task files, MR targets/actions):
 ```
 
-Report actual PASS/FAIL/NOT RUN/NOT APPLICABLE/UNVERIFIED; distinguish intended work from completed work. Update the approved note with current state and next action. At Stop 2 request exact authorized delivery actions only; if not ready, report blockers and any policy-compatible draft handoff explicitly. Follow shared Stop 3 for external issue comments. No implicit commit/push, MR merge or deployment.
+Report actual PASS/FAIL/NOT RUN/NOT APPLICABLE/UNVERIFIED; distinguish intended work from completed work. Update plan.md journal and state.json at each gate and after actual authorized delivery/issue actions. At Stop 2 request exact authorized delivery actions only; if not ready, report blockers and any policy-compatible draft handoff explicitly. Follow shared Stop 3 for external issue comments. No implicit commit/push, MR merge or deployment.
+
+## Visible execution progress
+Follow the shared [monitoring protocol](../../../workflow/execution-monitoring.md) for S1–S6, including the actual executor and slice/worker status. Persist the fine-grained progress at authorized task-record checkpoints; do not change the approved plan contract or advance a gate merely to update status. Combine adjacent brief events without hiding approval or delegation boundaries.

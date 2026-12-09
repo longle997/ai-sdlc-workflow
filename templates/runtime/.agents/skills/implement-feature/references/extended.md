@@ -4,7 +4,7 @@
 
 Use for significant new capability, uncertainty, architectural changes, security/data risk, cross-system compatibility or nontrivial rollout. Extended separates WHY, WHAT and HOW to avoid spending implementation effort on the wrong problem. Do not collapse its checkpoints into one approval, or use them as permission to deliver. Main agent owns decisions and integrated evidence; existing technical builders and reviewers remain scoped. No additional lifecycle agents or framework needed.
 
-Read `../../../workflow/shared.md` and the applicable canonical practices under `../../../workflow/practices/` in full at their point of use. All shared safety, review, testing and delivery rules apply. Obtain approval for a durable task note location before proceeding; use one Markdown note per task in the workflow home, not separate state files. At every gate show the actual content and record accepted revision and observed approval (or pending), current stage, root snapshot and next action. Do not treat previously accepted notes as authority for changed scope. If requirements or plan materially change, mark affected approvals and evidence stale and return to the earliest affected gate. Recheck live code and Git state on resume. Do not save secrets or raw sensitive logs.
+Read `../../../workflow/shared.md` and the applicable canonical practices under `../../../workflow/practices/` in full at their point of use. All shared safety, review, testing and delivery rules apply. Use [task-record.md](task-record.md): confirm one durable task folder, initialize state.json and write intent.md, spec.md and plan.md in stage order; keep all distinct approvals. At every gate show the actual content and record accepted revision and observed approval (or pending), current stage, root snapshot and next action. Do not treat previously accepted notes as authority for changed scope. If requirements or plan materially change, mark affected approvals and evidence stale and return to the earliest affected gate. Recheck live code and Git state on resume. Do not save secrets or raw sensitive logs.
 
 ## E0 — Establish task scope and evidence baseline (read-only)
 
@@ -18,11 +18,11 @@ Apply development-tools.md A/B: retrieve explicitly supplied issue if approved; 
 - Identify existing behavior, primary users/stakeholders, entry points, affected business domains and known constraints. Follow real paths/symbols and contracts to relevant callers/consumers; extend only when evidence justifies it. Label observed, inferred and unknown claims. Avoid selecting a design before agreeing on the problem.
 - Map actual Git roots, writable/reference-only/excluded areas, paths, branch/HEAD, existing dirty changes, contract owners and available environments/checks. Identify cross-root dependencies and access limitations. Do not widen permissions or inspect unrelated sensitive code.
 - Confirm task is new/changed behavior, not a defect needing `fix-bug`. Identify security, data integrity, compatibility, operational and rollout concerns that make Extended appropriate. Do not expand scope merely to address adjacent issues.
-- Confirm note path and permission, create the agreed note only when authorized; otherwise pause. Record source, task identity, mode, root baseline, unresolved decisions and next gate.
+- Confirm task-folder ID, path and permission, initialize state.json only when authorized; otherwise pause. Record source, task identity, mode, root baseline, unresolved decisions and next gate.
 
-**Required output:** evidence map (root/path/symbol and observation), root/scope matrix, key constraints and risk reasons, unresolved discovery topics, approved note location.
+**Required output:** evidence map (root/path/symbol and observation), root/scope matrix, key constraints and risk reasons, unresolved discovery topics, approved task folder.
 
-**Exit:** enough source evidence and access to investigate the agreed problem; durable note authorized. Pause for missing required access or unresolved scope.
+**Exit:** enough source evidence and access to investigate the agreed problem; durable task folder authorized. Pause for missing required access or unresolved scope.
 
 ## E1 — Intent: WHY (separate confirmation)
 
@@ -35,7 +35,7 @@ Apply development-tools.md A/B: retrieve explicitly supplied issue if approved; 
 - Apply dependency-driven Grilling: identify consequential decisions, what each depends on, feasible options, your recommendation and why. Resolve source-answerable facts by inspecting the relevant source; group independent questions, ask dependent ones only after prerequisites are settled. Do not ask every possible question or manufacture uncertainty. A developer's silence is not consent.
 - If a credible security/compatibility/data concern threatens the intent, surface it now and decide whether it belongs in scope. Do not hide unresolved questions by writing an optimistic intent.
 
-**Required artifact — Intent section in note:**
+**Required artifact — intent.md:**
 
 ```markdown
 ## Intent r1 — WHY
@@ -45,10 +45,10 @@ Apply development-tools.md A/B: retrieve explicitly supplied issue if approved; 
 - Scope, constraints and non-goals:
 - Accepted material decisions (basis and rationale):
 - Remaining questions / risks (explicitly deferred only if nonblocking):
-- Approval: pending
+- Approval receipt: see state.json (do not edit document upon approval)
 ```
 
-Show actual intent and decision summary. Ask the developer to confirm this revision; wait. Do not proceed to specification until confirmed. This is neither plan approval nor permission to edit application files.
+Persist intent.md and state before showing the actual intent and decision summary. Ask the developer to confirm this revision; wait. Do not proceed to specification until confirmed. This is neither plan approval nor permission to edit application files.
 
 **Exit:** developer explicitly confirmed the exact intent, outcome and boundaries; record revision and confirmation. If rejected or materially changed, revise and re-confirm.
 
@@ -65,7 +65,7 @@ Show actual intent and decision summary. Ask the developer to confirm this revis
 4. Ask remaining consequential decisions in dependency order; record decisions and basis. Do not make unilateral product/security decisions just to proceed. Where meaningful, use a small flow diagram or example table to reveal ambiguous branches; diagrams must agree with the ACs.
 5. Map each AC to intended verification evidence and available test seams, including negative cases and integration checks. No tests/code edits during specification. If evidence cannot be obtained, explicitly identify the gap; do not promise future PASS.
 
-**Required artifact — Specification section in same note:**
+**Required artifact — spec.md:**
 
 ```markdown
 ## Specification r1 — WHAT (based on Intent r1)
@@ -74,7 +74,7 @@ Show actual intent and decision summary. Ask the developer to confirm this revis
 - Compatibility / access / data / error constraints:
 - Accepted decisions and exclusions:
 - Unresolved questions and verification gaps:
-- Approval: pending
+- Approval receipt: see state.json (do not edit document upon approval)
 ```
 
 | AC ID | Observable rule | Accepted basis | Verification example IDs / scenarios | Evidence seam |
@@ -83,9 +83,9 @@ Show actual intent and decision summary. Ask the developer to confirm this revis
 
 Provide a compact behavior/permission or state table when multiple roles/states interact. Keep one authoritative AC list. A new example exercising unchanged behavior is not a new AC; a new/changed business rule requires confirmation of affected specification/intent.
 
-Show the full specification revision and ask for explicit confirmation. Wait. Do not proceed to plan approval or implementation on an unconfirmed specification.
+Persist spec.md and state before showing the full specification revision and ask for explicit confirmation. Wait. Do not proceed to plan approval or implementation on an unconfirmed specification.
 
-**Exit:** complete accepted AC set with credible verification coverage, explicit exclusions, material questions resolved and exact specification revision confirmed. Record it in the note.
+**Exit:** complete accepted AC set with credible verification coverage, explicit exclusions, material questions resolved and exact specification revision confirmed. Record it in state.json.
 
 ## E3 — Architecture and implementation plan: HOW (Stop 1)
 
@@ -104,7 +104,7 @@ Show the full specification revision and ask for explicit confirmation. Wait. Do
 - Define test-first strategy per slice; credible negative/boundary/regression and cross-root contract evidence, required test suites and safe environment. Where genuine RED is unsuitable or impossible, document why and alternative direct evidence. Do not invent commands or test capabilities. Identify unavailable checks and delivery consequences.
 - Set per-root Git branch strategy, allowed local actions, existing dirty work isolation, expected MR targets, documentation impact and manual dependencies. Explicitly identify exclusions and privileges that need separate authorization. Check implementation plan covers every approved AC without additional business requirements.
 
-**Required artifact — Plan section in same note:**
+**Required artifact — plan.md contract:**
 
 ```markdown
 ## Plan r1 — HOW (Intent r1 / Spec r1)
@@ -115,7 +115,7 @@ Show the full specification revision and ask for explicit confirmation. Wait. Do
 ### Slices, dependencies, owners and write scope
 ### Verification strategy, environment and missing checks
 ### Git / documentation / delivery proposal and exclusions
-### Stop 1 approval: pending
+### Stop 1 approval receipt: see state.json
 ```
 
 | Slice | ACs | Root / paths / symbols | Intended change | Dependencies | Builder / exclusive scope | Test seam and expected evidence |
@@ -130,7 +130,7 @@ Show the full specification revision and ask for explicit confirmation. Wait. Do
 |---|---|---|---|---|
 | AC-01 | ... | ... | ... | ... |
 
-Present actual plan revision and outstanding risks/limitations for Stop 1. Wait for explicit developer approval of exact local edits/checks and branch strategy. No source/test edits before this gate. Unresolved material design choices block approval; approved exceptions cannot weaken safety or be called PASS.
+Persist plan.md contract and state before presenting the actual plan revision and outstanding risks/limitations for Stop 1. Wait for explicit developer approval of exact local edits/checks and branch strategy. No source/test edits before this gate. Unresolved material design choices block approval; approved exceptions cannot weaken safety or be called PASS.
 
 **Exit:** explicit Stop 1 approval recorded; AC coverage, contracts, dependencies, owner/write scope, test strategy, review and delivery constraints actionable and aligned with confirmed intent/spec.
 
@@ -148,7 +148,7 @@ Present actual plan revision and outstanding risks/limitations for Stop 1. Wait 
 5. After all slices, run configured regression, lint/type/build and integration checks as applicable; verify each AC, migration compatibility and cross-root interfaces. Check meaningful negative cases and preserved behavior. Distinguish baseline failures, introduced failures and missing environment. No live system changes or secret access. Record unresolved gaps honestly.
 6. Assess docs impact and update only approved documentation via the relevant role if needed; perform final security assessment and arrange required dedicated independent security review/sign-off. Changes to AI rules/skills require separate approval. Do not start final independent code review until implementation evidence confirmation below. Preliminary self-checks are not independent review.
 
-**Required artifact — implementation section in same note:**
+**Required artifact — plan.md execution journal:**
 
 | Slice / ACs | Actual changed files and behavior | RED / exception | GREEN and broader checks | Root snapshot / blockers |
 |---|---|---|---|---|
@@ -158,7 +158,7 @@ Present actual plan revision and outstanding risks/limitations for Stop 1. Wait 
 |---|---|---|---|
 | AC-01 | ... | ... | ... |
 
-Record actual per-root diffs, contract impacts, integration results, security/docs status and outstanding manual steps. Update note after slices and meaningful changes; retain evidence of superseded revisions without calling them current. Show implementation summary and evidence to developer and request explicit confirmation to proceed to final independent review. Wait. This confirmation is not a review verdict or delivery permission. Material unresolved failures/gaps block readiness; seek resolution or agree on a clearly blocked handoff rather than misstate completion.
+Record actual per-root diffs, contract impacts, integration results, security/docs status and outstanding manual steps. Update plan.md journal and state.json after slices and meaningful changes; retain evidence of superseded revisions without calling them current. Persist implementation evidence revision and snapshot in state before showing implementation summary and evidence to developer and request explicit confirmation to proceed to final independent review. Wait. This confirmation is not a review verdict or delivery permission. Material unresolved failures/gaps block readiness; seek resolution or agree on a clearly blocked handoff rather than misstate completion.
 
 **Exit:** all approved slices reconciled, actual evidence and limitations presented, exact implementation revision confirmed for review. If not confirmed, resolve feedback within scope or revisit prior approvals.
 
@@ -176,7 +176,7 @@ Record actual per-root diffs, contract impacts, integration results, security/do
 - Main agent reconciles local review findings with the full feature: producer/consumer mismatch, schema vs ORM, infra vs runtime config, authorization, compatibility and deployment dependencies. Perform required independent security review/sign-off when applicable; record scope and actual outcome. Verify tests actually exercise the claimed behaviors; a green build or mocks alone do not prove integration. Mark missing runtime evidence as NOT RUN/UNVERIFIED and give concrete verification instructions.
 - Route material findings to builders within approved scope, record disposition and rerun affected checks/reviews on the new snapshot. Bound repair/review loops as shared instructions require. If material changes alter the confirmed implementation evidence, present updated evidence for confirmation again before final independent review; if accepted intent/spec/plan changed, return to earliest affected gate. Do not keep looping or bury disagreement in a green summary.
 
-**Required artifact — Review section in same note:**
+**Required artifact — plan.md review journal:**
 
 | Finding | Severity | Root:path:line and evidence | Impact / AC | Resolution and recheck |
 |---|---|---|---|---|
@@ -197,7 +197,7 @@ Apply development-tools.md D/E: propose per-root Git and provider actions, verif
 ```markdown
 # Extended feature result — <task>
 - Readiness: READY FOR APPROVAL / BLOCKED / NOT VERIFIED
-- Approved intent/spec/plan and implementation revisions (note path):
+- Approved intent/spec/plan and implementation revisions (task folder and exact artifact identities):
 - Outcome vs approved goal; key decisions and non-goals:
 - Per-root actual changes and current snapshot:
 - Complete AC-to-evidence matrix (no omitted accepted ACs):
@@ -209,4 +209,9 @@ Apply development-tools.md D/E: propose per-root Git and provider actions, verif
 - Next action / blockers:
 ```
 
-Keep the single note current, including approvals and exact next action. Show remaining failures, NOT RUN or UNVERIFIED checks even if user is willing to accept an exception. Follow shared readiness policy and Stop 2 for exact delivery authority; before approved delivery recheck relevant snapshot and isolate task files. Never merge, deploy, mutate cloud/data, or update an external issue implicitly. Stop 3 separately authorizes the exact external issue update. If the developer only wants local changes, leave them intact and report delivery not performed.
+Keep plan.md journal and state.json current, including approvals and exact next action. Show remaining failures, NOT RUN or UNVERIFIED checks even if user is willing to accept an exception. Follow shared readiness policy and Stop 2 for exact delivery authority; before approved delivery recheck relevant snapshot and isolate task files. Never merge, deploy, mutate cloud/data, or update an external issue implicitly. Stop 3 separately authorizes the exact external issue update. If the developer only wants local changes, leave them intact and report delivery not performed.
+
+Use the task templates as the authoritative document format; adapt these stage outlines into their respective documents or journal sections. Persist every stage transition, approval, blocker and actual delivery/issue result. No additional stage artifact files are required.
+
+## Visible execution progress
+Follow the shared [monitoring protocol](../../../workflow/execution-monitoring.md) for E0–E6, including the actual executor and slice/worker status. Persist the fine-grained progress at authorized task-record checkpoints; do not change the approved plan contract or advance a gate merely to update status. Combine adjacent brief events without hiding approval or delegation boundaries.
