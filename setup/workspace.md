@@ -41,20 +41,24 @@ Example only. Substitute confirmed paths and policies. Each included root's AGEN
 
 ## Daily coordination
 
+Installed feature, bug and enabled UI enhancement workflows must apply home `.agents/workflow/practices/delegation-and-workspace.md`: distinguish visible/relevant/edit-approved/excluded roots, map accepted behaviors to actual contracts and record independent evidence per root.
+
 The main agent reads home instructions and the target root's instructions before delegation. Confirm current root, HEAD, branch, dirty work, write scope and local checks per task. Define shared API/schema/infra contracts before dependent changes. Use parallel work only for independent write scopes and supported host dispatch. A worker receives its target root, allowed paths, contract and relevant instructions. Treat paths outside assigned root as read-only unless separately approved. Run commands from the explicitly assigned root (e.g. `git -C <root> status`); no accidental parent-folder commands.
 
 Each changed Git root gets its own review, checks, approved branch and proposed MR; one ticket can link them. Separate implementation, merge and rollout order. Plan backward-compatible migrations/API changes and rollback requirements; never run production migrations or Terraform apply merely because code was generated. Integration verification must check the actual affected interaction, not just green local checks. Cross-root scope, dependency order, check status and merge dependencies belong in the shared plan/note.
+
+For UI work, record which local FE/BE services and origins are approved, exact launch commands/working directories, fixture/data boundaries and browser/evidence environment. A browser in another container or host may not reach local services; verify access rather than opening a tunnel. Start only approved local processes. Tool installation, native MCP configuration and smoke checks are centralized in [tools.md](tools.md).
 
 ## Optional integrations and permissions
 
 ### Approved services
 
-Use only company-approved endpoints and authentication. Configure them at the appropriate user/workspace level through the IDE's native MCP interface; do not duplicate global connections in project files. Never commit access tokens or use unapproved external services. In the absence of an approved Jira/GitLab connection, work from the provided issue description and produce a local delivery summary.
+Use only company-approved endpoints and authentication. Configure them only through the approved tool plan in [tools.md](tools.md), at the appropriate user/workspace level through the chosen approved native/CLI/MCP/API interface; do not duplicate global connections in project files. Never commit access tokens or use unapproved external services. In the absence of an approved Jira/GitLab connection, work from the provided issue description and produce a local delivery summary.
 
 | Integration | Usage |
 |---|---|
-| Jira | Read explicitly supplied tickets; add MR links only after approval |
-| GitLab | Read project metadata, create approved MRs and inspect pipeline results |
+| Selected issue tracker (e.g. Jira, Azure Boards, Linear) | Read explicitly supplied tickets; add MR links only after approval |
+| Selected repository provider | Read project metadata, create approved MRs and inspect pipeline results |
 | Internal knowledge | Search only when explicitly requested and allowed |
 | Local code graph | Optional, if already approved and installed; live source is authoritative |
 

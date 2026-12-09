@@ -49,6 +49,10 @@ codex --add-dir ../project-fe --add-dir ../project-sql --add-dir ../project-terr
 
 Invoke native skills as `$implement-feature quick Add tooltip`, `$implement-feature standard APP-101`, `$implement-feature extended APP-102`, `$fix-bug APP-103`, `$explain-code simple How does login work?` or `$explain-code technical Trace login`, or select from the native skill UI. These are prompts, not shell commands. If skill discovery fails, explicitly read canonical file and apply it in main session; do not pretend slash commands are native Codex skills.
 
+### Tool installation and optional UI workflow
+
+All installation, selected vendor skills, adapter registration, and tool smoke checks are centralized in [setup/tools.md](../setup/tools.md). Do not duplicate install commands or silently install anything. When writable FE and enhance-ui are approved, register its canonical entry using the same native discovery rules; verify local terminal/browser reachability and actual screenshot viewing in this host. Invoke `$enhance-ui Improve mobile itinerary` or select the native skill; use the explicit canonical-file fallback if approved. Keep selected vendor instructions canonical and explicitly read the installed path when needed. If UI tooling is unavailable, report BLOCKED/PENDING rather than claim visual readiness. Browser tooling is not required for the four core workflows unless a project check specifically depends on it.
+
 ### Validate
 
 Inspect native skill discovery and actual subagent events; verify native TOML parse and role reading, sandbox scope and model configuration, and check canonical references. Use setup/validation.md dry run. Added directory access is not proof that nested AGENTS.md or technical skills were loaded.
@@ -58,3 +62,18 @@ Official references (checked 2026-12-08; older URLs may redirect):
 - https://developers.openai.com/codex/subagents
 - https://developers.openai.com/codex/guides/agents-md
 - https://developers.openai.com/codex/cli/reference
+
+## Feature and bug development tools
+
+Use [setup/tools.md](../setup/tools.md) for all selected source-control, code-discovery, issue-tracker and provider installation, authentication and native configuration. Verify actual terminal access and native MCP capability in this host, including canonical vendor skill path if applicable. Use shared CLI installation across hosts in the same environment and register only the approved MCP adapters needed in this host. Record actual readiness and scope; no duplicate install instructions, broad tool permissions or secret values. Runtime feature/bug skills load the canonical development-tools.md reference; no extra daily workflow or native coordinator is needed.
+
+## Code explanation references (v1.7)
+
+The existing explain-code entry remains unchanged. Verify it resolves all six canonical references relative to its actual SKILL.md, loads only the selected mode, and supports Mermaid or an honest text fallback. Use approved existing read-only code-discovery adapter capability or direct source search. Do not install external skills or renderers from a host wrapper; all optional tooling and provenance are handled by setup/tools.md. No upstream plugin is required.
+
+## Refactoring (v2.0)
+
+Register one native entry for `refactor-code` using the same canonical discovery/wrapper policy. Forward mode and scope unchanged, resolve all six references from the canonical directory, and require explicit invocation. Example: `$refactor-code audit backend`. Default audit is read-only, apply requires Stop 1. Reuse approved local discovery and analyzer capabilities; all optional installation/configuration belongs to setup/tools.md. Verify actual audit-only behavior and independent review route with setup/validation.md; no new agent.
+
+## v2.1 quality reference discovery
+Verify the host can explicitly read the canonical `workflow/practices/engineering-quality/README.md` and selected nested domain references from the approved workflow home. Do not create new discoverable skills for catalog files or duplicate their bodies. Reconcile upgrades at Stop 0.

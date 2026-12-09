@@ -1,12 +1,12 @@
 # AI Agent Workflow — Setup Coordinator
 
-Version 1.2 | New projects | Copilot · Cursor · Claude Code · Codex
+Version 1.9 | New projects | Copilot · Cursor · Claude Code · Codex
 
 This is the internal setup procedure invoked by the public [README.md](README.md). It is a setup guide, not a runtime agent, skill, plugin or service. Do not install it into the project's always-on context. Keep this folder intact while setting up. The selected coding assistant remains the main agent during daily development.
 
 ## Goal
 
-Create a small, project-owned configuration with shared rules, skills and technical agent roles. Support one repository, a monorepo, or several independent repositories. Generate only the selected areas and host entries. Three daily skills: `implement-feature` (quick, standard, extended; default standard), `fix-bug`, and read-only `explain-code` (simple or technical; default simple). Host invocation syntax may differ. No external SDLC plugin, mandatory state machine or synchronization service.
+Create a small, project-owned configuration with shared rules, skills and technical agent roles. Support one repository, a monorepo, or several independent repositories. Generate only the selected areas and host entries. Four core daily skills: `implement-feature` (quick, standard, extended; default standard), `fix-bug`, read-only `explain-code` (simple or technical; default simple), and `refactor-code` (audit or apply; default audit). Optionally enable a fifth daily skill, `enhance-ui`, for writable FE scope only. Host invocation syntax may differ. No external SDLC plugin, mandatory state machine or synchronization service. The installed feature, bug, refactor and UI enhancement workflows apply the canonical engineering practices at their defined activities; no opt-out for required quality gates. UI tooling is conditional on the selected scope.
 
 ## 1. Start the conversation (read-only)
 
@@ -23,12 +23,15 @@ If multiple repositories are required, read [setup/workspace.md](setup/workspace
 
 ### Batch B — inspect then confirm
 
-Read [setup/shared-configuration.md](setup/shared-configuration.md), [setup/agents.md](setup/agents.md) and only the selected host guides below. Inspect manifests, folder structure, existing AGENTS/CLAUDE files, native config, source conventions, CI and Git status/remotes in each included root. Never read credential values. Present inferred answers and ask only unresolved questions:
+Read [setup/tools.md](setup/tools.md), [setup/shared-configuration.md](setup/shared-configuration.md), [setup/agents.md](setup/agents.md) and only the selected host guides below. Inspect manifests, folder structure, existing AGENTS/CLAUDE files, native config, source conventions, CI and Git status/remotes in each included root. Never read credential values. Present inferred answers and ask only unresolved questions:
 
 - Per root: stack, architecture and approved company rules/skills; exact build, lint, test and validation commands; safe local environment and test policy (including whether new tests are allowed).
 - Agent roster: one builder and independent reviewer per writable area; test runner, docs-sync and security-reviewer only where enabled. Who handles missing capabilities? Confirm FE alias (`ui` by default, or `fe` consistently).
 - Model policy per selected host: default/inherit for builders where supported; preferred available model for supporting roles. Never assume Sonnet is available in Codex. Respect organization policy; request approval for material fallback.
-- Delivery per root: Git provider, base branch, branch naming, local commit/push/MR policy. Optional approved Jira/GitLab/GitHub or internal MCP integrations; no secrets in project files. Decide task-note directory and whether notes may be committed.
+- Delivery per root: confirm actual source-control interface, remote provider/host/project (or local only), base branch, branch naming, commit/push/review policy and notes location. Ask which issue tracker and collaboration adapter the developer already uses, or whether manual handoff is preferred. No product defaults.
+- Tool plan: follow tools.md capability catalog and generic profile; inspect first and ask which tools the developer uses or wants to enable, including native, CLI, MCP, internal, manual or disabled options. Resolve exact official/approved installation and configuration per host/environment/root. For writable FE offer enhance-ui and confirm chosen browser adapter, startup/origins, test data, artifact path and screenshot viewing. Do not install yet.
+- Refactoring: confirm supported language/framework targets, project conventions, approved reference sources, optional read-only analyzer capabilities, and characterization-test policy. No product is required; record limitations and read-only audit scope.
+- Code explanation: confirm any approved source-discovery adapter supports strictly read-only local queries (including no cache/log writes); otherwise use direct source. Optional local renderer and upstream reference-only skills follow the same generic profile. Bundled practices need no extra installation.
 - Shared configuration: existing sources to retain, canonical locations, host-native discovery or compatibility wrappers, and any capability blockers. No duplicate editable instruction bodies.
 
 ### Batch C — proposal and Stop 0
@@ -42,12 +45,16 @@ Show a concise proposal containing:
 | Workflow home and launch route | explicit |
 | Agents / models | by area and host |
 | Rules / skills / tests | source, commands, permissions |
-| Native entry points | one discovery route per host and skill |
+| Native entry points | one discovery route per host and enabled daily skill |
+| Tool plan | exact approved versions, commands, scope, side effects, smoke checks, missing/manual actions |
+| UI enhancement | enabled/disabled, FE scope, browser adapter, local startup/auth/data/evidence plan |
+| Refactoring | full canonical skill and six references; audit scope, approved guidance/analyzers, verification policy |
+| Code explanation | canonical six references, approved read-only discovery capability or source fallback, optional renderer/reference-only skill plan |
 | Delivery / notes | per-root policy and one notes location |
 | File changes | create, retain, approved diffs; existing customizations |
 | Limitations | missing roots, discovery/dispatch, test environment |
 
-**Stop 0:** wait for explicit approval of the configuration and exact file changes. Approval covers setup files only. Do not edit application code, run a daily workflow, install packages/plugins, change global settings, commit, push or call external issue services during setup. Treat existing instruction conflicts as a reconciliation proposal, not an overwrite.
+**Stop 0:** wait for explicit approval of the configuration and exact file changes. Approval covers exact setup files and separately enumerated tool actions only if the developer explicitly approves both. Before Stop 0 no installs, downloads or settings changes. After Stop 0 execute approved tool actions via tools.md during setup; any unapproved install, global change or changed version requires separate approval. Do not edit application source, run daily workflows, commit, push or write to external issue services during setup. Only separately approved authentication and read-only integration smoke queries to named resources are allowed after Stop 0. Treat existing instruction conflicts as a reconciliation proposal, not an overwrite.
 
 ## 2. Load only the required modules
 
@@ -56,6 +63,7 @@ Show a concise proposal containing:
 | [setup/workspace.md](setup/workspace.md) | Always; workspace and repository mapping |
 | [setup/shared-configuration.md](setup/shared-configuration.md) | Always; canonical sources and wrappers |
 | [setup/agents.md](setup/agents.md) | Always; roster and role templates |
+| [setup/tools.md](setup/tools.md) | Always; detect, approve, install/configure and smoke-test required tools |
 | [hosts/github-copilot.md](hosts/github-copilot.md) | Copilot selected |
 | [hosts/cursor.md](hosts/cursor.md) | Cursor selected |
 | [hosts/claude-code.md](hosts/claude-code.md) | Claude Code selected |
@@ -63,18 +71,32 @@ Show a concise proposal containing:
 | [setup/validation.md](setup/validation.md) | Always; acceptance checks and maintenance |
 | [templates/runtime/](templates/runtime/) | Copy approved runtime content; not setup instructions |
 
-## 3. Generate approved files
+## 3. Execute approved tool setup and generate files
 
-Follow shared configuration and selected host guides. Copy the complete runtime skill directories and common workflow reference to the workflow home, including the hidden `.agents` directory; generate local AGENTS.md, scoped rules, useful technical skills, shared roles and native agent entries from confirmed facts. Resolve placeholders; do not leave guessed paths or commands. All runtime references must resolve to installed project files, not this setup package. Preserve existing approved policies. No role for excluded or reference-only areas (unless an explicitly read-only investigation role is approved).
+Use [setup/tools.md](setup/tools.md) as the only installation procedure. First install approved missing prerequisites in dependency order; reconcile tool-specific native config and selected approved vendor skills (when applicable) with the approved file plan (after home is established). Run smoke checks only with approved scope. Record versions, actual paths and capabilities. Missing tools or manual/admin actions remain PENDING/BLOCKED; do not mark dependent workflows ready or silently skip required setup. Reuse already verified tools. Do not change application code or run unapproved actions. If the proposal changes, obtain revised approval before continuing.
 
-Choose one discoverable entry per host and logical skill; reuse the same canonical body. If discovery/wrappers cannot be validated, stop that host's setup or offer the documented manual invocation fallback. Do not create duplicated copies silently. Re-running setup with unchanged answers should produce no substantive changes.
+Follow shared configuration and selected host guides. Copy the four complete core runtime skill directories (including all six explain-code and eight refactor-code references), the complete `enhance-ui` directory only when enabled, and the common workflow reference and its complete practices directory to the workflow home, including the hidden `.agents` directory; generate local AGENTS.md, scoped rules, useful technical skills, shared roles and native agent entries from confirmed facts. Resolve placeholders; do not leave guessed paths or commands. All runtime references must resolve to installed project files, not this setup package. Preserve existing approved policies. No role for excluded or reference-only areas (unless an explicitly read-only investigation role is approved).
+
+Choose one discoverable entry per host and enabled logical skill; do not count official browser/technical skills as daily workflows; reuse the same canonical body. If discovery/wrappers cannot be validated, stop that host's setup or offer the documented manual invocation fallback. Do not create duplicated copies silently. Re-running setup with unchanged answers should produce no substantive changes.
 
 ## 4. Validate and hand off
 
-Follow [setup/validation.md](setup/validation.md). Report actual results and explicitly distinguish generated from runtime-verified. Give per-host startup and invocation examples, canonical files to customize, and any manual action. Do not claim native sub-agent dispatch, model choice or cross-root access unless observed. Ask the developer to review the diff and commit themselves.
+Follow [setup/validation.md](setup/validation.md) and the tools.md smoke checks. Report selected enabled daily skills (four core, fifth only with writable FE and opt-in), and readiness separately for each host and tool. Report actual results and explicitly distinguish generated from runtime-verified. Give per-host startup and invocation examples, canonical files to customize, and any manual action. Do not claim native sub-agent dispatch, model choice or cross-root access unless observed. Ask the developer to review the diff and commit themselves.
 
 ## Daily use after setup
 
 - Copilot / Cursor / Claude Code (when slash skills are discovered): `/implement-feature quick Add tooltip`, `/implement-feature standard APP-101`, `/implement-feature extended APP-102`, `/fix-bug APP-103`, `/explain-code simple How does login work?`, `/explain-code technical Trace login across FE and BE`.
 - Codex: `$implement-feature quick Add tooltip`, `$implement-feature standard APP-101`, `$implement-feature extended APP-102`, `$fix-bug APP-103`, `$explain-code simple How does login work?`, `$explain-code technical Trace login across FE and BE` (or select the skill through the host UI).
-- The main agent owns approvals, delegation and integrated verification for feature/bug work. `explain-code` is read-only and does not enter implementation, review or delivery gates. Technical agents remain scoped. Do not load this coordinator again for daily work.
+- Refactor: `/refactor-code audit backend` or `$refactor-code apply src/services` in Codex (use native invocation); audit stops at findings, apply requires exact Stop 1 approval.
+- If UI enhancement is enabled: `/enhance-ui Improve mobile itinerary` or `$enhance-ui Improve mobile itinerary` in Codex; use approved native invocation/fallback. Start the local app and inspect real UI before proposing edits; no installation during runtime.
+- The main agent owns approvals, delegation and integrated verification for feature/bug/UI/refactor work. `explain-code` is read-only and does not enter implementation, review or delivery gates. Technical agents remain scoped. Do not load this coordinator again for daily work.
+
+## v1.8 engineering capability handoff
+
+Report capability readiness per root, host and environment using the generic tool profiles: source-control, discovery/index freshness if selected, issue reads/comment policy, provider and CI read/delivery policy, browser and optional capabilities. Include exact canonical runtime reference paths and manual fallbacks. Never infer readiness from installation alone.
+
+## Architecture refactoring setup (v2.0)
+Install the complete refactor-code directory including both organization references. Reuse existing framework, styling and design-system conventions and record confirmed preferences in target-root instructions. Offer no mandatory frontend framework or CSS library. For UI-affecting refactor apply, verify selected browser capability even when enhance-ui is not installed; source-only audit remains available. Use generic tool profiles for any separately approved dependency or browser setup. Preserve local customizations and approval gates.
+
+## Engineering quality library (v2.1)
+Copy the complete [engineering quality catalog](templates/runtime/.agents/workflow/practices/engineering-quality/README.md) with its nine domains as part of the canonical runtime tree. Do not make external tool/skill installation mandatory. During setup record supported languages/frameworks/versions and approved policy/source access, using existing generic tool profiles. On upgrade reconcile shared workflow, feature/bug/refactor routing and the catalog at Stop 0; preserve local customizations and existing gates. Verify all selected hosts can read nested references.

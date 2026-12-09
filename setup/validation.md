@@ -1,6 +1,6 @@
 # Setup validation, customization and maintenance
 
-Run only after Stop 0 and approved generation. Do not change application code or perform delivery. Separate static validation, observed runtime checks and pending developer actions.
+Run only after Stop 0 and approved generation/tool actions. Follow [tools.md](tools.md) for all installs and capability smoke checks; record actual version, scope, command result, installed vs runtime verified status. No tools installed without approved plan. Do not change application code or perform delivery. Separate static validation, observed runtime checks and pending developer actions.
 
 ## Static validation
 
@@ -9,9 +9,31 @@ Run only after Stop 0 and approved generation. Do not change application code or
 - Confirm one authoritative behavior body per role, rule and skill; no unapproved duplicate native bodies. Check name collision and metadata consistency. Verify any approved generated-copy fallback against its source; report stale copies. Confirm root-local rules do not apply to other roots.
 - Confirm a builder and independent review route for each writable area, configured safe checks (or recorded limitation), exact branch/delivery policy, and note path. No test-runner for unconfigured tests solely to satisfy a template.
 
+## Practice-specific acceptance
+
+Static: confirm the five practice references are installed under home `.agents/workflow/practices/`, referenced by shared.md, resolvable by delegated agents, and not copied into host wrappers. Confirm each feature level, bug, refactor and enabled enhance-ui uses shared.md. Explain-code remains read-only and does not enter these gates.
+
+In an approved disposable fixture (never modify real application code merely to validate setup), test a small feature with an existing test runner, a bug and a multi-root contract example if relevant. Observe that the assistant distinguishes behavior rules from examples, proposes a narrow plan, stops before edits, demonstrates genuine intended RED then GREEN after permission, and performs distinct snapshot-bound review. Check a changed review snapshot invalidates the prior verdict; a missing runner gives NOT RUN rather than PASS. Test Quick does not bypass review; Extended retains exact approvals. Check no automatic external integrations or AI instruction edits. Record actual outcomes per host; if not executed mark practice behavior NOT TESTED. Setup approval alone does not authorize fixture changes or command execution outside approved checks.
+
+## Feature-level acceptance (v1.4)
+
+Confirm all three expanded feature references are installed and resolve the shared practices from their canonical locations. In an approved disposable fixture, observe Quick produces a bounded plan and does not skip review; Standard provides source-linked ACs, distinct discovery/spec/design results, an AC-to-slice/test plan and one Stop 1; Extended pauses separately for actual intent, specification, plan and implementation evidence and maintains the agreed single task note. Test unresolved material decisions and changed contract/approval scope stop the workflow. Verify each stage's actual output and exit criteria, not just a claim that it ran. A missing test runner or independent reviewer blocks readiness as specified by shared rules. Do not generate fictitious test evidence. Report NOT TESTED when fixture execution is unavailable.
+
+## UI enhancement acceptance (v1.5, only if enabled)
+
+Static: require writable FE, complete enhance-ui SKILL.md and all five references, shared.md UI guard and approved browser/startup/data/evidence settings. Confirm no UI-only tool installation or skill generated for BE-only scope unless separately approved for another purpose. For CLI confirm one official shared skill, version/path and no duplicated bodies; for MCP/native adapter confirm actual capabilities. Do not silently remove pre-existing tools on upgrade.
+
+Runtime: run tools.md browser smoke test in every relevant execution environment and verify the agent can actually view images; do not mark ready from an accessibility snapshot or screenshot path alone. In separately approved disposable UI fixture, observe safe local startup, baseline screenshots and interaction audit, source-linked findings, wireframe/plan with measurable ACs, Stop 1 before app edits, incremental render/check loop, before/after comparison, accessibility and regression checks, fresh independent review, developer visual acceptance and separate Stop 2. Test audit-only path makes no app edits. Test unavailable browser or screenshot viewing blocks verified audit, and that changed approved design requires new approval. Verify cleanup affects only owned processes; no real data writes or runtime installs. Mark UI runtime NOT TESTED if fixture unavailable; a tool smoke PASS alone does not prove workflow execution.
+
+## Code explanation acceptance (v1.7)
+
+Static: confirm the entire explain-code directory and all six references (`simple.md`, `technical.md`, `code-investigation.md`, `diagram-generation.md`, `explanation-quality.md`, `public-skills.md`) are installed, resolve from the canonical skill, and are not duplicated across native wrappers. Verify exact mode dispatch and read-only guard. Public source provenance is recorded; no upstream plugin or new agent is necessary. Validate optional selected renderer/reference skills via tools.md only, with approved scope.
+
+Runtime per selected host, using an approved harmless local fixture or known accessible symbol: invoke simple and technical separately. Observe actual file reads, mode routing (only selected mode), source ranges/symbols, exact snippets, worked example and meaningful diagram or text fallback. Check technical alternative branches and cross-root producer/consumer trace where applicable. Test inaccessible dependency and stale/disabled code index fallback; verify no index refresh, graph/cache/log writes, execution, external fetches or persisted notes. If testing optional graph queries, require actual approved read-only capability; otherwise mark direct source fallback. Check before/after Git status and tool traces, not claims alone. For rendering, distinguish syntax checked, rendered, and actually viewed; optional renderer failure does not block ordinary explanation. Do not run production code or tests as part of explain-code. Record runtime NOT TESTED where observation is unavailable.
+
 ## Per-host runtime acceptance (developer may need to perform)
 
-Open a fresh session using the approved workflow home/workspace. Inspect host customization/skill/agent listings, not merely the model's claims. Confirm the three daily skills are discoverable once each or approved explicit-file fallback works. Verify manually invoked workflows do not initiate edits/delivery automatically. For a read-only dry run use `implement-feature quick Dry run: propose a plan only; do not edit` with host-native invocation. Verify correct level reference and common file read. Test `fix-bug` with a safe illustrative symptom; no patch before approval. Test `explain-code simple <known local symbol>` and `explain-code technical <known local flow>` with native invocation. Confirm actual source references, mode-appropriate detail and accurate diagrams (text fallback if rendering unavailable); observe that no files, tests, application commands, task notes or external services are changed or invoked by the skill. For multi-root explanations, verify the cited root aliases and scope. Compare pre/post Git status and relevant tool traces; Git status alone cannot prove absence of all side effects. Confirm a selected role can read canonical role and local rules, and a distinct reviewer is actually dispatched read-only. Verify access to intended roots and no unintended cross-root writes; do not test by attempting prohibited actions. Confirm requested model only if host evidence supports it. Record unavailable capabilities as UNVERIFIED or BLOCKED, not passed.
+Open a fresh session using the approved workflow home/workspace. Inspect host customization/skill/agent listings, not merely the model's claims. Confirm each of the four core daily skills, plus enhance-ui only if enabled, is discoverable once or approved explicit-file fallback works. Other technical/official skills may exist; do not count them as daily workflows. Verify manually invoked workflows do not initiate edits/delivery automatically. For a read-only dry run use `implement-feature quick Dry run: propose a plan only; do not edit` with host-native invocation. Verify correct level reference and common file read. Test `fix-bug` with a safe illustrative symptom; no patch before approval. Test `explain-code simple <known local symbol>` and `explain-code technical <known local flow>` with native invocation. Confirm actual source references, mode-appropriate detail and accurate diagrams (text fallback if rendering unavailable); observe that no files, tests, application commands, task notes or external services are changed or invoked by the skill. For multi-root explanations, verify the cited root aliases and scope. Compare pre/post Git status and relevant tool traces; Git status alone cannot prove absence of all side effects. Confirm a selected role can read canonical role and local rules, and a distinct reviewer is actually dispatched read-only. Verify access to intended roots and no unintended cross-root writes; do not test by attempting prohibited actions. Confirm requested model only if host evidence supports it. Record unavailable capabilities as UNVERIFIED or BLOCKED, not passed.
 
 For cross-host validation, edit a harmless example in a temporary approved test fixture or inspect the actual read trace; confirm each selected host resolves the same canonical file. Do not modify actual project policy merely to test. If a host exposes duplicate registrations (including discovery of other host folders), reconcile before acceptance. Test relative references when launching from home and any approved alternative root. A CLI added directory is not proof of automatic instruction or skill discovery.
 
@@ -21,7 +43,7 @@ For cross-host validation, edit a harmless example in a temporary approved test 
 |---|---|---|---|---|---|
 | selected host | observed / not tested | observed / not tested | observed / not tested | observed / not applicable / not tested | READY / PARTIAL / BLOCKED |
 
-Report generated paths, retained files, commands/checks actually executed, host/version, model policy, known limitations, manual validation and startup commands. Do not commit or push. A static PASS cannot substitute for native runtime acceptance.
+Report generated paths, retained files, tools installed/reused/pending, browser screenshot-viewing smoke evidence and per-workflow readiness, commands/checks actually executed, host/version, model policy, known limitations, manual validation and startup commands. Do not commit or push. A static PASS cannot substitute for native runtime acceptance.
 
 ## Customize once
 
@@ -35,7 +57,47 @@ Report generated paths, retained files, commands/checks actually executed, host/
 | Feature selection | home .agents/skills/implement-feature/SKILL.md |
 | Bug workflow | home .agents/skills/fix-bug/SKILL.md |
 | Code explanation | home .agents/skills/explain-code/SKILL.md |
+| Refactoring | home .agents/skills/refactor-code/SKILL.md and references/ |
+| UI enhancement | home .agents/skills/enhance-ui/SKILL.md and references/ |
+| Tool installation / approved version plan | kit setup/tools.md; installed AGENTS.md records actual capabilities |
 | Shared gates, checks, note format | home .agents/workflow/shared.md |
+| Engineering practice procedures | home .agents/workflow/practices/ |
 | Model / tool access / native discovery | selected host's native entry and permissions |
 
 Do not change native wrappers when editing behavioral content. Revalidate discovery after changes. To add a host or root or upgrade setup, return to the kit README.md (which invokes coordinator.md), reuse confirmed answers, inspect current state, propose only new/affected files and wait at Stop 0. Do not regenerate user customizations. The package has no automatic upgrade mechanism. Continue interrupted work using the saved Markdown note and the same daily workflow, not the setup coordinator.
+
+## Connected development tooling acceptance (v1.6)
+
+- Verify installed `workflow/development-tools.md` and explicit feature/bug references, including each selected level. Verify shared delivery instructions point to it and no runtime install commands were introduced.
+- Git: verify actual roots, sanitized remotes, branch/base policy and dirty baseline. Use read-only smoke checks, never a test commit/push.
+- Code index if enabled: verify official version/skill path if used, approved local code-only scope, cache/refresh policy, exclusions, actual graph freshness and query result corroborated by source. Confirm no external backend, automatic hooks, watchers or graph artifacts committed by default. Test stale/unavailable fallback using a harmless fixture or dry run; do not mutate application source.
+- Issue tracker if enabled: discover tools and fetch one explicitly approved issue; confirm correct site/project/ID, no write test. Dry-run Stop 3 with proposed comment only.
+- Provider if enabled: verify exact host/repository and actual scoped read, adapter command/tool availability, read vs write distinction. Dry-run Stop 2 proposal only, no commit/push/PR/MR. Verify mixed-provider routing and manual fallback if relevant.
+- In feature/bug dry run, check ticket evidence, graph/source decision and per-root delivery proposal are explicit, no pre-approval edits or remote writes, no fabricated evidence. Report actual per-host results; inability to execute a dry run is PENDING, not PASS.
+
+## Adaptive tool selection acceptance (v1.8)
+
+Use the generic profile in [tools.md](tools.md). Verify the developer's selected products, required/optional capabilities, actual scopes, approved commands, evidence and fallbacks. Test reasoning with these illustrative configurations (do not install unrelated tools to test them):
+
+| Scenario | Expected setup decision |
+|---|---|
+| Local backend, Git, native source search, no tracker | No graph, browser, tracker or provider install; manual requirements |
+| Existing approved Azure Boards and Bitbucket adapters | Reuse verified adapters, no Jira/GitHub/GitLab install |
+| Frontend with native browser and actual screenshot viewing | Reuse browser; no Playwright requirement |
+| UI enabled but browser cannot view screenshots | UI visual readiness BLOCKED; offer source-only audit or approved alternative |
+| Existing Graphify and Jira on selected roots | Preserve configuration; validate exact scopes; install only approved missing prerequisites |
+| Multiple hosts on local and remote machines | Validate each environment separately, no assumption of shared executables or localhost |
+
+A scenario review is not runtime execution. Confirm every selected capability with actual evidence; no approved action means no installation.
+
+## Refactoring acceptance (v2.0)
+
+Static: verify complete refactor-code skill with eight canonical references, shared gates and tool profiles; confirm each selected host has one native entry or approved fallback. No mandatory analyzer or external plugin.
+
+Runtime in approved disposable fixtures only: (1) Python with supported version and redundant dict lookup: actual path/lines, applicable rule, before/after proposal, risks and tests; (2) mixed TypeScript/React or another non-Python stack: detect versions per component and choose matching guidance; (3) no optional analyzer/offline: direct inspection and disclose source limitations; (4) no valid findings: report none; (5) behavior-changing candidate: classify separately; (6) audit mode no edits, installs, graph rebuild, execution, cache or external writes; (7) apply stops before edits and only selected IDs after explicit approval; (8) baseline/post characterization checks, actual independent review and Stop 2/3; (9) stale baseline, dirty user work, inaccessible source or missing tests blocks affected claims. Record observed scope, tool traces and pre/post status; never test by changing real project source. Static scenario reasoning is not runtime PASS.
+
+## Architecture and responsive refactoring acceptance (v2.0)
+Check both new canonical references and routing from the main skill. In approved disposable fixtures (not the real app), verify these scenarios: (a) monolithic React screen with mixed responsibilities, existing Tailwind — actual file/line evidence, before/after trees, justified decomposition, preserved state, mobile-first proposal and test plan; (b) small cohesive component — no unnecessary extraction; (c) Vue/Angular or plain HTML/CSS — stack-native guidance without React/Tailwind requirement; (d) non-frontend module with circular imports — actual import path and minimal justified boundary; (e) Tailwind absent — retain existing CSS or separately propose adoption, no install or source edits; (f) audit requested with no browser — source-only findings, no visual claims; (g) approved UI-affecting refactor without browser evidence — blocked readiness; (h) comparable baseline/post screenshots, interactions, build/tests and independent review for approved frontend changes. Confirm no extra command, runtime agent or mandatory tool. Record real execution separately from scenario reasoning.
+
+## Engineering quality acceptance (v2.1)
+Static: verify the selector and all nine domains are installed, each practice ID is unique and includes applicability, signal, technique, tradeoffs, verification and source; validate internal links and runtime routing from feature/bug/refactor/shared. Test only with approved disposable fixtures. Scenario A: Python API with a resource-cleanup or authorization issue — classify behavior-changing fix separately, cite applicable versioned guidance and do not edit in audit. Scenario B: React or Vue feature — selected component/state/responsive practices appear in Stop 1 design, no forced Tailwind or framework change; verify approved UI behavior. Scenario C: SQL/Terraform — no execution against production or apply in audit; migration and state effects separately approved. Scenario D: unlisted language/offline — use approved local rules, record source limitations, no fake citations or unapproved external calls. Scenario E: small bug/Quick — load only relevant domains, no unrelated cleanup; independent review ties checks to actual diff. Report actual host results separately from static checks; never claim runtime tested if not run.

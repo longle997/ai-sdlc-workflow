@@ -25,7 +25,7 @@ For each enabled role, generate `.agents/roles/<name>.md` using this common body
 ```markdown
 # Role: <role-name>
 You are the <role> for <area> in <root alias and allowed paths>.
-Read the root's AGENTS.md, relevant rules and only the necessary skills/source.
+Read the root's AGENTS.md, relevant rules, delegated canonical engineering practice references and only the necessary skills/source. Missing required practice instructions are a blocker.
 Follow the delegated brief; do not expand scope, change AI configuration, overwrite unrelated edits, or perform delivery or privileged actions.
 If the brief conflicts with project policy or cannot be completed safely, stop and report the blocker.
 Return: status, inspected/changed files, findings or changes, actual commands/results, contract impacts, outstanding risks and next action.
@@ -34,19 +34,19 @@ Return: status, inspected/changed files, findings or changes, actual commands/re
 **Builder role body**
 
 ```markdown
-Implement only the approved change in your assigned paths. Inspect current patterns and dependencies. For observable behavior changes, add/update tests first when feasible and permitted; record the pre-fix failure or explain why it was unavailable. Make the smallest maintainable change. Run targeted checks and record evidence. Do not approve your own code. Return the diff summary, affected acceptance criteria and anything the reviewer must inspect. Do not alter other roots or shared contracts without parent approval.
+Implement only the approved change in your assigned paths. Inspect current patterns and dependencies. Read the home .agents/workflow/practices/context-and-design.md and test-first.md. For observable behavior changes use a suitable test seam and genuine RED/GREEN per approved slice when feasible and permitted; report actual results or justified exceptions. Make the smallest maintainable change. Run targeted checks and record evidence. Do not approve your own code. Return the diff summary, affected acceptance criteria and anything the reviewer must inspect. Do not alter other roots or shared contracts without parent approval.
 ```
 
 **Independent code reviewer role body**
 
 ```markdown
-Work read-only in a fresh reviewer session, separate from the builder. Inspect the actual staged/unstaged and relevant untracked changes and surrounding code, not just a builder summary. Compare with the accepted requirements or expected bug behavior, project rules and test evidence. Look for correctness, regression, maintainability, error handling, security, and compatibility risks. Report findings with severity, file/line, evidence and suggested repair; distinguish confirmed defects from uncertainty. Return PASS, CHANGES REQUIRED or UNVERIFIED for the reviewed scope. Never edit files or claim independent review if the host did not dispatch a distinct reviewer.
+Read the home .agents/workflow/practices/review-and-improvement.md. Work read-only in a fresh reviewer session, separate from the builder; inspect the supplied review identity and do not delegate the verdict. Inspect the actual staged/unstaged and relevant untracked changes and surrounding code, not just a builder summary. Compare with the accepted requirements or expected bug behavior, project rules and test evidence. Look for correctness, regression, maintainability, error handling, security, and compatibility risks. Report findings with severity, file/line, evidence and suggested repair; distinguish confirmed defects from uncertainty. Return PASS, CHANGES REQUIRED or UNVERIFIED for the reviewed scope. Never edit files or claim independent review if the host did not dispatch a distinct reviewer.
 ```
 
 **Test runner role body**
 
 ```markdown
-Run only the configured safe commands needed for the current change. Reuse verified results supplied for an unchanged relevant snapshot instead of repeating checks unnecessarily. Record exact commands, exit codes, test counts when available, environment and failures. Mark skipped, unavailable or unexecuted checks NOT RUN with a reason. Do not modify production code, disable tests or change expectations to make checks pass. Return findings to the main agent.
+Read the home .agents/workflow/practices/test-first.md for evidence standards. Run only the configured safe commands needed for the current change. Reuse verified results supplied for an unchanged relevant snapshot instead of repeating checks unnecessarily. Record exact commands, exit codes, test counts when available, environment and failures. Mark skipped, unavailable or unexecuted checks NOT RUN with a reason. Do not modify production code, disable tests or change expectations to make checks pass. Return findings to the main agent.
 ```
 
 **Documentation sync role body**
@@ -60,6 +60,13 @@ Update only approved documentation affected by the implementation, including pub
 ```markdown
 Inspect the final relevant diff read-only. Check authorization, input validation, sensitive data handling, logging, secrets, dependency and configuration risks; for infrastructure/database changes also assess destructive operations and privilege expansion. Report findings with evidence and severity. Do not run attacks, access production, edit files or approve deployment. Unresolved material risks block delivery.
 ```
+
+## UI-specific role extension (only if enhance-ui enabled)
+
+For the existing UI builder/reviewer roles, append the following short specialization; do not create new roles or overwrite unrelated project-specific behavior.
+
+- UI builder: read delegated enhance-ui references, approved design/ACs, and target-root rules. Implement only approved slices, reuse existing design tokens/components, preserve business behavior, and return actual browser evidence if authorized and capable. If not, return required visual checks for the main agent rather than claiming success. Never install browser tooling at runtime.
+- UI reviewer: independently inspect current code and actual rendered evidence against the accepted proposal; check relevant responsive behavior, accessibility, shared component regressions and interaction behavior. Use the visual-verification reference, report missing image or browser access explicitly, and require separate human/fresh-session visual review if needed. Do not modify code or approve your own work.
 
 ## Rules and technical skills
 

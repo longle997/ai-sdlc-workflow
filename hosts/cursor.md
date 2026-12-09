@@ -29,6 +29,10 @@ Use supported native read-only and model metadata if available; otherwise disclo
 
 Try native canonical discovery of `.agents/skills`; if unavailable, generate thin `.cursor/skills` entries using setup/shared-configuration.md. Do not register an identical `.cursor/commands` entry unless skills are unsupported and a command-only fallback is explicitly approved. Ensure one visible entry per skill, manual invocation policy when supported, and explicit-invocation guard in canonical body. Open confirmed workspace with workflow home and all needed roots; verify actual access in Cursor and the chosen local session. Type `/implement-feature quick Add tooltip` or select the skill and give the level/request; `/fix-bug APP-102`; `/explain-code simple How does login work?` or `/explain-code technical Trace login`. For unsupported native discovery use explicit canonical file-based invocation. If cross-root dispatch is unsupported, use scoped sessions and handoffs.
 
+### Tool installation and optional UI workflow
+
+All installation, selected vendor skills, adapter registration, and tool smoke checks are centralized in [setup/tools.md](../setup/tools.md). Do not duplicate install commands or silently install anything. When writable FE and enhance-ui are approved, register its canonical entry using the same native discovery rules; verify local terminal/browser reachability and actual screenshot viewing in this host. Invoke `/enhance-ui Improve mobile itinerary` or select the native skill; use the explicit canonical-file fallback if approved. Keep selected vendor instructions canonical and explicitly read the installed path when needed. If UI tooling is unavailable, report BLOCKED/PENDING rather than claim visual readiness. Browser tooling is not required for the four core workflows unless a project check specifically depends on it.
+
 ### Validate
 
 Use installed Cursor's customization/agent settings and observe actual file loading and dispatch. Run the read-only dry run from setup/validation.md. Record native paths as pending until confirmed. Do not assume agent configuration works because the directory exists.
@@ -38,3 +42,18 @@ References (checked 2026-12-08):
 - https://cursor.com/blog/agent-best-practices (rules and skills concepts)
 - https://cursor.com/docs/context/skills (legacy URL, redirects; verify installed product)
 - https://cursor.com/docs/context/subagents (legacy URL, redirects; verify installed product)
+
+## Feature and bug development tools
+
+Use [setup/tools.md](../setup/tools.md) for all selected source-control, code-discovery, issue-tracker and provider installation, authentication and native configuration. Verify actual terminal access and native MCP capability in this host, including canonical vendor skill path if applicable. Use shared CLI installation across hosts in the same environment and register only the approved MCP adapters needed in this host. Record actual readiness and scope; no duplicate install instructions, broad tool permissions or secret values. Runtime feature/bug skills load the canonical development-tools.md reference; no extra daily workflow or native coordinator is needed.
+
+## Code explanation references (v1.7)
+
+The existing explain-code entry remains unchanged. Verify it resolves all six canonical references relative to its actual SKILL.md, loads only the selected mode, and supports Mermaid or an honest text fallback. Use approved existing read-only code-discovery adapter capability or direct source search. Do not install external skills or renderers from a host wrapper; all optional tooling and provenance are handled by setup/tools.md. No upstream plugin is required.
+
+## Refactoring (v2.0)
+
+Register one native entry for `refactor-code` using the same canonical discovery/wrapper policy. Forward mode and scope unchanged, resolve all six references from the canonical directory, and require explicit invocation. Example: `/refactor-code audit backend`. Default audit is read-only, apply requires Stop 1. Reuse approved local discovery and analyzer capabilities; all optional installation/configuration belongs to setup/tools.md. Verify actual audit-only behavior and independent review route with setup/validation.md; no new agent.
+
+## v2.1 quality reference discovery
+Verify the host can explicitly read the canonical `workflow/practices/engineering-quality/README.md` and selected nested domain references from the approved workflow home. Do not create new discoverable skills for catalog files or duplicate their bodies. Reconcile upgrades at Stop 0.
