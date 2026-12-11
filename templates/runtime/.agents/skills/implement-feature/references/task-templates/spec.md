@@ -4,6 +4,7 @@
 - Based on: intent.md r<revision>
 - Authoritative requirements/design source and revision; local copy status if applicable:
 - Applicable policy IDs, source versions, owners and flagged concerns/disposition:
+- Brainstorming decision references / agreed terminology: <IDs from intent; newly resolved behavior decisions and evidence, no duplicate AC list>
 - Actors / observable workflow: <actual agreed behavior>
 - Business rules, preserved invariants and compatibility: <applicable>
 - Input/output, validation, error and authorization semantics: <applicable>

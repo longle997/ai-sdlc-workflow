@@ -16,9 +16,9 @@ Use host-native visible progress/task UI if it accurately conveys these fields, 
 
 | Workflow / mode | Stage sequence |
 |---|---|
-| Feature Quick | Q1 scope → Q2 compact plan / Stop 1 → Q3 implementation → Q4 independent review and report / Stop 2 |
-| Feature Standard | S1 discovery → S2 specification → S3 technical plan / Stop 1 → S4 implementation → S5 integration/review → S6 report / Stop 2 |
-| Feature Extended | E0 baseline → E1 intent confirmation → E2 spec confirmation → E3 plan / Stop 1 → E4 implementation confirmation → E5 independent review → E6 report / Stop 2 |
+| Feature Quick | Q1 scope / brainstorming → Q2 compact plan / Stop 1 → Q3 implementation → Q4 independent review and report / Stop 2 |
+| Feature Standard | S1 discovery / brainstorming → S2 specification → S3 technical plan / Stop 1 → S4 implementation → S5 integration/review → S6 report / Stop 2 |
+| Feature Extended | E0 baseline → E1 brainstorming / intent confirmation → E2 spec confirmation → E3 plan / Stop 1 → E4 implementation confirmation → E5 independent review → E6 report / Stop 2 |
 | Fix bug | B1 establish defect → B2 diagnose/plan / Stop 1 → B3a regression and repair → B3b verification and independent review → B4 report / Stop 2 |
 | Explain code (both modes) | X1 scope → X2 source investigation → X3 compose explanation/diagram → X4 evidence validation and answer |
 | Enhance UI | U0 environment → U1 browser baseline → U2 audit → U3 design / Stop 1 → U4 implementation → U5 visual verification/review → U6 acceptance/report / Stop 2 |
@@ -62,3 +62,6 @@ Fix-bug, refactor-code and enhance-ui: use chat by default, and only update an e
 ## 6. Final handoff
 
 Summarize actual stage reached, result/limitations, executed roles (main vs genuinely dispatched workers), actual tests/review, pending approvals, and next safe action. For feature link the confirmed task record path and revision; for explanation give the source-grounded answer with a short investigation summary if useful. For short requests fold monitoring into the answer rather than adding boilerplate. If no sub-agent was used, state `Main agent only` where useful; no implication of missing review for read-only tasks. If host lacks visibility or cannot stream progress, disclose that and report observed events at return. Never claim the protocol is a deterministic execution engine or live cross-host monitor.
+
+## Feature brainstorming activity (v2.6)
+Use existing Q1/S1/E1 IDs (E0 is baseline preflight). During the first substantive discovery activity report `Brainstorming`, actual selected provider/load mode (native invocation, reference use, or built-in fallback), main agent as interview owner, and only observed bounded research workers. On each meaningful decision round, report settled/open decision IDs, relevant evidence and next action; use awaiting approval/decision status when waiting for developer. Record into existing feature state/journal only with record-write authority. No extra stage enum, no invented question count, no redundant updates. See [feature brainstorming](../skills/implement-feature/references/brainstorming.md).

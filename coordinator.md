@@ -1,6 +1,6 @@
 # AI Agent Workflow — Setup Coordinator
 
-Version 2.5 | New projects | Copilot · Cursor · Claude Code · Codex
+Version 2.6 | New projects | Copilot · Cursor · Claude Code · Codex
 
 This is the internal setup procedure invoked by the public [README.md](README.md). It is a setup guide, not a runtime agent, skill, plugin or service. Do not install it into the project's always-on context. Keep this folder intact while setting up. The selected coding assistant remains the main agent during daily development.
 
@@ -30,6 +30,7 @@ Read [setup/tools.md](setup/tools.md), [setup/shared-configuration.md](setup/sha
 - Model policy per selected host: default/inherit for builders where supported; preferred available model for supporting roles. Never assume Sonnet is available in Codex. Respect organization policy; request approval for material fallback.
 - Delivery per root: confirm actual source-control interface, remote provider/host/project (or local only), base branch, branch naming, commit/push/review policy and feature task-record parent and record commit policy, plus other-workflow notes location. Ask which issue tracker and collaboration adapter the developer already uses, or whether manual handoff is preferred. No product defaults.
 - Tool plan: follow tools.md capability catalog and generic profile; inspect first and ask which tools the developer uses or wants to enable, including native, CLI, MCP, internal, manual or disabled options. Resolve exact official/approved installation and configuration per host/environment/root. For writable FE offer enhance-ui and confirm chosen browser adapter, startup/origins, test data, artifact path and screenshot viewing. Do not install yet.
+- Feature brainstorming: confirm whether the developer wants the approved `grill-with-docs` composition, another approved interview provider or the built-in protocol. Use tools.md for external-skill profile and scope; inspect existing glossary/ADR layout and confirm shared-doc write policy. Default to task-record-only writes with per-task grant. No automatic shared-doc writes.
 - Refactoring: confirm supported language/framework targets, project conventions, approved reference sources, optional read-only analyzer capabilities, and characterization-test policy. No product is required; record limitations and read-only audit scope.
 - Code explanation: confirm any approved source-discovery adapter supports strictly read-only local queries (including no cache/log writes); otherwise use direct source. Optional local renderer and upstream reference-only skills follow the same generic profile. Workflow explanation procedures need no extra installation.
 - Shared configuration: existing sources to retain, canonical locations, host-native discovery or compatibility wrappers, and any capability blockers. No duplicate editable instruction bodies.
@@ -115,3 +116,6 @@ Include the canonical `workflow/execution-monitoring.md`, updated skill entries,
 
 ## Lifecycle quality (v2.4)
 Include the entire canonical workflow/lifecycle directory, revised shared routing and feature templates in the Stop 0 file plan. Generate a concise authority/control profile in home AGENTS.md or linked approved appendix; no mandatory separate policy file. Use setup/lifecycle-controls.md for decisions and tools.md for any approved tool installation. Validate control assurance per host/action and eval cases; do not run live deployment or production tests. Upgrades preserve existing records and do not silently migrate state. Runtime review-feedback and maintenance handoffs use the existing skills and approvals. Report generated, tested and unverified separately.
+
+## Document-grounded feature brainstorming (v2.6)
+Include the complete feature directory with [brainstorming.md](templates/runtime/.agents/skills/implement-feature/references/brainstorming.md) and updated intent/spec templates in the approved file plan. Use [setup/tools.md](setup/tools.md) for the optional upstream composition; resolve dependency paths and immutable revision during setup and validate the actual selected host. Record provider, load mode, approval, paths/revision, shared-doc policy and fallback in AGENTS.md. Do not add a daily command, runtime agent, full upstream plugin or mandatory tool. Existing task records are not migrated or forced to repeat discovery. Validate the new scenarios in setup/validation.md.

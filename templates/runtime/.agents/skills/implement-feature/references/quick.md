@@ -12,13 +12,15 @@ Apply development-tools.md A/B: retrieve explicitly supplied issue if approved; 
 
 **Objective:** establish the requested behavior and confirm Quick is appropriate.
 
+**First activity — brainstorming:** run [brainstorming.md](brainstorming.md) after minimal intake; use a compact decision round or confirm the already clear understanding. The procedure below supplies source facts and scope; integrate it into the same interview, not a second questionnaire. Obtain shared-understanding confirmation before Q2. This does not replace Stop 1.
+
 **Read:** the request or approved ticket, home and target AGENTS.md, applicable rules, relevant existing implementation and tests, and the `context-and-design.md`, `discovery-and-coverage.md` and `delegation-and-workspace.md` references under `../../../workflow/practices/`.
 
 **Do:**
 - Identify current observable behavior, desired outcome and the reason for change. Find the real entry point, the existing pattern/helper to reuse, affected callers and closest test seam. Inspect Git root, branch/HEAD and dirty changes; do not modify them.
 - Determine affected paths and contracts. Do not confuse a visible repository with an approved writable one. Exclude unrelated work explicitly.
 - Apply compact Example Mapping: identify accepted behavior rules, a representative example and any meaningful failure/boundary case. Do not add an AC for every input example. Use existing requirements as evidence; do not invent new business decisions.
-- Ask only questions whose answers materially change behavior, scope, risk or verification. If the request is a defect rather than new behavior, propose `fix-bug`. If shared contracts, data migrations, authorization, rollout compatibility or unclear behavior create substantial risk, propose Standard/Extended instead and wait; do not silently continue as Quick.
+- Within the brainstorming session, ask only questions whose answers materially change behavior, scope, risk or verification. If the request is a defect rather than new behavior, propose `fix-bug`. If shared contracts, data migrations, authorization, rollout compatibility or unclear behavior create substantial risk, propose Standard/Extended instead and wait; do not silently continue as Quick.
 
 **Persist:** initialize state.json immediately when the folder is confirmed, and write intent.md during Q1; record unresolved decisions and the actual baseline.
 

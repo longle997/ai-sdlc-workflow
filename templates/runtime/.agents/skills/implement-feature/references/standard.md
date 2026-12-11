@@ -12,13 +12,15 @@ Apply development-tools.md A/B: retrieve explicitly supplied issue if approved; 
 
 **Objective:** understand the problem, current behavior and real project constraints before proposing a solution.
 
+**First activity — brainstorming:** run [brainstorming.md](brainstorming.md) after minimal intake, using the following discovery activities as factual inputs. Do not conduct a second duplicate interview. Confirm the consolidated understanding before S2; Stop 1 remains separate.
+
 **Inputs:** request/ticket, home and relevant AGENTS.md, applicable local rules/skills, existing contracts, tests, source and Git state. Load `context-and-design.md`, `discovery-and-coverage.md` and `delegation-and-workspace.md` from the practices directory.
 
 **Execution:**
 - Establish who needs the feature, why, current behavior and desired measurable outcome. Identify the source of every important claim (ticket, developer decision, actual source, test or approved contract). Mark facts, inferences and unknowns separately.
 - Trace the relevant entry point → business logic → persistence/external boundary → consumer, only as applicable. Inspect existing patterns, validation, permissions, error behavior, tests and dependencies. Record root/path/symbol references, not generic framework assumptions. Extend inspection only for concrete unresolved dependencies.
 - Build an impact map: included writable, reference-only and excluded roots; actual branch/HEAD, dirty changes and relevant checks. Identify the producer and consumer of each affected contract. Do not touch unrelated work.
-- Apply decision-driven Grilling. List material behavior decisions with prerequisites, feasible options, recommendation and reason. Resolve source-answerable questions yourself. Ask independent unanswered decisions together; ask dependent decisions after prerequisites are settled. Do not use a recommended default as acceptance of a consequential product decision.
+- Use the canonical brainstorming decision rounds to resolve material behavior decisions; record confirmed terminology and examples and their evidence. Continue newly discovered material questions in S2/S3 without repeating resolved questions.
 - Distinguish defect vs new behavior, accepted requirement vs idea, and business uncertainty vs technical choice. If this is a defect propose `fix-bug`. Record scope and non-goals; do not expand the feature merely because adjacent code could be improved.
 
 **Persist:** initialize state.json immediately when the folder is confirmed, and write intent.md during S1.

@@ -12,6 +12,8 @@ Apply development-tools.md A/B: retrieve explicitly supplied issue if approved; 
 
 **Objective:** understand the task boundaries and prepare decision-driven discovery, not design the solution yet.
 
+This is read-only preflight for [brainstorming.md](brainstorming.md); the substantive interview begins in E1. Do not turn E0 into a competing design stage.
+
 **Read:** request or approved ticket, home/target AGENTS.md, applicable project rules, current source and tests, `context-and-design.md`, `discovery-and-coverage.md`, `delegation-and-workspace.md` from the practices directory.
 
 **Execution:**
@@ -28,11 +30,13 @@ Apply development-tools.md A/B: retrieve explicitly supplied issue if approved; 
 
 **Objective:** reach agreement on the problem and success outcome before deciding the detailed behavior or implementation.
 
+**First substantive activity — brainstorming:** execute [brainstorming.md](brainstorming.md) with the E0 baseline. Use E1 intent confirmation as the shared-understanding confirmation for this phase (one receipt, not duplicate gates). Continue unresolved specification/design questions in E2/E3 only when their prerequisites are settled.
+
 **Read:** discovery-and-coverage, context-and-design, review-and-improvement practices. Use the baseline from E0.
 
 **Execution:**
 - Establish the user/business problem, current experience, desired outcome, affected users and value. Capture constraints, non-goals, expected impact and success signals; distinguish supported facts from assumptions. Do not assume that the ticket's proposed solution is the only answer.
-- Apply dependency-driven Grilling: identify consequential decisions, what each depends on, feasible options, your recommendation and why. Resolve source-answerable facts by inspecting the relevant source; group independent questions, ask dependent ones only after prerequisites are settled. Do not ask every possible question or manufacture uncertainty. A developer's silence is not consent.
+- Apply the canonical brainstorming rounds; record material decisions, precise terms and scenario evidence. Do not manufacture uncertainty or silently accept a proposed default. Preserve the separate E2/E3 approvals.
 - If a credible security/compatibility/data concern threatens the intent, surface it now and decide whether it belongs in scope. Do not hide unresolved questions by writing an optimistic intent.
 
 **Required artifact — intent.md:**

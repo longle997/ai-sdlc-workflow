@@ -86,3 +86,6 @@ Ensure every enabled skill can read the single workflow-home `.agents/workflow/e
 
 ## Lifecycle quality and control assurance (v2.4)
 Follow [lifecycle setup](../setup/lifecycle-controls.md) and [eval catalog](../setup/evals.md). Keep one canonical lifecycle directory with shared workflow; native wrappers do not duplicate policy. Verify the actual installed host/surface's permissions, hooks and dispatch visibility against official documentation only if selected. No assumed hook compatibility, auto-accept, admin overrides or extra installation. Test selected controls on disposable fixtures and report observed scope; unavailable mandatory control blocks affected work. Provider-neutral manual fallback remains available for optional capabilities.
+
+## Feature brainstorming integration (v2.6)
+Keep one canonical feature skill with its full references including brainstorming.md. Use the approved generic profile in [tools.md](../setup/tools.md) for the optional upstream wrapper and dependency set; verify actual host invocation/read access and permission scope, otherwise reference-only or built-in fallback. Do not install duplicates or add a new mandatory daily entry. Main agent leads the interview and records actual executor/provider; no automatic shared glossary/ADR writes or source edits. Existing task gates remain intact.

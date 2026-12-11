@@ -10,6 +10,8 @@
 - In scope: <feature boundary>
 - Out of scope / non-goals: <explicit exclusions>
 - Constraints and dependencies: <actual limits, policy, compatibility>
+- Brainstorming: <actual provider/mode, shared-understanding confirmation reference or pending; no Stop 1 authority>
+- Domain terms: <agreed vocabulary, meaning, scope, source/decision ID; proposed shared-doc changes only if needed>
 - Decisions: <ID, decision, rationale, source or explicit user confirmation>
 - Open questions / risks: <blocking vs deferred, owner or next decision>
 
