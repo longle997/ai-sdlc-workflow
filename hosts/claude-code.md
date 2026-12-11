@@ -79,3 +79,6 @@ Follow [lifecycle setup](../setup/lifecycle-controls.md) and [eval catalog](../s
 
 ## Feature brainstorming integration (v2.6)
 Keep one canonical feature skill with its full references including brainstorming.md. Use the approved generic profile in [tools.md](../setup/tools.md) for the optional upstream wrapper and dependency set; verify actual host invocation/read access and permission scope, otherwise reference-only or built-in fallback. Do not install duplicates or add a new mandatory daily entry. Main agent leads the interview and records actual executor/provider; no automatic shared glossary/ADR writes or source edits. Existing task gates remain intact.
+
+## UI enhancement modes (v2.7)
+If enabled, invoke `enhance-ui preserve [audit] <goal>` or `enhance-ui redesign [audit] <page>` using this host's native invocation syntax or canonical explicit-file fallback. Preserve is default. Verify selected optional design provider is readable/usable in this host under concept-only constraints and record actual capabilities; do not require provider or add another daily entry. Browser evidence, cross-page approval and independent review remain required.

@@ -30,3 +30,6 @@ Agree on what to change and how to verify it before touching application code. R
 ## Exit / Stop 1
 
 Present proposal revision and exact scope. Wait for explicit developer approval of current visual direction, ACs, allowed edits and ordinary local checks. Do not implement based on silence, initial request, a general compliment or approval of audit startup. An unresolved material design decision blocks implementation. Any material change after approval must return to Stop 1 with revised proposal; routine corrective refinement within approved scope is allowed and reverified. Approval does not authorize dependency installs, production access, external delivery or wider scope.
+
+## Mode and group approval (v2.7)
+Use [cross-page consistency](cross-page-consistency.md) in both modes. Include group IDs, every known affected consumer, exceptions, selected propagation scope and route/state proof matrix. In preserve mode retain visual language and intentional variants. In redesign mode follow [redesign brainstorming](redesign-brainstorming.md); concept selection alone is not Stop 1. Amend this procedure’s existing-brand concept requirement only for explicitly approved redesign scope. No excluded consumer may be changed indirectly.

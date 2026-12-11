@@ -153,3 +153,6 @@ Install exactly one canonical `workflow/execution-monitoring.md` in the workflow
 
 ## Lifecycle controls (v2.4)
 Read [lifecycle-controls.md](lifecycle-controls.md). Store authority/control profile once and link per-root rules; use existing policy/REVIEW.md if authoritative. Copy complete lifecycle references; explain-code stays read-only and does not load implementation procedure. Optional scripts or hooks are separate Stop 0 selections, never automatically copied to runtime. Preserve existing protections and avoid duplicated policy text.
+
+## UI mode and concept capability (v2.7)
+When enhance-ui enabled, record preserve as default; authorized route/role scope and design-system sources; optional concept provider profile/path/version and concept-only permissions, allowed artifact destinations, data policy, dependencies, actual smoke evidence/status and built-in fallback. Copy all eight UI references in canonical directory; no vendor body duplication or new daily command. Keep browser baseline required in both modes.

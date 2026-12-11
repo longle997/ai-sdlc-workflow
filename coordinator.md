@@ -1,6 +1,6 @@
 # AI Agent Workflow — Setup Coordinator
 
-Version 2.6 | New projects | Copilot · Cursor · Claude Code · Codex
+Version 2.7 | New projects | Copilot · Cursor · Claude Code · Codex
 
 This is the internal setup procedure invoked by the public [README.md](README.md). It is a setup guide, not a runtime agent, skill, plugin or service. Do not install it into the project's always-on context. Keep this folder intact while setting up. The selected coding assistant remains the main agent during daily development.
 
@@ -119,3 +119,6 @@ Include the entire canonical workflow/lifecycle directory, revised shared routin
 
 ## Document-grounded feature brainstorming (v2.6)
 Include the complete feature directory with [brainstorming.md](templates/runtime/.agents/skills/implement-feature/references/brainstorming.md) and updated intent/spec templates in the approved file plan. Use [setup/tools.md](setup/tools.md) for the optional upstream composition; resolve dependency paths and immutable revision during setup and validate the actual selected host. Record provider, load mode, approval, paths/revision, shared-doc policy and fallback in AGENTS.md. Do not add a daily command, runtime agent, full upstream plugin or mandatory tool. Existing task records are not migrated or forced to repeat discovery. Validate the new scenarios in setup/validation.md.
+
+## UI consistency and redesign (v2.7)
+For enabled enhance-ui, confirm authorized route/role scope, design-system sources, test fixtures, shared consumer boundaries and optional concept capability (native, approved vendor skill/tool, internal/manual, or built-in). Reuse existing browser and knowledge profiles. Record provider details and concept-only restrictions separately from browser readiness; no provider required for preserve mode. Copy all eight UI references; validate both modes and no-edit audit modifier. Follow setup/tools.md for approved provider acquisition. No application source changes during setup.

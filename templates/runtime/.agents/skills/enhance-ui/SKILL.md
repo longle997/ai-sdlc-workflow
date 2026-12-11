@@ -1,6 +1,6 @@
 ---
 name: enhance-ui
-description: Audit the running local frontend, propose evidence-backed UI/UX improvements, obtain design approval, implement incrementally, and verify rendered behavior.
+description: Audit cross-page UI consistency while preserving the design, or brainstorm an explicitly requested redesign with approved design providers; obtain scoped approval, implement and verify actual rendered behavior.
 ---
 
 # Enhance UI — browser-driven visual and UX engineering
@@ -9,7 +9,7 @@ description: Audit the running local frontend, propose evidence-backed UI/UX imp
 
 Read [execution-monitoring.md](../../workflow/execution-monitoring.md) at invocation. Announce actual stage, mode and executor; report meaningful stage transitions, real worker dispatch/return, evidence, blockers, approval waits and final outcome using its stage map. This does not change this skill’s scope, read/write permissions, delegation rules or gates. No invented worker/model or live telemetry. If required reference is missing, disclose the setup defect and use only the workflow’s permitted bounded actions; do not claim full compliance.
 
-Explicit invocation only. Accept a page, journey, issue or goal; no mode required. A request to audit only ends with the proposal without editing. The native main agent coordinates; reuse existing UI builder/reviewer. Do not add a designer agent or external framework. Use the confirmed workflow home, not the current terminal directory, to resolve references. Read home AGENTS.md, relevant FE and dependency-root guidance and [shared workflow](../../workflow/shared.md) in full. All shared safety, independent review, evidence and delivery gates apply; this skill specializes discovery and verification. Before Stop 1, the only exception to read-only planning is explicitly approved local process startup, isolated browser interactions and sanitized evidence capture; no application code/config edits, real data writes or installs.
+Explicit invocation only. Accept `[preserve|redesign] [audit] <page, journey, issue or goal>`. Default `preserve`; explicitly requested new visual direction routes to `redesign` and confirm mode before concepting if unclear. `audit` is an independent no-edit modifier in either mode. Existing unqualified commands retain preserve behavior. In both modes search for similar UI across authorized pages and shared consumers before proposal; discovery is not edit authority. Read [cross-page consistency](references/cross-page-consistency.md). In redesign only, read [redesign brainstorming](references/redesign-brainstorming.md) and select approved provider or fallback. A request to audit only ends with the proposal without editing. The native main agent coordinates; reuse existing UI builder/reviewer. Do not add a mandatory designer agent or external framework. Optional approved design providers are concept-only helpers, not autonomous implementers. Use the confirmed workflow home, not the current terminal directory, to resolve references. Read home AGENTS.md, relevant FE and dependency-root guidance and [shared workflow](../../workflow/shared.md) in full. All shared safety, independent review, evidence and delivery gates apply; this skill specializes discovery and verification. Before Stop 1, the only exception to read-only planning is explicitly approved local process startup, isolated browser interactions and sanitized evidence capture; no application code/config edits, real data writes or installs.
 
 ## Required inputs and capabilities
 
@@ -21,11 +21,11 @@ Explicit invocation only. Accept a page, journey, issue or goal; no mode require
 
 | Stage | Read before activity | Required result / gate |
 |---|---|---|
-| U0/U1 — scope, local startup, baseline | [browser-audit](references/browser-audit.md) | Running local target, actual screenshot/journey baseline, recorded conditions |
-| U2 — audit | [design-principles](references/design-principles.md), [responsive-accessibility](references/responsive-accessibility.md) | Prioritized findings tied to evidence and user impact |
-| U3 — proposal | [design-proposal](references/design-proposal.md) | Design concept, measurable ACs, scope, verification plan; **Stop 1 approval** |
+| U0/U1 — scope, local startup, baseline | [browser-audit](references/browser-audit.md) | Running local target, actual screenshot/journey baseline, route/consumer inventory, recorded conditions |
+| U2 — audit | [design-principles](references/design-principles.md), [responsive-accessibility](references/responsive-accessibility.md) | Prioritized findings grouped across routes, intentional variants and coverage gaps; redesign brief when selected |
+| U3 — proposal | [design-proposal](references/design-proposal.md) | Preserve proposal or selected redesign concept, grouped propagation choices, measurable ACs, scope, verification plan; **Stop 1 approval** |
 | U4 — implementation | [visual-verification](references/visual-verification.md), relevant design/accessibility references | Incremental approved changes with browser feedback and real checks |
-| U5 — independent review and verification | [visual-verification](references/visual-verification.md), [responsive-accessibility](references/responsive-accessibility.md) | Comparable before/after evidence, AC results, snapshot-bound independent review |
+| U5 — independent review and verification | [visual-verification](references/visual-verification.md), [responsive-accessibility](references/responsive-accessibility.md) | Comparable before/after evidence across affected consumers, concept fidelity if redesign, AC results, snapshot-bound independent review |
 | U6 — acceptance and delivery | [visual-verification](references/visual-verification.md), shared.md | Developer accepts visual result; separate Stop 2 for authorized delivery and Stop 3 for issue update |
 
 Load shared engineering practices at each activity using shared routing: discovery/coverage for user goal/ACs; context/design for existing components and smallest complete change; delegation/workspace for roots and workers; test-first for behavioral test seams/checks; review/improvement for approvals and independent review. Do not read unrelated technical rules/skills. UI-specific instructions supplement, not weaken, shared rules. Keep mandatory rules; if instructions conflict, stop for clarification. No skipping approval because a design appears obvious.

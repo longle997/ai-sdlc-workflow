@@ -30,3 +30,6 @@ Also record Git roots/HEAD and dirty scope, exact commands/results, process owne
 ## Exit criteria
 
 Correct application rendered in authorized environment; screenshots actually inspected; target journeys and viewports covered or explicitly incomplete; baseline conditions recorded. Missing required coverage blocks a complete audit; present partial evidence and ask for safe remediation, not a redesign based on guesses. No code edits yet.
+
+## Cross-page discovery (v2.7)
+Use [cross-page consistency](cross-page-consistency.md) from U1 through U3; inventory authorized routes and similar components beyond the requested seed, inspect relevant rendered candidates, explicitly record inaccessible/sampled surfaces. Start no extra services or roles without permission.
