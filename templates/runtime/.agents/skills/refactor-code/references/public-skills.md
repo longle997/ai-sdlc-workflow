@@ -1,3 +1,0 @@
-# R1 — External reference provenance
-
-No fixed language or public skill list is shipped. All approved technical guidance is discovered and retrieved at setup/refresh using the generic project knowledge setup procedure. At runtime use [project knowledge](../../../workflow/project-knowledge.md) to resolve verified local references and their provenance. Public skill suggestions are supplementary unless an authoritative applicable source supports the rule. Never execute or download an upstream skill during audit, bypass permissions, or present unverified guidance as official. If coverage is missing, request setup/refresh or report bounded local evidence only.

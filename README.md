@@ -1,105 +1,293 @@
-# AI Agent Workflow Setup v2.7 — Cross-page UI consistency and redesign
+# AI Agent Workflow Setup v2.9
 
-One setup kit for GitHub Copilot, Cursor, Claude Code and Codex. Configure project-specific agents, shared rules and skills for a single repository or multiple repositories. No external SDLC framework or custom installer required. Approved project/browser tools are configured during setup when needed.
+**Complete fresh-install kit · Skill composition · Manual provider maintenance**
 
-## Quick start
+Our setup kit defines how software development is coordinated. Approved marketplace skills define how specialized engineering activities are performed.
 
-1. Open your project (or its existing workspace) in your coding assistant. Extract this complete kit or clone the kit repository into an accessible location; keep its directory structure, including hidden folders. You may keep the kit outside application repositories. The assistant must be able to read it.
-2. Tell the AI:
+This is the complete current kit, not a patch or an update guide. No previous kit, installed marketplace skill, fixed technology stack or separate orchestration service is required. It supports new and existing projects, monorepos and multi-repository workspaces, and Codex, Cursor, Claude Code and GitHub Copilot (subject to verified host capabilities).
 
-   > Use this kit and setup for me.
+## 1. Start here: fresh setup
 
-3. Answer the setup questions about coding assistants, backend/frontend/SQL/Terraform scope, repository locations and workspace, existing conventions, tests, models, UI enhancement, required tools and optional integrations. If multiple repositories are needed, follow the workspace instructions provided by the assistant.
-4. Review the proposed files and approve the exact configuration and separately listed tool installation actions at Stop 0. The assistant creates approved configuration, installs approved missing tools, and verifies capabilities before handoff. Review and commit the setup yourself.
+1. Extract this entire archive into a location accessible to your coding assistant. Preserve hidden directories, particularly `templates/runtime/.agents/`.
+2. Open your application repository or the relevant multi-root workspace in your preferred coding assistant. For a greenfield project, open the intended project location.
+3. Give the assistant access to the extracted kit and say:
 
-## Instructions for the AI — start here
+   ```text
+   Use this kit and setup for me.
+   ```
 
-When the developer asks to use this kit for setup (including the short prompt above), treat this README as the public entry point. Read [coordinator.md](coordinator.md) in full, then follow its interview, inspection, module selection, Stop 0 approval, generation and validation instructions. Resolve links relative to this kit's actual directory. Always read [setup/best-practices.md](setup/best-practices.md) to discover and retrieve approved project-specific references during setup. Always read [setup/tools.md](setup/tools.md) during setup, including upgrades; detect prerequisites, propose exact installation/configuration actions and execute approved missing-tool setup and smoke checks before declaring readiness. Read only selected host guides and other required setup modules. If the kit or required repositories are not accessible, ask for the missing location/access; do not guess or silently substitute a different workflow. Do not create files, install tools, or alter IDE settings before Stop 0. No application changes or implicit permission to download packages. Do not install this README or coordinator as an always-on runtime instruction or agent. For an existing installation, inspect and reconcile it with approval; preserve customizations.
+4. The assistant reads [coordinator.md](coordinator.md), inspects the project and existing capabilities, and asks only for unresolved choices. For a new project it asks about the intended stack, architecture and constraints instead of inventing them.
+5. Review the proposed roots, roles, models, project rules, tools, providers, paths, permissions and validation plan. **Stop 0:** approve the exact setup changes and any required network/install actions before they occur.
+6. The assistant generates the canonical project configuration, acquires only selected approved dependencies, creates any required host entries, and validates actual readiness. Review its evidence and any blocked or unavailable capabilities.
 
-The coordinator is the internal setup procedure, not a runtime Coordinator. Once installed, the selected IDE's main agent handles daily tasks.
+Setup does not modify application source, commit, push, update issues or deploy. Do not blindly copy generated host examples or install all candidate providers. If a host lacks a capability, use a verified fallback or block the dependent operation. After setup, the native main agent coordinates daily work; the setup archive is not a runtime dependency.
 
-## Feature brainstorming (v2.6)
+## 2. What the kit provides
 
-Every new feature begins with document-grounded brainstorming: minimal intake, inspect relevant code and existing domain docs, resolve consequential questions in dependency order, agree vocabulary and concrete scenarios, confirm understanding, then continue the selected level. Quick keeps this compact; Standard uses S1, Extended uses E1 after E0 preflight. Optional approved upstream `grill-with-docs` (with its `grilling` and `domain-modeling` dependencies) is configured during setup via [tools.md](setup/tools.md); otherwise the built-in session remains mandatory. No separate daily command, runtime downloads or automatic glossary/ADR edits. Decisions are recorded in the existing four feature files; shared-doc changes require separate approval. See [brainstorming.md](templates/runtime/.agents/skills/implement-feature/references/brainstorming.md). Existing task records can resume without replaying settled discovery.
+| Layer | Responsibility |
+|---|---|
+| Setup | Detect the project, choose workspace scope, generate project-specific configuration, install approved tools and skill providers |
+| Custom workflows | Five development commands plus a manual maintenance command; define stages, inputs, outputs and approval gates |
+| Specialist providers | Approved existing skills for brainstorming, planning, debugging, execution, testing, review, explanation, refactoring and design |
+| Project context | Stack-specific engineering guidance, repository rules, architecture, checks, role/model preferences |
+| Execution | Native main agent and supported, scoped technical subagents; no custom runtime orchestrator |
+| Governance | Canonical task records, policy authority, evidence, monitoring, approval gates and optional verified controls |
 
-## Daily use
+```mermaid
+flowchart TD
+    U[Developer] --> M[Native main agent]
+    M --> W[Custom workflow skills]
+    W --> P[Approved specialist providers]
+    W --> G[Governance and monitoring]
+    P --> K[Project knowledge and tools]
+    K --> A[Main agent or technical subagents]
+    A --> C[Application code and tests]
+    C --> V[Verification and independent review]
+    V --> G
+```
 
-| Task | Copilot / Cursor / Claude Code* | Codex* |
+A workflow defines **what happens next**. A provider defines **how a specialist activity is performed**. Project knowledge defines **which engineering standards apply**. A tool performs an operation; a skill supplies instructions, not necessarily a separate agent or executable. The main agent owns coordination, decisions, state, approvals and reconciliation.
+
+## 3. Complete package structure
+
+```text
+ai_agent_workflow_setup/
+├── README.md
+├── coordinator.md
+├── VALIDATION-v2.9.md
+├── setup/
+│   ├── project.md
+│   ├── tools.md
+│   ├── knowledge.md
+│   ├── validation.md
+│   └── guardrails/
+│       ├── check_frozen.py
+│       └── test_check_frozen.py
+├── hosts/
+│   ├── codex.md
+│   ├── cursor.md
+│   ├── claude-code.md
+│   └── github-copilot.md
+└── templates/runtime/.agents/
+    ├── providers.json
+    ├── workflow/
+    │   ├── providers.md
+    │   ├── execution.md
+    │   ├── governance.md
+    │   ├── verification.md
+    │   ├── execution-monitoring.md
+    │   ├── project-knowledge.md
+    │   └── development-tools.md
+    └── skills/
+        ├── implement-feature/
+        │   ├── SKILL.md
+        │   └── references/
+        │       ├── task-record.md
+        │       └── task-templates/
+        │           ├── intent.md
+        │           ├── spec.md
+        │           ├── plan.md
+        │           └── state.json
+        ├── fix-bug/SKILL.md
+        ├── explain-code/SKILL.md
+        ├── refactor-code/SKILL.md
+        ├── enhance-ui/SKILL.md
+        └── update-skills/SKILL.md
+```
+
+The 32 files include the setup guides, canonical runtime templates, task templates, guardrail scripts and validation report. Upstream provider files and generated project-specific configuration are not included in this count.
+
+### Setup files (used during configuration)
+
+| File | Purpose |
+|---|---|
+| [coordinator.md](coordinator.md) | Coordinate discovery, Stop 0, generation and validation |
+| [project.md](setup/project.md) | Workspace, root access, technical roles/models, project instructions, checks and delivery configuration |
+| [tools.md](setup/tools.md) | Generic tools and approved provider acquisition, exact version pins, dependencies, authentication and smoke tests |
+| [knowledge.md](setup/knowledge.md) | Detect existing stack or ask about greenfield stack; generate project-specific best practices from approved sources |
+| [validation.md](setup/validation.md) | Setup smoke checks, controls and agent evaluation scenarios |
+| [guardrail script](setup/guardrails/check_frozen.py) and [tests](setup/guardrails/test_check_frozen.py) | Optional deterministic selected-file integrity detection; not a security boundary |
+| Host guides | [Codex](hosts/codex.md), [Cursor](hosts/cursor.md), [Claude Code](hosts/claude-code.md), [GitHub Copilot](hosts/github-copilot.md); configure only selected hosts |
+
+### Shared runtime files (loaded at relevant stages)
+
+| File | Purpose |
+|---|---|
+| [providers.json](templates/runtime/.agents/providers.json) | Candidate catalog and actual approved provider bindings |
+| [providers.md](templates/runtime/.agents/workflow/providers.md) | Provider resolution, invocation, compatibility, reconciliation and maintenance contract |
+| [execution.md](templates/runtime/.agents/workflow/execution.md) | Scope, local changes, slices, delegation, workspace and cross-root coordination |
+| [governance.md](templates/runtime/.agents/workflow/governance.md) | Approval gates, policies, artifact authority, delivery, release/maintenance boundaries |
+| [verification.md](templates/runtime/.agents/workflow/verification.md) | Test evidence, proof integrity, plan-to-diff reconciliation, independent review |
+| [execution-monitoring.md](templates/runtime/.agents/workflow/execution-monitoring.md) | Observed stage, executor, provider, activity, evidence and blockers |
+| [project-knowledge.md](templates/runtime/.agents/workflow/project-knowledge.md) | Select applicable generated technical guidance; report missing/stale knowledge |
+| [development-tools.md](templates/runtime/.agents/workflow/development-tools.md) | Approved code exploration, issue/repository tools, browser and other capabilities |
+
+## 4. Daily commands
+
+Use slash invocation in Copilot/Cursor/Claude where supported, `$` in Codex, or explicitly read the canonical SKILL.md if native discovery is unavailable. Host support is checked at setup, not assumed.
+
+| Command | Purpose | Default |
 |---|---|---|
-| Small feature | `/implement-feature quick Add tooltip` | `$implement-feature quick Add tooltip` |
-| Normal feature | `/implement-feature standard APP-101` | `$implement-feature standard APP-101` |
-| Complex feature | `/implement-feature extended APP-102` | `$implement-feature extended APP-102` |
-| Bug repair | `/fix-bug APP-103` | `$fix-bug APP-103` |
-| Beginner-friendly explanation | `/explain-code simple How does login work?` | `$explain-code simple How does login work?` |
-| In-depth explanation | `/explain-code technical Trace login across FE and BE` | `$explain-code technical Trace login across FE and BE` |
-| Audit code quality | `/refactor-code audit backend` | `$refactor-code audit backend` |
-| Propose and apply approved refactors | `/refactor-code apply src/services` | `$refactor-code apply src/services` |
-| Audit and improve UI (optional FE workflow) | `/enhance-ui Improve mobile itinerary` | `$enhance-ui Improve mobile itinerary` |
+| `/implement-feature [quick\|standard\|extended] <ticket or goal>` | Develop a feature through brainstorming, specification, plan, build and verification | Standard |
+| `/implement-feature resume <ID or path>` | Reconcile durable records and continue existing approved work | Recorded profile |
+| `/fix-bug <issue or symptom>` | Diagnose root cause, propose scoped repair, regression-test and review | Evidence-driven |
+| `/explain-code [simple\|technical] <question>` | Explain actual code with diagrams, snippets and examples | Simple, read-only |
+| `/refactor-code [audit\|apply] <scope>` | Evidence-based quality/architecture recommendations, optionally apply after approval | Audit |
+| `/enhance-ui [preserve\|redesign] [audit] <page or goal>` | Cross-page consistency or new visual concepts; verify actual rendering | Preserve; optional skill at setup |
+| `/update-skills [check\|upgrade] [all or capability/binding]` | Manually inspect or upgrade installed marketplace providers | Check all, read-only |
 
-*Use the verified native skill invocation or approved explicit-file fallback for your installed host. These are prompts, not shell commands. Feature defaults to `standard`; explanation defaults to `simple`.
+## 5. Feature development
 
-`explain-code` is strictly read-only: it traces real source code, uses diagrams and cites actual snippets with repository paths and line ranges. It does not implement changes, run tests, call application endpoints or create task notes. See the [explanation skill](templates/runtime/.agents/skills/explain-code/SKILL.md) for its complete behavior.
+[implement-feature](templates/runtime/.agents/skills/implement-feature/SKILL.md) uses one lifecycle with three profiles. Brainstorming is the first substantive stage after minimal authorized intake; `grill-with-docs` is the preferred candidate, with its required dependencies or a built-in fallback. The main agent resolves meaningful decisions with the developer, investigates facts in source/docs, and records confirmed decisions rather than inventing them.
 
-## Evidence-driven refactoring (v2.0)
+```mermaid
+flowchart TD
+    A[Request and intake] --> B[Brainstorm and confirm intent]
+    B --> C[Specify behavior and acceptance criteria]
+    C --> D[Plan implementation and tests]
+    D --> E{Stop 1: approve exact scope}
+    E -->|Approved| F[Build approved slices and test]
+    F --> G[Verify and independently review]
+    G --> H[Report evidence and limitations]
+    H --> I[Stop 2: approve delivery]
+    I --> J[Stop 3: approve issue update if requested]
+```
 
-The [refactor-code skill](templates/runtime/.agents/skills/refactor-code/SKILL.md) detects language/framework versions, scans approved roots, selects applicable official/approved practices and produces prioritized findings with actual before snippets, proposed after snippets, source citations, reasons, risks and verification. Default `audit` is read-only; `apply` still requires Stop 1 before edits. Preserve observable behavior using baseline and post-change checks, independent review and existing delivery gates. No analyzer or external skill is mandatory; select capabilities through tools.md. Upgrade by approving the new complete skill directory, shared workflow integration and host discovery; preserve existing settings.
+| Profile | Depth | Confirmation and review |
+|---|---|---|
+| Quick | Narrow scope, essential decisions and checks, compact documents | Confirm understanding, combined plan Stop 1, independent review |
+| Standard | Structured requirements, contracts, implementation slices and integration checks | Confirm understanding, combined plan Stop 1, independent review |
+| Extended | Detailed WHY/WHAT/HOW, alternatives, risks, compatibility and rollout readiness | Separate intent/spec approvals, Stop 1, implementation evidence confirmation, independent system review |
 
-## Architecture and frontend organization (v2.0)
+All profiles use the same four durable records and delivery gates. Quick is not permission to skip evidence or independent review. Delegate only where actual host capability and scope justify it; otherwise work inline and report missing independent-review capability.
 
-Refactor-code now reviews cohesive component/module boundaries, feature organization, dependency direction and frontend state/data ownership, with actual before/after file trees and snippets. For frontend it evaluates the existing responsive styling system against the applicable project-owned guidance; no CSS library is a universal dependency. New framework or styling-system adoption is a separately approved proposal. See [code organization](templates/runtime/.agents/skills/refactor-code/references/code-organization.md) and [frontend architecture](templates/runtime/.agents/skills/refactor-code/references/frontend-architecture.md). Audit is source-only and read-only; approved frontend refactors affecting rendering or interactions require comparable browser evidence. Upgrade the complete refactor-code directory, reconcile local changes at Stop 0, and validate the new references. In v2.0 this was scoped to refactoring; v2.1 also routes applicable practices into feature planning and targeted bug repair.
+### Canonical task records
 
-Example: `/refactor-code audit frontend organization and responsive styling` (Codex: `$refactor-code audit frontend organization and responsive styling`).
+The developer confirms one task folder and its write grant. Example (the parent path is configurable):
 
-## Code intelligence and visual learning (v1.7)
+```text
+docs/development/APP-101/
+├── intent.md    # WHY: goal, decisions, scope, constraints
+├── spec.md      # WHAT: behavior, rules, acceptance criteria
+├── plan.md      # HOW: approved contract and mutable execution journal
+└── state.json   # STATUS: revisions, approvals, progress and evidence
+```
 
-The explanation skill now loads a focused investigation procedure, exactly one mode reference, diagram guidance and an evidence-quality check. Simple mode teaches purpose, concepts and short source-backed steps; technical mode traces actual call/data paths, contracts, branches and examples. Reuse an approved existing code index (e.g. Graphify) only for verified read-only local queries; otherwise search source directly. The new [public-skill provenance reference](templates/runtime/.agents/skills/explain-code/references/public-skills.md) maps adapted Microsoft Deep Wiki and GitHub techniques to our local references. No full wiki plugin, external skill downloads or extra agents are required. Optional rendering tools or upstream references are configured only through the [tool guide](setup/tools.md), with explicit approval. Explanations remain in chat by default; no graph refresh, runtime execution, network calls or file writes.
+See the [task-record protocol](templates/runtime/.agents/skills/implement-feature/references/task-record.md) and templates for [intent](templates/runtime/.agents/skills/implement-feature/references/task-templates/intent.md), [spec](templates/runtime/.agents/skills/implement-feature/references/task-templates/spec.md), [plan](templates/runtime/.agents/skills/implement-feature/references/task-templates/plan.md) and [state](templates/runtime/.agents/skills/implement-feature/references/task-templates/state.json). Main agent is the single writer of state and journal; resume reconciles actual repository state, provider identities and approvals. Material changes invalidate affected approvals. Updating the journal alone does not invalidate the approved plan contract. Task records are evidence, not new authorization.
 
-## Connected feature and bug workflows (v1.6)
+## 6. Other development workflows
 
-During setup, select capabilities and ask which tools the developer already uses or wants to enable. Native, CLI, MCP, internal and manual options are supported; no named product is installed by default. [setup/tools.md](setup/tools.md) defines one reusable profile, official-source installation planning, permissions and capability smoke checks. Git-managed roots require reliable Git evidence; an extra code index, ticket tracker and provider adapter are optional unless project policy requires them.
+| Skill | Main flow |
+|---|---|
+| [fix-bug](templates/runtime/.agents/skills/fix-bug/SKILL.md) | Investigate actual expected/observed behavior → establish causal evidence → approve minimal repair → RED/frozen regression proof/GREEN or approved evidence exception → verify/review → delivery approval |
+| [explain-code](templates/runtime/.agents/skills/explain-code/SKILL.md) | Local static source investigation → source-grounded explanation, diagrams, snippets and examples; simple or technical depth. No edits, tests/builds, remote retrieval or subagent dispatch. |
+| [refactor-code](templates/runtime/.agents/skills/refactor-code/SKILL.md) | Detect stack and applicable knowledge → audit source and architecture → show before/after, trade-offs, evidence and verification → optional scoped apply with approval → GREEN–REFACTOR–GREEN for behavior-preserving changes |
+| [enhance-ui](templates/runtime/.agents/skills/enhance-ui/SKILL.md) | Observe real UI → find similar elements and shared consumers across relevant pages → preserve or brainstorm redesign → group proposals and obtain approval → implement → verify all approved affected pages and actual screenshots → independent review and visual acceptance |
 
-At runtime, feature and bug skills use the installed `.agents/workflow/development-tools.md` to resolve tickets, select source-search methods, capture Git evidence, plan delivery and link actual PR/MR URLs to the issue after approval. Any code index is a navigation aid, not a source of truth. No cloud semantic indexing, automatic hooks, commits, pushes, PRs/MRs or issue-tracker writes are implied by enabling a tool. Stop 1/2/3 remain unchanged. No additional tool-specific daily command is necessary.
+For UI work, preserve mode keeps the existing design language; redesign mode uses approved concept providers where available. Concept selection alone is not implementation approval. Audit modifier in either mode is no-edit. Excluded pages must not be changed indirectly through a shared component without renewed approval. Unreachable pages and unverified screenshots must be disclosed.
 
-## Browser-driven UI/UX engineering (introduced in v1.5)
+## 7. Approved marketplace skills: provider-based composition
 
-When writable frontend scope is selected, offer `enhance-ui`. Ask which browser adapter the developer uses or prefers; reuse a verified suitable capability, or propose alternatives without selecting one silently. Browser interaction and actual screenshot viewing are required, not a specific product. Testing and accessibility tools are chosen from project needs. Use [setup/tools.md](setup/tools.md); no runtime installation.
+The [provider registry](templates/runtime/.agents/providers.json) ships with 16 capability IDs, 17 candidate entries and **zero active bindings**. These are candidates, not installed or automatically approved skills. The setup assistant may reuse another compatible approved provider or use a local fallback.
 
-The [UI enhancement skill](templates/runtime/.agents/skills/enhance-ui/SKILL.md) starts the actual local frontend with permission, captures and views screenshots, audits user journeys, proposes a design and measurable acceptance criteria, stops for approval before source edits, implements incrementally, re-renders and verifies comparable evidence, and obtains independent review and visual acceptance before separate delivery approval. No browser access or screenshot viewing means no verified visual audit. Audit-only requests stop at the proposal.
+| Capability | Candidate skill | Source |
+|---|---|---|
+| brainstorm | grill-with-docs (and reviewed dependencies) | Matt Pocock |
+| plan | writing-plans | Superpowers |
+| debug | systematic-debugging | Superpowers |
+| execute-inline | executing-plans | Superpowers |
+| execute-delegated | subagent-driven-development | Superpowers |
+| test-first | test-driven-development | Superpowers |
+| review | requesting-code-review | Superpowers |
+| review-response | receiving-code-review | Superpowers |
+| verify | verification-before-completion | Superpowers |
+| worktree | using-git-worktrees | Superpowers |
+| parallel | dispatching-parallel-agents | Superpowers |
+| explain | wiki-qa | Microsoft Deep Wiki |
+| refactor | refactor | GitHub Awesome Copilot |
+| architecture | improve-codebase-architecture | Matt Pocock |
+| ui-concept | frontend-app-builder or frontend-design | OpenAI or Anthropic |
+| finish | finishing-a-development-branch | Superpowers |
 
-## Project-specific engineering knowledge (v2.5)
-The static 55-record technical catalog has been removed. During setup, [best-practice acquisition](setup/best-practices.md) detects each existing stack or asks for the intended stack for new projects, proposes approved official/internal sources, retrieves authorized content after Stop 0 and generates a concise project-owned reference library. The [runtime resolver](templates/runtime/.agents/workflow/project-knowledge.md) selects only relevant local guidance; no runtime downloads or mandatory framework/tool. Refactor, feature, bug and UI workflows use matching reference IDs and evidence; explanation may consult them read-only. Upgrade by approving removal of the old stock catalog and reconciliation of custom rules; retain historical task records. Refresh only by approved setup/refresh, not each task.
+Setup reviews approved origin, exact immutable revision, licenses/notices, required files and dependencies, operations, side effects, tracking ref policy and host compatibility. Acquire only selected approved missing providers and their necessary closure. No automatic full plugin installation. Prefer local explicit reference loading outside auto-discovery; native invocation or reviewed attributed adaptation is possible after compatibility verification. If no compatible provider is available, use the built-in fallback unless project policy requires the missing provider. Provider contracts prevent automatic handoffs, competing plans and unauthorized side effects at the instruction level; actual enforcement requires verified controls.
 
-## Engineering practices and feature execution
+Example: during planning, `implement-feature` requests the `plan` capability. A selected approved `writing-plans` binding guides the main agent, but output goes to the canonical `plan.md` and the agent stops for Stop 1. During build, the selected execution and test-first providers guide scoped implementation. Only relevant provider instructions and project knowledge are loaded at each stage. No runtime installation or automatic upgrades.
 
-The feature and bug workflows now apply five shared practice references at the point of use: decision-driven discovery and Example Mapping, focused source reading and smallest complete change, genuine test-first evidence, scoped delegation and multi-root compatibility, and snapshot-bound independent review. These are procedures, not new commands. Quick reduces planning detail but retains quality gates. See [practice mapping and upgrade notes](PRACTICES.md).
+## 8. Project-specific knowledge and generated layout
 
-## Feature workflow quality (v1.4)
+The kit does not ship a technology-specific best-practice catalog. Setup detects actual manifests, lockfiles, source, frameworks, versions, architecture and test commands; for greenfield projects it asks about intended technologies. It obtains only authorized applicable knowledge from approved official documentation and local policy, records provenance and version applicability, and generates concise project guidance. Reuse that guidance locally and propose targeted refreshes when the stack or policies change.
 
-Each selected level defines objectives, required inputs, concrete execution steps, practice loading, expected outputs and exit criteria. Quick stays compact; Standard separates discovery, specification and design before one plan approval; Extended preserves separate intent/spec/plan/implementation confirmations in one durable task folder. All levels retain shared quality gates. See the [Quick](templates/runtime/.agents/skills/implement-feature/references/quick.md), [Standard](templates/runtime/.agents/skills/implement-feature/references/standard.md) and [Extended](templates/runtime/.agents/skills/implement-feature/references/extended.md) references. Existing installations can upgrade only these feature files and the entry skill after Stop 0, if their v1.3 shared practices are intact. Reconcile local customization rather than overwriting it; never switch an in-flight task without approval.
+Illustrative generated project (not a required fixed layout):
 
-## Kit structure and maintenance
+```text
+project-workspace/
+├── project-be/                      # example workflow home
+│   ├── AGENTS.md                    # root map and configuration
+│   ├── .agents/
+│   │   ├── skills/                  # enabled canonical workflows
+│   │   ├── workflow/                # shared protocols
+│   │   ├── providers.json           # verified selected bindings
+│   │   ├── roles/                   # project-specific technical roles
+│   │   ├── rules/                   # project-specific rules
+│   │   ├── knowledge/               # generated knowledge/index
+│   │   └── references/upstream/     # example approved provider storage
+│   ├── docs/development/            # confirmed task-record parent
+│   └── src/
+├── project-fe/                      # optional independent root
+└── project-sql/                     # optional independent root
+```
 
-- [coordinator.md](coordinator.md): internal setup interview and approval.
-- [setup/](setup/): workspace, [central tool installation](setup/tools.md), shared configuration, agent templates and validation.
-- [hosts/](hosts/): native integration instructions; load only selected hosts.
-- [templates/runtime/](templates/runtime/): portable runtime content to install into the project.
+Each included writable area gets an appropriate builder and independent reviewer; test-runner/docs/security roles are generated only as applicable. Models follow developer policy and verified host support. Use one canonical workflow home in an existing repo, with native host entries or thin references where needed. The exact generated paths, tools and roles depend on the project. No requirement to use Graphify, Jira, Playwright, a particular repository provider or a particular model. Browser capability is necessary for verified UI work, but the provider is configurable.
 
-Customize installed canonical rules, skills and roles, not native wrappers. Changes to this distribution do not automatically upgrade installed projects. To upgrade an existing installation, use the same setup prompt with this v2.7 kit; inspect installed versions and approve a minimal diff at Stop 0. For v1.4, add the optional UI skill/references, adjust shared workflow, approved UI role extensions and setup records, validate selected host discovery, and install only missing approved tools. For v1.5 upgrades, add the development-tools runtime reference, update feature/bug routing and shared delivery instructions, and approve only missing selected tools. For v1.6 upgrades, reconcile the complete explain-code directory (SKILL.md and six references), setup capability records and validation guidance. Preserve all five SDLC process procedure bodies, feature depth, UI and bug behavior; reconcile local explanation customizations rather than overwrite. No new mandatory dependency for explanations. Preserve local customizations, host entries and confirmed setup answers. No new runtime agent is required. Projects without writable FE keep the four core daily workflow skills. Browser tool readiness is reported per host and execution environment.
+## 9. Approval, evidence and monitoring
 
-## Sources and compatibility
+| Gate | Meaning |
+|---|---|
+| Stop 0 | Exact setup or provider-maintenance configuration/acquisition/validation actions |
+| Stop 1 | Exact local implementation scope, tests and authorized workspace/branch operations |
+| Stop 2 | Exact delivery actions such as commit, push, PR/MR |
+| Stop 3 | Exact issue-tracker comment/update, when requested |
 
-Project philosophy: [original base.md](https://github.com/longle997/ai-sdlc-workflow/blob/main/base.md). Feature depth and evidence-driven bug repair are informed by [Pirates SDLC](https://github.com/khanhtoanng/pirates-sdlc-plugins/tree/main); no dependency on its runtime. Host references are included in the host guides, checked December 8, 2026. Installed capabilities and enterprise policies may differ. Cursor legacy documentation redirected to newer product documentation during research; verify paths against the actual installation. Browser tooling references: [Playwright CLI](https://github.com/microsoft/playwright-cli), [official skill installation](https://playwright.dev/agent-cli/skills), [Playwright MCP](https://github.com/microsoft/playwright-mcp) and [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (checked December 9, 2026). Static package checks do not establish host execution success.
+Extended features add distinct intent, spec and implementation evidence confirmations. No automatic merge, deploy or rollback. A provider's recommendation cannot expand permissions. Actual verification includes required checks, test integrity, plan-to-diff reconciliation, independent review and current snapshot evidence. Optional controls include native sandbox/permissions, hooks, CI or branch protection and the frozen-file detector. Distinguish instruction-based, detective and verified enforcement; Markdown is not a security boundary.
 
-## Feature task records (v2.2)
-Every `implement-feature` mode uses a confirmed folder under the configured feature task parent (proposal: `docs/development/<ticket-id-or-task-name>/`). The main agent creates `state.json`, then `intent.md`, `spec.md` and `plan.md` as stages run. All four must be persisted before Stop 1. Quick/Standard approve the three document revisions together; Extended retains separate approvals. Plan's contract stays revision-bound; its execution journal and state track slices, checks, review, delivery and blockers. Use `/implement-feature resume APP-101` (Codex `$implement-feature resume APP-101`) to continue after validating actual records and source. See [task-record protocol](templates/runtime/.agents/skills/implement-feature/references/task-record.md). The folder-name/write grant does not authorize application changes. Other skills keep existing note policies. Upgrade at Stop 0: copy the full feature directory and reconcile shared rules and configured task parent; do not create/migrate active task records or modify source at setup.
+The shared monitoring protocol reports the actual stage, executor (main or genuinely dispatched subagent), selected provider/mode, current activity, evidence, blockers and next action. Feature progress is persisted through the task records; read-only and manual maintenance workflows report in chat. No invented worker activity or completion claims.
 
-## Execution monitoring (v2.3)
-Every enabled daily skill loads the canonical [execution monitoring protocol](templates/runtime/.agents/workflow/execution-monitoring.md). It reports actual stage, current action, main/sub-agent executor, observed worker events, evidence, approvals and blockers. No new monitoring service, dependency or runtime agent. Feature tasks use their existing state.json and journal; all other skills use chat (and existing authorized notes only where applicable). Upgrade by reconciling the changed canonical files and references at Stop 0; no migration of active feature records or tool installation solely for monitoring. Hosts without streaming or worker visibility must disclose that limitation rather than simulate telemetry.
+## 10. Manual marketplace skill maintenance
 
-## Lifecycle quality and governance (v2.4)
-See [playbook assessment](PLAYBOOK-ASSESSMENT.md) for the page-grounded gap analysis and [lifecycle setup](setup/lifecycle-controls.md) for the adoption choices. The [canonical lifecycle references](templates/runtime/.agents/workflow/lifecycle/README.md) strengthen policy/source authority, executable proof and test integrity, plan-to-diff drift checks, independent review and release handoff, maintenance feedback and AI configuration regression evaluation. Existing five skills and Stop gates are retained; no mandatory new tool, agent, deployment workflow or background service. Optional [frozen-file comparator](setup/guardrails/check_frozen.py) detects changes to enumerated proof files and is not an enforcement boundary. [Evaluation cases](setup/evals.md) are specifications, not live model tests. Upgrade through the same setup prompt and Stop 0, preserve customizations, do not migrate active tasks silently. The playbook is a vendor-authored technical guide, not a universal standard; provider-specific examples are not blindly copied.
+[update-skills](templates/runtime/.agents/skills/update-skills/SKILL.md) is a separate, explicitly invoked maintenance skill. It is not part of ordinary development or setup-time automatic polling.
 
-## Two UI enhancement flows (v2.7)
-- `/enhance-ui preserve <goal>` (default): inventory related pages/shared consumers, group inconsistencies and improvement opportunities, preserve design language, approve explicit propagation and verify affected routes.
-- `/enhance-ui redesign <page>`: same cross-page audit, then brainstorm design options using an approved concept provider (e.g. frontend-app-builder) or built-in fallback; select a concept, approve exact scope/ACs, implement and compare actual render to concept.
-- Add `audit` after mode to stop at recommendations, e.g. `/enhance-ui preserve audit Review row actions`. Use `$enhance-ui` in Codex. No new daily command. See [cross-page consistency](templates/runtime/.agents/skills/enhance-ui/references/cross-page-consistency.md) and [redesign brainstorming](templates/runtime/.agents/skills/enhance-ui/references/redesign-brainstorming.md). Provider setup is optional and follows [tools.md](setup/tools.md). Upgrade complete UI skill directory only if enabled, preserving existing tools and project customizations.
+| Command | Action |
+|---|---|
+| `/update-skills` or `/update-skills check all` | Compare all installed providers and report relevant upstream changes without changing local configuration |
+| `/update-skills check plan` | Check a selected capability or exact binding |
+| `/update-skills upgrade plan` | Propose an exact selected upgrade; acquire, validate and activate only after Stop 0 approval |
+| `/update-skills upgrade all` | Propose eligible upgrades individually, never blanket authorization |
+
+Use `$update-skills` in Codex or explicitly load the canonical maintenance skill. Check mode uses approved read access, compares installed and candidate immutable source revisions and relevant file/dependency closures, identifies local drift and compatibility concerns, and returns a recommendation. A newer repository HEAD alone does not mean a relevant skill changed. Missing evidence or tracking policy is reported as unknown or pinned-only.
+
+Upgrade mode proposes exact pins, dependency changes, adapter changes, affected consumers, validation and recovery. Keep the current provider active while staging and validating the candidate. Activate only approved validated changes and retain the previous version for recovery. Defer bindings in active use. No application changes or delivery actions. No scheduler, startup check, daily workflow check, automatic install or background service. The manual skill operates from installed runtime files without the original archive.
+
+## 11. Validation and readiness
+
+The [setup validation procedure](setup/validation.md)
+includes host discovery, provider compatibility,
+scope/approval checks, test integrity, resume,
+read-only workflows, UI evidence, composition and
+maintenance evaluation cases.
+
+See the [package validation reports](validation/)
+for tests performed, results and limitations.
+
+No upstream skill is bundled or preinstalled.
+Exact upstream revisions, licenses and dependencies
+must be checked during approved setup.
+
+Native invocation, agent compliance, end-to-end
+upgrades, actual code quality and token savings
+are not established by static package validation.
+
+## 12. Upstream sources and design principles
+
+Candidate maintainer repositories: [Superpowers](https://github.com/obra/superpowers), [Matt Pocock Skills](https://github.com/mattpocock/skills), [GitHub Awesome Copilot](https://github.com/github/awesome-copilot), [Microsoft Skills](https://github.com/microsoft/skills), [OpenAI Plugins](https://github.com/openai/plugins), [Anthropic Skills](https://github.com/anthropics/skills). Layout follows the [Agent Skills specification](https://agentskills.io/specification) progressive disclosure principle. Selected candidate main-branch pages were reviewed for the original composition release on 2026-12-11; this is not a fresh verification of every upstream path, revision or license. Superpowers and Matt Pocock are third-party; Awesome Copilot includes community contributions. Popularity is not organizational approval. No upstream skill instructions are copied wholesale into this kit.
+
+Keep the custom workflow layer focused on coordination, project context, governance, monitoring and verification. Reuse approved specialist expertise, load only relevant context, and validate behavior before claiming quality improvements.

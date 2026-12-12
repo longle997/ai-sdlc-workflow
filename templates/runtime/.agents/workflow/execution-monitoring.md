@@ -1,4 +1,4 @@
-# Execution monitoring — shared progress contract (v2.3)
+# Execution monitoring — shared progress contract
 
 Read once at explicit invocation of every daily workflow, including read-only explain-code. This is an event-driven reporting protocol, not a process monitor, scheduler, extra agent, tool, or authorization. Native agent/host capabilities determine what is observable. Keep the user's existing approval gates, evidence rules, permissions, and workflow-specific stages. No chain-of-thought or hidden reasoning; report observable actions, results, decisions, and next steps.
 
@@ -22,6 +22,7 @@ Use host-native visible progress/task UI if it accurately conveys these fields, 
 | Fix bug | B1 establish defect → B2 diagnose/plan / Stop 1 → B3a regression and repair → B3b verification and independent review → B4 report / Stop 2 |
 | Explain code (both modes) | X1 scope → X2 source investigation → X3 compose explanation/diagram → X4 evidence validation and answer |
 | Enhance UI | U0 environment → U1 browser baseline → U2 audit → U3 design / Stop 1 → U4 implementation → U5 visual verification/review → U6 acceptance/report / Stop 2 |
+| Manual provider maintenance | M1 inventory → M2 compare → M3 report (check ends) → M4 update proposal / Stop 0 → M5 stage/validate/activate → M6 final report |
 | Refactor code | R0 stack/scope → R1 select practices → R2 inspect/triage → R3 proposal (audit ends; apply Stop 1) → R4 implementation → R5 verification/review/report / Stop 2 |
 
 Shared labels: RESUME for reconciliation, D1 for authorized commit/push/PR/MR, D2 for authorized issue update (Stop 3). Use D1/D2 only if the invoked workflow already permits those actions and actual permission exists; display pending approval before invoking them. A declined/skipped optional delivery is not failure of local work. Mode-specific requirements remain authoritative; feature planning uses the actual artifact stages in state.json, while Q/S/E labels provide finer visible progress. No new stage can authorize actions. UI audit-only ends at U3; refactor audit ends at R3; explain ends at X4. Never enter delivery for read-only work.
@@ -63,8 +64,11 @@ Fix-bug, refactor-code and enhance-ui: use chat by default, and only update an e
 
 Summarize actual stage reached, result/limitations, executed roles (main vs genuinely dispatched workers), actual tests/review, pending approvals, and next safe action. For feature link the confirmed task record path and revision; for explanation give the source-grounded answer with a short investigation summary if useful. For short requests fold monitoring into the answer rather than adding boilerplate. If no sub-agent was used, state `Main agent only` where useful; no implication of missing review for read-only tasks. If host lacks visibility or cannot stream progress, disclose that and report observed events at return. Never claim the protocol is a deterministic execution engine or live cross-host monitor.
 
-## Feature brainstorming activity (v2.6)
-Use existing Q1/S1/E1 IDs (E0 is baseline preflight). During the first substantive discovery activity report `Brainstorming`, actual selected provider/load mode (native invocation, reference use, or built-in fallback), main agent as interview owner, and only observed bounded research workers. On each meaningful decision round, report settled/open decision IDs, relevant evidence and next action; use awaiting approval/decision status when waiting for developer. Record into existing feature state/journal only with record-write authority. No extra stage enum, no invented question count, no redundant updates. See [feature brainstorming](../skills/implement-feature/references/brainstorming.md).
+## Feature brainstorming activity
+Use existing Q1/S1/E1 IDs (E0 is baseline preflight). During the first substantive discovery activity report `Brainstorming`, actual selected provider/load mode (native invocation, reference use, or built-in fallback), main agent as interview owner, and only observed bounded research workers. On each meaningful decision round, report settled/open decision IDs, relevant evidence and next action; use awaiting approval/decision status when waiting for developer. Record into existing feature state/journal only with record-write authority. No extra stage enum, no invented question count, no redundant updates. See [feature brainstorming](../skills/implement-feature/SKILL.md).
 
-## UI mode and cross-page activity (v2.7)
+## UI mode and cross-page activity
 For enhance-ui report actual `preserve`/`redesign` and audit-only flag. U1/U2 report route inventory coverage (inspected, sampled, blocked, pending) and group IDs, actual research executor; U2/U3 redesign reports brief, provider capability/actual invocation or fallback, concept revision and awaiting selection/Stop 1 separately. U4 report approved group/consumer currently being changed; U5 actual route/state evidence and concept mismatch status when relevant. Do not claim provider is a subagent or invent coverage counts; no new monitoring files.
+
+## Manual provider maintenance activity
+For `update-skills` report mode, selected binding(s), actual main-agent stage M1–M6, observed source/closure evidence, comparison coverage and pending Stop 0. Check ends at M3 without writes; upgrade enters M5 only after exact approval. Report failed/blocked validation and actual effective pin; do not call an update available until relevant change is verified. No subagents, no feature-state or monitoring file; chat only. Authorized network reads and provider configuration changes are governed by the maintenance skill, not by monitoring; never run periodic checks or background jobs.
