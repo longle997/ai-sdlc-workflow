@@ -1,18 +1,51 @@
 # Intent — <confirmed task ID and title>
 
-- Revision: 1
-- Request source: <ticket/description and relevant reference>
-- Authoritative intent/requirements source, record ID, revision and originator/owner (observed or UNKNOWN):
-- Copy/link and record commit policy:
-- Problem / current experience: <observed facts and source evidence>
-- Users / stakeholders: <who needs this and why>
-- Desired outcome and success signals: <observable business value>
-- In scope: <feature boundary>
-- Out of scope / non-goals: <explicit exclusions>
-- Constraints and dependencies: <actual limits, policy, compatibility>
-- Brainstorming: <actual provider/mode, shared-understanding confirmation reference or pending; no Stop 1 authority>
-- Domain terms: <agreed vocabulary, meaning, scope, source/decision ID; proposed shared-doc changes only if needed>
-- Decisions: <ID, decision, rationale, source or explicit user confirmation>
-- Open questions / risks: <blocking vs deferred, owner or next decision>
+Revision: 1
 
-Keep solution choices in plan.md unless they are genuine user constraints. Distinguish assumptions from accepted facts. Approval receipts are in state.json, not mutable text in this artifact.
+## 1. Feature summary
+<2–4 sentences: business goal, intended users and value.>
+
+## 2. Business problem and expected outcome
+| Current experience (evidence-backed) | Expected experience / success signal |
+|---|---|
+| <problem> | <observable outcome> |
+
+## 3. Proposed business solution
+<Simple explanation; use a business relationship or journey diagram when it clarifies the scope. No technical design here.>
+
+## 4. Scope and constraints
+| In scope | Out of scope / non-goals |
+|---|---|
+| <included> | <excluded> |
+
+<Material user, policy, compatibility and dependency constraints; identify stakeholders and owners.>
+
+## 5. Key business decisions
+| ID | Decision / proposed option | Reason | Confirmation / source |
+|---|---|---|---|
+| D-01 | <decision> | <why> | <confirmed evidence or pending> |
+
+## 6. Open questions and risks
+| Question / risk | Recommendation / impact | Owner / next action | Blocking? |
+|---|---|---|---|
+| <item> | <answer or trade-off> | <owner> | <yes/no> |
+
+## 7. Review checklist
+<Identify the scope, outcomes, decision IDs and unresolved items the developer must review. Actual approval receipts live only in state.json. Do not present a draft assumption as an accepted decision.>
+
+<details>
+<summary>Appendix — Research evidence, terminology and provenance</summary>
+
+### Authority and record policy
+- Request source / reference:
+- Authoritative intent/requirements source, ID, revision, originator/owner (observed or UNKNOWN):
+- Copy/link and record commit policy:
+
+### Brainstorming and terminology
+- Actual provider/mode and shared-understanding confirmation reference or pending; not Stop 1 authority.
+- Agreed terms, meaning, scope and source/decision IDs; proposed shared-doc changes only when needed.
+- Concise evidence and decision-round references; assumptions clearly labeled. Do not copy full discussions or raw logs.
+
+</details>
+
+Keep material decisions and blockers visible above; technical choices belong in plan.md. Follow the [task record protocol](../task-record.md) when composing this template; generated documents should reference the installed protocol only if useful, not retain template-relative links that would break.

@@ -1,4 +1,4 @@
-# AI Agent Workflow Setup v2.13
+# AI Agent Workflow Setup v2.14
 
 **Complete fresh-install kit · Interactive setup and authentication · Skill composition · Onboarding documentation · Image-first UI redesign · Manual provider maintenance**
 
@@ -77,7 +77,7 @@ ai_agent_workflow_setup/
 ├── README.md
 ├── coordinator.md
 ├── validation/
-│   └── VALIDATION-v2.13.md
+│   └── VALIDATION-v2.14.md
 ├── setup/
 │   ├── project.md
 │   ├── tools.md
@@ -200,6 +200,17 @@ docs/development/APP-101/
 
 See the [task-record protocol](templates/runtime/.agents/skills/implement-feature/references/task-record.md) and templates for [intent](templates/runtime/.agents/skills/implement-feature/references/task-templates/intent.md), [spec](templates/runtime/.agents/skills/implement-feature/references/task-templates/spec.md), [plan](templates/runtime/.agents/skills/implement-feature/references/task-templates/plan.md) and [state](templates/runtime/.agents/skills/implement-feature/references/task-templates/state.json). Main agent is the single writer of state and journal; resume reconciles actual repository state, provider identities and approvals. Material changes invalidate affected approvals. Updating the journal alone does not invalidate the approved plan contract. Task records are evidence, not new authorization.
 
+### Human-first feature review (all three modes)
+
+| Document | Read first | Supporting detail |
+|---|---|---|
+| intent.md | Business objective, current vs expected outcome, scope, decisions and open questions | Source, domain terminology, brainstorming evidence |
+| spec.md | User flow, functional requirements, data, rules, examples and canonical ACs | Detailed contracts, provenance and AC verification seams |
+| plan.md | Architecture, impact, decisions, ordered slices, tests, risks and approval items | Exact source/scope/commands inside the contract; execution journal outside |
+| state.json | Current stage, receipts, blockers and next action | Machine-readable evidence references |
+
+The main agent converts specialist findings into these templates and checks readability, accuracy, completeness and traceability before showing a concise review brief. Meaningful diagrams and examples clarify complex behavior; stable IDs avoid repeated requirements. Supporting detail may use collapsible Markdown appendices (ordinary headings when unsupported). Material constraints and risks stay visible. Approvals cover the full exact artifacts, including contract appendices; journal updates do not alter the approved plan. Quick/Standard keep the combined Stop 1; Extended retains separate intent, spec, plan and implementation-evidence approvals. Existing approved task records are not automatically reformatted.
+
 ## 6. Other development workflows
 
 | Skill | Main flow |
@@ -305,7 +316,7 @@ Upgrade mode proposes exact pins, dependency changes, adapter changes, affected 
 
 ## 11. Validation and readiness
 
-The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation and maintenance evaluation cases. See [the actual package validation report](validation/VALIDATION-v2.13.md) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
+The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact and maintenance evaluation cases. See [the actual package validation report](validation/VALIDATION-v2.14.md) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
 
 ## 12. Upstream sources and design principles
 

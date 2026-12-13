@@ -1,20 +1,54 @@
 # Specification — <task ID and title>
 
-- Revision: 1
-- Based on: intent.md r<revision>
-- Authoritative requirements/design source and revision; local copy status if applicable:
-- Applicable policy IDs, source versions, owners and flagged concerns/disposition:
-- Brainstorming decision references / agreed terminology: <IDs from intent; newly resolved behavior decisions and evidence, no duplicate AC list>
-- Actors / observable workflow: <actual agreed behavior>
-- Business rules, preserved invariants and compatibility: <applicable>
-- Input/output, validation, error and authorization semantics: <applicable>
-- Relevant nonfunctional requirements: <only accepted requirements>
-- Exclusions / deferred decisions: <explicitly nonblocking>
+Revision: 1  
+Based on: intent.md r<revision>
 
-## Acceptance criteria (one canonical list)
+## 1. Feature overview
+<Concise expected behavior, actors and scope reference.>
 
-| AC ID | Observable rule | Accepted basis | Verification scenarios | Evidence seam |
-|---|---|---|---|---|
-| AC-01 | <rule> | <ticket / decision / current contract> | EX-01: Given / When / Then | <actual test or manual seam> |
+## 2. Observable business workflow
+<Show the primary user journey or state transitions. Use a meaningful Mermaid diagram or concise table when useful. Describe UI behavior, not unapproved visual design or implementation.>
 
-Add only relevant normal, boundary, failure, denial, state, concurrency and compatibility examples. Examples do not automatically add business requirements. Identify coverage gaps and resolve material unknowns before approval. Include a flow or state table where meaningful. Approval receipts live in state.json.
+## 3. Functional and data requirements
+| ID | Observable requirement | Intent / decision reference |
+|---|---|---|
+| FR-01 | <behavior> | <D-ID or source> |
+
+<Where applicable, include a compact field/input/output table with required/optional, defaults and validation semantics.>
+
+## 4. Business rules and constraints
+| ID | Rule / preserved invariant | Accepted basis |
+|---|---|---|
+| BR-01 | <rule> | <D-ID or authoritative requirement> |
+
+<Keep material authorization, compatibility, error semantics and accepted nonfunctional requirements visible. Distinguish deferred/nonblocking choices from blockers.>
+
+## 5. Representative example
+<Concrete input, action and result; label illustrative values. Examples do not introduce additional requirements.>
+
+## 6. Acceptance criteria (one canonical list)
+| AC ID | Scenario (Given / When) | Expected observable result (Then) | Requirement / rule / accepted basis |
+|---|---|---|---|
+| AC-01 | <scenario> | <result> | <FR/BR/D/source> |
+
+## 7. Exceptional scenarios and coverage gaps
+<Reference relevant AC IDs for boundaries, validation, denial, failure, state, concurrency or compatibility. Do not duplicate the AC list. Identify material unknowns and resolve before approval.>
+
+## 8. Review checklist
+<Highlight behavior, material decisions, constraints, exclusions and ACs needing review. Approval receipts live in state.json.>
+
+<details>
+<summary>Appendix — Detailed contracts, verification mapping and provenance</summary>
+
+- Authoritative requirements/design source, revision and local copy status:
+- Applicable policy IDs, source versions, owners, concerns and disposition:
+- Brainstorming decision and terminology references; newly resolved behavior decisions and evidence:
+- Detailed applicable input/output, cross-root and compatibility contracts (summarize material effects above):
+
+| AC ID | Verification scenario / example ID | Actual test or manual evidence seam |
+|---|---|---|
+| AC-01 | EX-01 | <seam> |
+
+<Reference source evidence and nonblocking deferred items; no duplicate requirements or AC definitions.>
+
+</details>

@@ -1,33 +1,76 @@
 # Implementation plan — <task ID and title>
 
 <!-- PLAN-CONTRACT-START -->
-## Approved design contract (draft until Stop 1)
+## Part A — Design contract
 
-- Revision: 1
-- Based on intent.md r<revision> and spec.md r<revision>
-- Current source and affected root/path/symbol evidence:
-- Proposed design and why it is the smallest complete approach:
-- Alternatives and trade-offs (if material):
-- Applicable engineering practice IDs / sources / rationale:
-- Authoritative inputs and exact applicable rule/skill/policy identities; concerns/owners:
-- Approved proof commands and expected output; frozen test/fixture scope and control assurance:
-- Component/module boundaries, state/data ownership and reuse:
-- Contracts, consumers, dependencies and compatibility:
-- Allowed roots/paths, excluded files and branch strategy:
-- Risks, security, migration/rollback and rollout dependencies:
-- Verification strategy and exact configured commands, including test-first seam or exception:
-- Independent review strategy and delivery constraints:
+Revision: 1  
+Based on: intent.md r<revision> and spec.md r<revision>
 
-| Slice ID | AC IDs | Root/path and change | Dependencies | Owner and allowed paths | Test seam / expected result |
+### 1. Implementation summary
+<Smallest complete approach, affected roots, key trade-offs and intended outcome.>
+
+### 2. Proposed architecture and contracts
+<Show affected component/module boundaries, state/data ownership, reuse, consumers, contracts and compatibility. Use a meaningful diagram when it helps; include applicable schema/API/UI design summaries. Label proposed vs observed.>
+
+### 3. Impact analysis
+| Root / component | Change | Impact / risk |
+|---|---|---|
+| <actual root/component> | <change> | <impact> |
+
+<Highlight exclusions and material dependency, security, migration/rollout and compatibility effects.>
+
+### 4. Technical decisions
+| ID | Proposed choice | Reason / material alternative |
+|---|---|---|
+| TD-01 | <choice> | <reason/trade-off> |
+
+### 5. Implementation tasks
+| Slice ID | AC IDs | Change / root | Dependency | Planned executor | Verification |
 |---|---|---|---|---|---|
-| SL-01 | AC-01 | <actual path / change> | none | <owner/scope> | <check> |
+| SL-01 | AC-01 | <change> | none | <role> | <check> |
 
-Map every AC to slices and verification. Distinguish implementation order from merge/rollout order. No privileged or external operation is authorized here.
+<Distinguish implementation order from merge/rollout order. Planned roles are not observed dispatches.>
+
+### 6. Testing and independent review strategy
+<Describe test-first seam or explicitly authorized exception, proof protection, AC coverage, integration/regression checks and independent review. State material verification limitations.>
+
+### 7. Risks, mitigations and approval items
+| Risk / decision | Mitigation / recommended choice | Owner / blocker |
+|---|---|---|
+| <risk> | <mitigation> | <owner> |
+
+<Make material allowed/excluded scope, branch/worktree strategy, local check authority and delivery limitations visible. Identify exactly what needs Stop 1 approval. No privileged or external operation is authorized here.>
+
+<details>
+<summary>Appendix A — Detailed implementation contract and supporting evidence</summary>
+
+### Source, policy and engineering basis
+- Current source snapshot, affected actual root/path/symbol evidence and reuse:
+- Authoritative inputs and exact applicable rule/skill/provider/knowledge/policy identities; concerns/owners:
+- Applicable engineering practice IDs, sources and rationale; material alternatives not already covered:
+
+### Exact implementation scope and verification
+| Slice ID | Exact allowed root/path and change | Owner / scope | Check seam / expected result |
+|---|---|---|---|
+| SL-01 | <actual paths> | <scope> | <expected> |
+
+- Allowed roots/paths, excluded files, branch strategy and dependencies:
+- Detailed interfaces, data ownership, consumers and compatibility:
+- Exact configured test/build/lint commands, cwd, expected output, frozen test/fixture scope and control assurance:
+- Map every AC to slices/checks; authorized test-first exception if applicable:
+- Security, migration/rollback, rollout dependencies, independent reviewer and delivery constraints:
+
+<No invented paths or commands; unresolved required evidence blocks approval. Keep material scope, risks, decisions and exceptions visible in Part A; appendix contains exact supporting detail and is included in the approved contract.>
+
+</details>
 <!-- PLAN-CONTRACT-END -->
 
-## Execution journal (not part of approved design contract)
+## Part B — Execution journal (not part of approved design contract)
 
-Append actual evidence, do not rewrite history. Reference this section from state.json. Do not fill unexecuted checks with invented results.
+Append actual evidence, do not rewrite history. Reference this section from state.json. Do not fill unexecuted checks with invented results. Keep the latest checkpoint summary in state.json, not inside Part A.
+
+<details>
+<summary>Execution progress, evidence, review and delivery history</summary>
 
 ### Slice checkpoints
 
@@ -56,3 +99,5 @@ For material slice/worker transitions, include actual executor kind, role, obser
 
 ### Lifecycle evidence (existing journal)
 Record proof capture/verification identities and actual commands, scope drift classification and disposition, policy changes and affected revisions, review pass/severity and CI/remote review status when observed. Distinguish local readiness, PR creation, merge and deployment; no inferred production state. Incident feedback/eval candidate only when supplied/requested. Do not modify the contract region for journal-only entries.
+
+</details>

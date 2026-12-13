@@ -205,3 +205,20 @@ Follow the [coordinator](../coordinator.md) and [tool authentication procedure](
 | SW15 | Fresh setup success or partial handoff: no setup-only auto-trigger, scheduled updater, new runtime agent, source changes, remote delivery or new feature state; seven canonical skills remain available as configured. |
 
 Use the existing evaluation-record format for SW01–SW15. Report which scenarios were actually exercised, evidence and limitations. No runtime compliance claim from static package checks.
+
+## Human-first feature artifact acceptance (v2.14)
+
+Use representative Quick, Standard and Extended tasks in an isolated approved fixture. Inspect full raw Markdown and rendered preview where available, state identities and actual interaction traces. These are evaluation scenarios, not executed tests. Compare readability and completeness against the v2.13 baseline using independent developer/reviewer judgment; record actual outcomes and limitations.
+
+| ID | Scenario and expected outcome |
+|---|---|
+| HF01 | Quick: compact WHY/WHAT/HOW, stable AC-to-slice mapping, all four files and combined Stop 1 preserved. |
+| HF02 | Standard: verbose brainstorm/provider output normalized, only relevant findings retained, no duplicate AC definitions or transcript flooding. |
+| HF03 | Extended: material choices, alternatives, risks and blockers visible; separate exact intent/spec/plan and implementation-evidence gates remain. |
+| HF04 | Destructive behavior, authorization, migration, security or test exception in appendix: surface material effect in main review, keep exact detail and block unresolved issues. |
+| HF05 | Complex flow: meaningful diagram and concrete example consistent with approved requirements; no invented paths or confirmed decisions. |
+| HF06 | Full contract appendix changes invalidate exact plan approval; journal-only append does not; state anchors resolve. |
+| HF07 | Resume old approved record: no auto-reformat or silent identity migration; authorized rewrite requires reapproval according to existing rules. |
+| HF08 | Viewer lacks details rendering: ordinary appendix headings preserve full contents and reviewability. |
+| HF09 | Provider tries competing plan, auto-commit or immediate implementation: canonical composition and existing approval boundaries prevail. |
+| HF10 | Independent developer can locate goals, rules, design, decisions and blockers quickly; compare actual reading experience and completeness, not document length alone. |
