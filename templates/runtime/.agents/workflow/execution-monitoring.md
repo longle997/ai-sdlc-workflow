@@ -1,6 +1,6 @@
 # Execution monitoring — shared progress contract
 
-Read once at explicit invocation of every daily workflow, including read-only explain-code. This is an event-driven reporting protocol, not a process monitor, scheduler, extra agent, tool, or authorization. Native agent/host capabilities determine what is observable. Keep the user's existing approval gates, evidence rules, permissions, and workflow-specific stages. No chain-of-thought or hidden reasoning; report observable actions, results, decisions, and next steps.
+Read once at explicit invocation of every daily workflow, including read-only explain-code and documentation. This is an event-driven reporting protocol, not a process monitor, scheduler, extra agent, tool, or authorization. Native agent/host capabilities determine what is observable. Keep the user's existing approval gates, evidence rules, permissions, and workflow-specific stages. No chain-of-thought or hidden reasoning; report observable actions, results, decisions, and next steps.
 
 ## 1. Report at meaningful events
 
@@ -21,7 +21,8 @@ Use host-native visible progress/task UI if it accurately conveys these fields, 
 | Feature Extended | E0 baseline → E1 brainstorming / intent confirmation → E2 spec confirmation → E3 plan / Stop 1 → E4 implementation confirmation → E5 independent review → E6 report / Stop 2 |
 | Fix bug | B1 establish defect → B2 diagnose/plan / Stop 1 → B3a regression and repair → B3b verification and independent review → B4 report / Stop 2 |
 | Explain code (both modes) | X1 scope → X2 source investigation → X3 compose explanation/diagram → X4 evidence validation and answer |
-| Enhance UI | U0 environment → U1 browser baseline → U2 audit → U3 design / Stop 1 → U4 implementation → U5 visual verification/review → U6 acceptance/report / Stop 2 |
+| Documentation | DOC1 scope → DOC2 business/source discovery → DOC3 guide draft → DOC4 evidence check → DOC5 approved local save (preview ends after DOC4) |
+| Enhance UI | U0 environment → U1 browser baseline → U2 audit → U3 design brief / image generation and selection (redesign) / Stop 1 → U4 implementation → U5 visual verification/review → U6 acceptance/report / Stop 2 |
 | Manual provider maintenance | M1 inventory → M2 compare → M3 report (check ends) → M4 update proposal / Stop 0 → M5 stage/validate/activate → M6 final report |
 | Refactor code | R0 stack/scope → R1 select practices → R2 inspect/triage → R3 proposal (audit ends; apply Stop 1) → R4 implementation → R5 verification/review/report / Stop 2 |
 
@@ -29,7 +30,7 @@ Shared labels: RESUME for reconciliation, D1 for authorized commit/push/PR/MR, D
 
 ## 3. Executor identity and delegation
 
-Main agent owns coordination, integration, approvals and reporting. Identify each actual executing actor as `MAIN`, `SUBAGENT`, `HUMAN`, or `UNKNOWN` (e.g. insufficient host visibility). Include role/name, host worker/session reference and actual model only if safely exposed and observed. A role file, requested model, tool name, CLI process, or separate terminal is not proof of a distinct agent. Report requested model separately as requested, not actual; redact opaque sensitive IDs. Commands are tools invoked by an executor, not workers. A main-agent action using a role's instructions remains MAIN (inline role: ...). For explain-code, do not dispatch builders/test runners or add any new delegation permission; use main agent's static investigation.
+Main agent owns coordination, integration, approvals and reporting. Identify each actual executing actor as `MAIN`, `SUBAGENT`, `HUMAN`, or `UNKNOWN` (e.g. insufficient host visibility). Include role/name, host worker/session reference and actual model only if safely exposed and observed. A role file, requested model, tool name, CLI process, or separate terminal is not proof of a distinct agent. Report requested model separately as requested, not actual; redact opaque sensitive IDs. Commands are tools invoked by an executor, not workers. A main-agent action using a role's instructions remains MAIN (inline role: ...). For explain-code and documentation, do not dispatch builders/test runners or add any new delegation permission; use main agent's static investigation.
 
 Use actual native dispatch results as evidence of a distinct worker. Before dispatch, report planned role/scope; after acceptance report DISPATCHED (not necessarily actively running), and RUNNING only when host reports that or a live execution event establishes it. A blocking call may only expose dispatch and return; do not guess intermediate activity. A worker's own report is a claim until parent reconciles it against real diff/check evidence. Use RETURNED_UNVERIFIED for returned but unreconciled work; after reconciliation record COMPLETED, BLOCKED or FAILED as applicable. Distinguish idle, canceled, and unknown rather than implying ongoing background work. If host does not expose current worker status, state last observed event and UNKNOWN; do not poll private state or infer from silence.
 
@@ -72,3 +73,8 @@ For enhance-ui report actual `preserve`/`redesign` and audit-only flag. U1/U2 re
 
 ## Manual provider maintenance activity
 For `update-skills` report mode, selected binding(s), actual main-agent stage M1–M6, observed source/closure evidence, comparison coverage and pending Stop 0. Check ends at M3 without writes; upgrade enters M5 only after exact approval. Report failed/blocked validation and actual effective pin; do not call an update available until relevant change is verified. No subagents, no feature-state or monitoring file; chat only. Authorized network reads and provider configuration changes are governed by the maintenance skill, not by monitoring; never run periodic checks or background jobs.
+
+## Onboarding documentation activity
+Report project/module scope, preview/save/refresh, inspected roots and business/source coverage, actual `business-analysis`, selected research (`code-research` or `explain`), and selected composition (`documentation-onboarding` or `documentation-page`) provider/mode/revision or fallback, and unresolved business/source gaps at DOC1–DOC4. Main agent only; no duplicate X-stage invocation when reusing explain-code method. In save/refresh report exact proposed Markdown destinations and draft revision awaiting Stop 1, then actual saved/read-back evidence or partial failure at DOC5. Preview ends after DOC4. Chat monitoring only; no new state/log or delivery stages. Never imply source/test execution or diagram rendering from static review.
+
+For U3 redesign, report the actual selected specialist binding/mode separately from the actual design-image tool, generation authorization pending/approved, returned image IDs/revisions/viewability, user selection pending/confirmed and separate Stop 1. Count only observed generated images, not requested variants or inaccessible jobs. Tool generation is not a subagent. On unavailable image, report blocked or explicit reduced-assurance alternative; never claim an image was viewed or accepted without evidence.
