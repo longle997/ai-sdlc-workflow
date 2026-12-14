@@ -4,7 +4,7 @@ description: Investigate actual defects, propose and verify a scoped repair with
 ---
 # fix-bug
 
-Run only on explicit invocation. Resolve canonical skill paths from workflow home, not native wrapper cwd. Read [execution](../../workflow/execution.md), [monitoring](../../workflow/execution-monitoring.md), [governance](../../workflow/governance.md), and use [providers](../../workflow/providers.md) at each specialist step. Main owns approvals, reconciliation and monitoring. Read [verification](../../workflow/verification.md) before proof planning/build/review. Read [development tools](../../workflow/development-tools.md) before investigation and [project knowledge](../../workflow/project-knowledge.md) before design/audit. No runtime installs or scope expansion.
+Run only on explicit invocation. Read the [compact execution contract](../../workflow/execution.md) and follow its stage-selective reference map; main owns approvals, evidence and monitoring. Do not load unrelated sections/providers or bypass required rules.
 
 `fix-bug <issue or symptom>`; no extra mode. Resume existing authorized note only after reconciliation.
 - **B1 establish:** use `debug` within safe read-only diagnosis or separately approved local reproduction. Compare expected/actual against authoritative evidence; identify narrow source path, cause hypothesis and disconfirming checks. Classify REPRODUCED / EVIDENCED_NOT_REPRODUCED / UNVERIFIED. No speculative patch or source/test edits. If new behavior, propose feature; insufficient causal evidence blocks repair.

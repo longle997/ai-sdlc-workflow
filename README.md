@@ -1,4 +1,4 @@
-# AI Agent Workflow Setup v2.15
+# AI Agent Workflow Setup v2.16
 
 **Complete fresh-install kit · Interactive setup and authentication · Skill composition · Onboarding documentation · Image-first UI redesign · Manual provider maintenance**
 
@@ -77,7 +77,8 @@ ai_agent_workflow_setup/
 ├── README.md
 ├── coordinator.md
 ├── validation/
-│   └── VALIDATION-v2.15.md
+│   ├── VALIDATION-v2.16.md
+│   └── Historical validation reports
 ├── setup/
 │   ├── project.md
 │   ├── tools.md
@@ -306,6 +307,21 @@ Each included writable area gets an appropriate builder and independent reviewer
 
 ## 9. Approval, evidence and monitoring
 
+### Context-efficient daily execution
+
+All four code-writing skills use the [compact execution contract](templates/runtime/.agents/workflow/execution.md). Read required project/host instructions, the safety section and the applicable stage sections rather than all shared files. Search by symbol/path first, select only relevant provider binding and approved dependency closure, reuse unchanged evidence, and keep tool results/checkpoint deltas concise. When safe range reads are unsupported, read the required full file. No loss of required policy, test, approval, independent review or visual evidence.
+
+| Work shape | Preferred execution |
+|---|---|
+| Cohesive small/medium change | Main agent inline; existing execute-inline provider when applicable |
+| Independent large slices or justified context pressure | Existing execute-delegated with verified scoped workers and compact handoffs |
+| Final review | Fresh independent reviewer on actual current snapshot; consolidate overlapping reviews where permitted |
+| Interrupted/long task | Existing durable records and optional verified native fresh context; reconcile exact identities before edits |
+
+No additional runtime optimizer, model switch, telemetry or automatic session reset. Use host-native context management and usage metrics only when supported/observed. A soft budget can trigger a safe checkpoint, not skipped quality gates. See [validation procedure](setup/validation.md) for comparative trials; static instruction sizes do not prove billed token savings.
+
+
+
 | Gate | Meaning |
 |---|---|
 | Stop 0 | Exact setup or provider-maintenance configuration/acquisition/validation actions |
@@ -334,7 +350,7 @@ Upgrade mode proposes exact pins, dependency changes, adapter changes, affected 
 
 ## 11. Validation and readiness
 
-The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact and maintenance evaluation cases. See [the actual package validation report](validation/VALIDATION-v2.15.md) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
+The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.16.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
 
 ## 12. Upstream sources and design principles
 
@@ -343,3 +359,6 @@ Candidate maintainer repositories: [Superpowers](https://github.com/obra/superpo
 Image-first candidate references: [OpenAI frontend-app-builder](https://github.com/openai/plugins/blob/main/plugins/build-web-apps/skills/frontend-app-builder/SKILL.md), [OpenAI ImageGen](https://github.com/openai/skills/blob/main/skills/.system/imagegen/SKILL.md), [Google Stitch generate-design](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-design/skills/generate-design/SKILL.md). Public main-branch descriptions reviewed 2026-12-12, not installed/pinned or runtime-tested.
 
 Keep the custom workflow layer focused on coordination, project context, governance, monitoring and verification. Reuse approved specialist expertise, load only relevant context, and validate behavior before claiming quality improvements.
+
+### Framework maintenance methodology
+Use [OpenAI skill-creator](https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md) for concise instruction design and [Anthropic skill-creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) for evaluation methodology, when exact versions/licenses/closures are approved and available to maintainers. Optional [Superpowers writing-skills](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md) is third-party and needs separate approval. These are maintenance references, not installed daily providers; no new registry entry or dependency. Existing executing-plans and subagent-driven-development bindings are unchanged; inspect their pinned compatibility before invoking. Preserve original validation reports in `validation/` cumulatively, append the new versioned report and link it from section 11. Older reports describe historical packages; relative links and file counts reflect their original versions.

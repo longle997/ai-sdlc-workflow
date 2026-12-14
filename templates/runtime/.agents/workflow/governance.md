@@ -1,6 +1,6 @@
 # Governance — authority, approvals, delivery and learning
 
-Read relevant sections at the point of work. All provider activity is subordinate to these boundaries and actual host permissions.
+Read Safety, approval and delivery at entry and applicable authority/policy/control/review/release sections before affected actions. Use stage-selective reads in execution.md; do not omit material policy or permission. All provider activity is subordinate to these boundaries and actual host permissions.
 
 ## Safety, approval and delivery
 

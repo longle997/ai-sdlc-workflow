@@ -4,7 +4,7 @@ description: Audit actual code, architecture and organization against approved p
 ---
 # refactor-code
 
-Run only on explicit invocation. Resolve canonical skill paths from workflow home, not native wrapper cwd. Read [execution](../../workflow/execution.md), [monitoring](../../workflow/execution-monitoring.md), [governance](../../workflow/governance.md), and use [providers](../../workflow/providers.md) at each specialist step. Main owns approvals, reconciliation and monitoring. Read [verification](../../workflow/verification.md) before proof planning/build/review. Read [development tools](../../workflow/development-tools.md) before investigation and [project knowledge](../../workflow/project-knowledge.md) before design/audit. No runtime installs or scope expansion.
+Run only on explicit invocation. Read the [compact execution contract](../../workflow/execution.md) and follow its stage-selective reference map; main owns approvals, evidence and monitoring. Do not load unrelated sections/providers or bypass required rules.
 
 `refactor-code [audit|apply] <scope>`; audit default and strictly read-only (no app/tests/build/graph refresh/cache/log writes, report files, autofix or network). Apply still needs exact Stop 1. No scope: inventory authorized roots and propose bounded audit, never excluded roots. Main uses local static source; provider artifact writes or subagents need compatible explicit authority, else fallback.
 - **R0/R1:** inspect actual language/framework/version, manifests, paths, architecture and existing conventions; load matching project knowledge, source provenance and applicability. Identify coverage limits; missing required policy blocks; no invented official standards.

@@ -1,0 +1,6 @@
+# v2.7 validation — cross-page UI and redesign
+
+- Base: v2.6 complete archive (69 files). Added three UI references and this report; no files removed. Four other daily skill directories are byte-for-byte unchanged.
+- Static: all 242 relative Markdown links resolved before adding this report; JSON templates parsed. Both mode routes, group approval, provider isolation, audit-only and visual proof instructions inspected. Existing 13 frozen-file guardrail unit tests passed; these do not exercise UI workflows.
+- Upstream source inspection: OpenAI frontend-app-builder and its concept reference, and Anthropic frontend-design on moving main. No immutable revision or licensing/terms verification performed; no upstream bodies copied or installed. Setup must verify these and actual host capabilities before provider use.
+- Nine new acceptance scenarios in setup/validation.md are specifications, NOT TESTED. No real browser, provider, coding-assistant runtime, app edits or installation performed. Instruction-based workflow, not a deterministic route crawler or enforcement sandbox. Actual discovery completeness depends on access and implementation; report coverage gaps. The second provider name was duplicated in the request; Anthropic is only an optional alternative, not a required selection.

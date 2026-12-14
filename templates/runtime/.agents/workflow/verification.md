@@ -1,6 +1,6 @@
 # Verification loop, plan drift and test integrity
 
-Source: playbook pp. 19–21, 27–33, 40–43. Use the test-first, review and verify providers when approved; otherwise apply the local contract below. Apply at existing approval, implementation, verification and review stages.
+Source: playbook pp. 19–21, 27–33, 40–43. Use the test-first, review and verify providers when approved; otherwise apply the local contract below. Apply the relevant sections at existing approval, implementation, verification and review stages. Reuse valid unchanged-snapshot evidence, use targeted checks during slices and required broader checks at integration/review. Consolidate overlapping reviews of the same coherent snapshot unless policy/risk requires intermediate review; never reuse stale evidence or remove required tests, proof, UI checks or reviewer independence.
 
 ## 1. Make the proof executable
 

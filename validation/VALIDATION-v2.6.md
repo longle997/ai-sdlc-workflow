@@ -1,0 +1,8 @@
+# v2.6 validation — document-grounded brainstorming
+
+Compared actual v2.5 ZIP (67 files) with updated package. Retained all previous files. Added one canonical feature brainstorming reference and this report; updated 17 existing files. All four non-feature skill directories, state.json template, dynamic knowledge setup/resolver, lifecycle/practice references and guardrail code preserved byte-for-byte. The intent/spec templates gain interview fields; no task-state migration is required.
+
+- Static checks: 69 packaged files including this report, 226 internal Markdown links resolved before this report, 40 paired fenced code blocks, JSON parsed, all five canonical skill names matched directories. Q1/S1/E1 and entry/task-record routing checked. ZIP integrity verified after packaging.
+- Existing optional frozen-file comparator: 13/13 unit tests passed in isolated temporary directories. These tests do not exercise the brainstorming integration.
+- Reviewed the original Matt Pocock repository's current main wrapper, grilling, domain-modeling and MIT license. No upstream bodies are bundled, no immutable upstream revision installed or verified, and no native nested execution was performed. Setup must resolve and review a pinned complete dependency set including companion files before approval. Built-in/reference-only modes preserve kit boundaries when native invocation is unavailable or unsafe.
+- Twelve new fixture acceptance scenarios are specified in setup/validation.md, not executed on any of the four AI coding assistants. No claim of runtime compliance, actual provider installation, improved generated code or token savings. No user application/repository changes or remote writes.

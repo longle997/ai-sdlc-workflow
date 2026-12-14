@@ -1,6 +1,6 @@
 # Execution monitoring — shared progress contract
 
-Read once at explicit invocation of every daily workflow, including read-only explain-code and documentation. This is an event-driven reporting protocol, not a process monitor, scheduler, extra agent, tool, or authorization. Native agent/host capabilities determine what is observable. Keep the user's existing approval gates, evidence rules, permissions, and workflow-specific stages. No chain-of-thought or hidden reasoning; report observable actions, results, decisions, and next steps.
+Read section 1 and the relevant stage row at invocation; load other applicable sections at the event, not every workflow's details. Read sections 3–6 when delegation, reporting, persistence or final handoff applies. This is an event-driven reporting protocol, not a process monitor, scheduler, extra agent, tool, or authorization. Native agent/host capabilities determine what is observable. Keep the user's existing approval gates, evidence rules, permissions, and workflow-specific stages. No chain-of-thought or hidden reasoning; report observable actions, results, decisions, and next steps.
 
 ## 1. Report at meaningful events
 

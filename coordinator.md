@@ -1,4 +1,4 @@
-# Setup coordinator — v2.15: interactive setup and adaptive feature UI
+# Setup coordinator — v2.16: interactive setup and context-efficient development
 
 Use this instruction during fresh setup or explicitly approved configuration maintenance only. The native main agent owns the interview and performs approved actions; this is an instruction-driven wizard, not an executable installer, background service or new runtime agent. Daily workflows never launch setup automatically.
 
@@ -70,3 +70,6 @@ On explicit resume:
 ## Handoff
 
 Use the matrix in tools.md and [validation](setup/validation.md). List what was generated versus actually exercised, each pending authentication/manual/admin/restart action with safe instructions, dependent workflows, fallbacks and next resume command/path. Mark actual unknown or skipped checks; do not claim runtime compliance or an entire environment READY from static files. Partial setup is an acceptable outcome. Keep setup-only context out of daily instructions; no runtime dependency on this archive, checkpoint or setup coordinator. Future provider updates remain explicit `/update-skills` (or host equivalent).
+
+## Context-efficient runtime handoff
+Generate concise home/target AGENTS.md and roles referencing the compact execution contract, not copying full protocols. Record verified host support for targeted file/section reads, native context compaction or fresh-context handoff, scoped delegation, safe local deterministic operations and actual usage visibility (supported/unknown/unavailable with evidence). Do not enable new tools, alter models/settings, install optimizer skills or claim host context control without approved manifest and real verification. Default cohesive inline work, use existing delegated provider only when justified; preserve all approval, proof, UI and review obligations. Run only authorized isolated validation fixtures. Historical release reports are cumulative; setup must not copy them into daily runtime context.

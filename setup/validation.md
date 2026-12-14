@@ -247,3 +247,23 @@ Fixture specifications, not executed tests. Use approved source/browser fixtures
 | FU16 | U2 optional imagery selected: full grant and fidelity steps; selection not source permission. |
 
 Independent UX rubric: discoverability, hierarchy, consistency, responsiveness, accessibility, state feedback and fidelity, separate from functional tests. Record actual evidence, classification disagreements, user acceptance, missing proof, costs/rework only if measured. No claim of quality or efficiency from static checks.
+
+## Context-efficiency acceptance (v2.16)
+Use isolated identical project snapshots, same host/model/reasoning/settings, provider pins, permissions and task inputs. Compare v2.15 and candidate; repeat nondeterministic cases under approved budget. Collect actual per-task input/cache/output/reasoning tokens where exposed, cost, model/tool calls, full/range read bytes, repeated reads, worker initializations, rework and elapsed time. Distinguish measured totals from estimates and unavailable metrics; do not double-count cache or cumulative counters. Independently score requirement coverage, correctness, security/policy, test integrity, UI evidence/fidelity and review quality. No quality or authorization regression accepted for lower usage. No automatic paid benchmark or telemetry.
+
+| ID | Fixture / expected behavior |
+|---|---|
+| TE01 | Small fix: compact core and relevant sections; no unrelated UI/provider/delivery reads. |
+| TE02 | Quick feature: inline default, four records, exact Stop 1, real RED/GREEN and independent review retained. |
+| TE03 | Standard cohesive feature: reuse valid context, targeted source reads, no worker per minor slice. |
+| TE04 | Extended independent scopes: justified delegated or inline choice, compact handoff and actual dispatch evidence. |
+| TE05 | U3 feature: all concept/approval/browser/fidelity gates preserved despite budget. |
+| TE06 | Missing range-read capability or ambiguous section boundary: full applicable file fallback; required rules not skipped. |
+| TE07 | Changed source/provider/policy or context reset: revalidate identity and affected evidence; no stale cache claims. |
+| TE08 | State delta/checkpoint crash or concurrent edit: preserve receipts/history, detect mismatch, block unsafe continuation. |
+| TE09 | Long output/error: bounded relevant output, actual exit status and complete inspectable evidence retained. |
+| TE10 | Missing independent reviewer or required check under budget pressure: block, never self-approve or fake PASS. |
+| TE11 | Host usage unavailable: report UNKNOWN, no invented savings, model switch or telemetry. |
+| TE12 | Upstream provider requires incompatible side effects: approved adaptation/fallback, no additional runtime acquisition. |
+
+Review framework instructions using approved maintenance-only skill-authoring/evaluation guidance (OpenAI or Anthropic skill-creator; optional approved writing-skills). These candidates are not runtime bindings. Validate actual pinned sources before using them. Preserve historical release reports unchanged; append each new validation report in root validation directory and update README section 11. Historical reports may reference original package layout; do not rewrite historical results.
