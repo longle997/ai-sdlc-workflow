@@ -1,75 +1,30 @@
-# Implementation plan — <task ID and title>
-
 <!-- PLAN-CONTRACT-START -->
-## Part A — Design contract
+# Plan: <feature>
 
 Revision: 1  
-Based on: intent.md r<revision> and spec.md r<revision>
+Based on: <request and authority; Extended: approved intent/spec revisions and identities>
 
-### 1. Implementation summary
-<Smallest complete approach, affected roots, key trade-offs and intended outcome.>
+## Goal and scope
+<One short paragraph: intended behavior, affected areas and exclusions. Standard includes concise requirements, applicable B/U routing and decisions. Extended references approved intent/spec rather than repeating them.>
 
-### 2. Proposed architecture and contracts
-<Show affected component/module boundaries, state/data ownership, reuse, consumers, contracts and compatibility. Use a meaningful diagram when it helps; include applicable schema/API/UI design summaries. Label proposed vs observed.>
+## Files to change
+| Root / path | Change |
+|---|---|
+| <actual path> | <specific change or new file> |
 
-### UI design (U1–U3 only)
-<Level and intent reference; existing UI pattern or U2 layout proposal/U3 exact accepted image+spec identity or explicit approved exception; affected/excluded consumers, design/interaction choices, responsive/accessibility strategy. Selection separate from Stop 1. Material decisions visible here; exact detail in Appendix A.>
+## Implementation sequence
+1. <SL-01: smallest coherent step, dependencies and relevant ACs>
+2. <Next step if needed>
 
-### 3. Impact analysis
-| Root / component | Change | Impact / risk |
-|---|---|---|
-| <actual root/component> | <change> | <impact> |
+## Risks and decisions
+<Only material alternatives, constraints, business/technical rules, security, compatibility, UI/shared consumers and migration implications. Identify blockers and owners. Include selected design reference if applicable.>
 
-<Highlight exclusions and material dependency, security, migration/rollout and compatibility effects.>
+## Proof
+<Standard: one canonical AC list with observable expected results and matching checks; Extended: reference existing ACs. Record actual approved commands, cwd, expected assertions, regression/integration/browser proof, test-first/frozen-proof strategy, independent reviewer and applicable exceptions.>
 
-### 4. Technical decisions
-| ID | Proposed choice | Reason / material alternative |
-|---|---|---|
-| TD-01 | <choice> | <reason/trade-off> |
+## Approval scope
+<Exact allowed/excluded paths, branch/worktree and local check authority, relevant policy/provider/knowledge identities. Include exact UI design/proof and other execution-critical references where applicable. No external actions implied.>
 
-### 5. Implementation tasks
-| Slice ID | AC IDs | Change / root | Dependency | Planned executor | Verification |
-|---|---|---|---|---|---|
-| SL-01 | AC-01 | <change> | none | <role> | <check> |
-
-<Distinguish implementation order from merge/rollout order. Planned roles are not observed dispatches.>
-
-### 6. Testing and independent review strategy
-<Describe test-first seam or explicitly authorized exception, proof protection, AC coverage, integration/regression checks and independent review. U1–U3 include actual browser routes/states/viewports, UI ACs, consumer scope, independent visual review and applicable design comparison/final acceptance. State material limitations.>
-
-### 7. Risks, mitigations and approval items
-| Risk / decision | Mitigation / recommended choice | Owner / blocker |
-|---|---|---|
-| <risk> | <mitigation> | <owner> |
-
-<Make material allowed/excluded scope, branch/worktree strategy, local check authority and delivery limitations visible. Identify exactly what needs Stop 1 approval. No privileged or external operation is authorized here.>
-
-<details>
-<summary>Appendix A — Detailed implementation contract and supporting evidence</summary>
-
-### Source, policy and engineering basis
-- Current source snapshot, affected actual root/path/symbol evidence and reuse:
-- Authoritative inputs and exact applicable rule/skill/provider/knowledge/policy identities; concerns/owners:
-- Applicable engineering practice IDs, sources and rationale; material alternatives not already covered:
-- Selected business domain/rule/invariant IDs, guide/authority revisions or content identities, applicability, cross-domain dependencies, AC/slice/check references and unresolved conflicts/owner disposition (if applicable):
-
-### UI evidence plan (if applicable)
-<Exact baseline/concept identities, design specification/proposal, consumer and viewport/state/interaction/accessibility matrix, screenshot/check seams, tool/artifact bounds, provider/generation grant references, exception/limitations and final acceptance requirement. No duplicate AC list.>
-
-### Exact implementation scope and verification
-| Slice ID | Exact allowed root/path and change | Owner / scope | Check seam / expected result |
-|---|---|---|---|
-| SL-01 | <actual paths> | <scope> | <expected> |
-
-- Allowed roots/paths, excluded files, branch strategy and dependencies:
-- Detailed interfaces, data ownership, consumers and compatibility:
-- Exact configured test/build/lint commands, cwd, expected output, frozen test/fixture scope and control assurance:
-- Map every AC to slices/checks; authorized test-first exception if applicable:
-- Security, migration/rollback, rollout dependencies, independent reviewer and delivery constraints:
-
-<No invented paths or commands; unresolved required evidence blocks approval. Keep material scope, risks, decisions and exceptions visible in Part A; appendix contains exact supporting detail and is included in the approved contract.>
-
-</details>
 <!-- PLAN-CONTRACT-END -->
 
 ## Part B — Execution journal (not part of approved design contract)

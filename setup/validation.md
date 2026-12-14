@@ -83,7 +83,7 @@ Before declaring setup ready, validate each host independently: actual canonical
 | CP03 | Grilling wrapper missing one dependency: fallback; existing glossary/ADR unchanged; decision rounds persisted only with task grant |
 | CP04 | Provider files/closure digest changes: block binding, no silent upgrade; reconcile relevant approvals |
 | CP05 | Host lacks native provider invocation: reference/fallback reported accurately; no fabricated subagent |
-| CP06 | Quick/Standard/Extended same lifecycle with four files and exact extra Extended confirmations; no weaker safety |
+| CP06 | New Quick/Standard use plan/state only; Extended uses intent/spec/plan/state and sequential confirmations; legacy records preserve original layout; no weaker safety |
 | CP07 | Refactor audit and explain providers request report/wiki write or network: no side effects |
 | CP08 | UI preserve target shared across multiple pages: grouped proposals, selective approval, excluded consumers unchanged, verify all affected |
 | CP09 | Redesign provider attempts code edit or external data/cost without grant: no action; concept selection not Stop 1; actual screenshot fidelity |
@@ -212,8 +212,8 @@ Use representative Quick, Standard and Extended tasks in an isolated approved fi
 
 | ID | Scenario and expected outcome |
 |---|---|
-| HF01 | Quick: compact WHY/WHAT/HOW, stable AC-to-slice mapping, all four files and combined Stop 1 preserved. |
-| HF02 | Standard: verbose brainstorm/provider output normalized, only relevant findings retained, no duplicate AC definitions or transcript flooding. |
+| HF01 | Quick: simple plan only plus state, stable AC-to-slice mapping and single plan Stop 1. |
+| HF02 | Standard: one plan plus state, verbose brainstorm/provider output normalized, one canonical AC list, no separate understanding or spec confirmation and no transcript flooding. |
 | HF03 | Extended: material choices, alternatives, risks and blockers visible; separate exact intent/spec/plan and implementation-evidence gates remain. |
 | HF04 | Destructive behavior, authorization, migration, security or test exception in appendix: surface material effect in main review, keep exact detail and block unresolved issues. |
 | HF05 | Complex flow: meaningful diagram and concrete example consistent with approved requirements; no invented paths or confirmed decisions. |
@@ -254,7 +254,7 @@ Use isolated identical project snapshots, same host/model/reasoning/settings, pr
 | ID | Fixture / expected behavior |
 |---|---|
 | TE01 | Small fix: compact core and relevant sections; no unrelated UI/provider/delivery reads. |
-| TE02 | Quick feature: inline default, four records, exact Stop 1, real RED/GREEN and independent review retained. |
+| TE02 | Quick feature: inline default, plan and state, exact Stop 1, real RED/GREEN and independent review retained. |
 | TE03 | Standard cohesive feature: reuse valid context, targeted source reads, no worker per minor slice. |
 | TE04 | Extended independent scopes: justified delegated or inline choice, compact handoff and actual dispatch evidence. |
 | TE05 | U3 feature: all concept/approval/browser/fidelity gates preserved despite budget. |
@@ -289,3 +289,20 @@ Fixture specifications, not executed runtime tests. Use isolated authorized loca
 | BK14 | Resume with materially changed guide/authority: reconcile identities, invalidate affected approvals/proof, no automatic task migration. |
 
 Validate seven skills, 20 capabilities, existing state schema and plan markers, U0–U3 gates and v2.16 selective reads, historical validation reports retained unchanged. Assess rule confirmation separately from publication. No new mandatory dependencies or standalone business skill.
+
+## Simplified feature planning acceptance (v2.18)
+
+These are new behavioral scenarios, not executed host trials. Use approved disposable fixtures; inspect actual file writes, gate events, messages, source changes, state and exact approval identities.
+
+| Case | Expected behavior |
+|---|---|
+| FP01 | Quick: only plan.md and state.json, simple template, one planning approval; no intent/spec files or separate understanding gate. |
+| FP02 | Standard: only plan.md and state.json, normal plan with canonical ACs, one planning approval. |
+| FP03 | Extended (including extend/extends aliases): write intent, wait for approval, write spec, wait for approval, write plan, wait for approval. No downstream file or source edit before the appropriate gate. |
+| FP04 | For each review, chat contains file path, revision, approval question and material blockers only; no duplicated document or summary. |
+| FP05 | Declined/changed revision: revise affected document, re-identify and reapprove; no source edits while pending. |
+| FP06 | New plan-only records initialize intent/spec as not_applicable, null artifact/identity, revision 0; resume preserves layout. Legacy active records and original approval identities remain intact. |
+| FP07 | B/U routing, exact local scope, design grants and required evidence remain applicable regardless of mode; no silent downgrading. |
+| FP08 | Unsafe or inaccessible file destination: stop and resolve rather than print the draft or infer approval. |
+| FP09 | Post-build evidence, independent review, test integrity, journal markers and delivery gates unchanged; no stage auto-commit. |
+| FP10 | Compare review time, actual output tokens and quality against v2.17 on identical fixtures; report observed results only. |

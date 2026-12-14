@@ -1,4 +1,4 @@
-# AI Agent Workflow Setup v2.17
+# AI Agent Workflow Setup v2.18
 
 **Complete fresh-install kit · Interactive setup and authentication · Skill composition · Onboarding documentation · Image-first UI redesign · Manual provider maintenance**
 
@@ -77,6 +77,7 @@ ai_agent_workflow_setup/
 ├── README.md
 ├── coordinator.md
 ├── validation/
+│   ├── VALIDATION-v2.18.md
 │   ├── VALIDATION-v2.17.md
 │   └── Historical validation reports
 ├── setup/
@@ -111,6 +112,7 @@ ai_agent_workflow_setup/
         │           ├── intent.md
         │           ├── spec.md
         │           ├── plan.md
+        │           ├── plan-quick.md
         │           └── state.json
         ├── fix-bug/SKILL.md
         ├── explain-code/SKILL.md
@@ -175,10 +177,10 @@ Use slash invocation in Copilot/Cursor/Claude where supported, `$` in Codex, or 
 
 ```mermaid
 flowchart TD
-    A[Request and intake] --> B[Brainstorm and confirm intent]
-    B --> C[Specify behavior and acceptance criteria]
+    A[Request and intake] --> B[Brainstorm; Extended approves intent]
+    B --> C[Define behavior and ACs; Extended approves spec]
     C --> UI{UI impact U0–U3}
-    UI -->|U0| D[Plan implementation and tests]
+    UI -->|U0| D[Save mode-specific plan and tests]
     UI -->|U1/U2| P[Scoped UX requirements or layout proposal]
     UI -->|U3| V[Image-first design and selection]
     P --> D
@@ -193,15 +195,15 @@ flowchart TD
 
 | Profile | Depth | Confirmation and review |
 |---|---|---|
-| Quick | Narrow scope, essential decisions and checks, compact documents | Confirm understanding, combined plan Stop 1, independent review |
-| Standard | Structured requirements, contracts, implementation slices and integration checks | Confirm understanding, combined plan Stop 1, independent review |
-| Extended | Detailed WHY/WHAT/HOW, alternatives, risks, compatibility and rollout readiness | Separate intent/spec approvals, Stop 1, implementation evidence confirmation, independent system review |
+| Quick | Simple plan.md and state.json | One plan approval (Stop 1), independent review |
+| Standard | Plan.md with requirements, acceptance criteria, implementation and checks; state.json | One plan approval (Stop 1), independent review |
+| Extended | Short intent.md, spec.md, plan.md; state.json | Approve intent → approve spec → approve plan (Stop 1); existing post-build evidence confirmation and independent review |
 
-All profiles use the same four durable records and delivery gates. Quick is not permission to skip evidence or independent review. Delegate only where actual host capability and scope justify it; otherwise work inline and report missing independent-review capability.
+New Quick/Standard use only plan.md and state.json; Extended uses all four records. Existing active records keep their original layout and approvals. All modes retain delivery gates. Quick is not permission to skip evidence or independent review. Delegate only where actual host capability and scope justify it; otherwise work inline and report missing independent-review capability.
 
 ### Adaptive UI/UX workflow for features
 
-During discovery assess six dimensions (visual scope, layout, interaction, journey, design novelty, cross-page impact) from actual source/patterns and authorized screenshots. Use maximum 0–3 score plus mandatory floors and cumulative escalation, not average. Unknown is not zero. Confirm classification with intent and reassess on scope changes. UI impact is independent of development mode.
+During discovery assess six dimensions (visual scope, layout, interaction, journey, design novelty, cross-page impact) from actual source/patterns and authorized screenshots. Use maximum 0–3 score plus mandatory floors and cumulative escalation, not average. Unknown is not zero. Confirm classification with the Extended intent or Quick/Standard plan and reassess on scope changes. UI impact is independent of development mode.
 
 | Level | Typical change | Required UX route |
 |---|---|---|
@@ -210,11 +212,11 @@ During discovery assess six dimensions (visual scope, layout, interaction, journ
 | U2 | New filters/dialog, changed layout/shared component | UX/layout proposal, one compatible design method, cross-page checks and browser refinement; images optional |
 | U3 | New tab/page/dashboard, major journey/navigation/design system | Image-first design and selection before Stop 1, actual design fidelity and visual acceptance before Stop 2 |
 
-For U1–U3 reuse [enhance-ui procedures](templates/runtime/.agents/skills/enhance-ui/SKILL.md#reusable-feature-ui-procedure), not a second workflow. Intent records assessment, spec canonical UX ACs, plan design and proof, state receipts/checks. U2/U3 use approved specialist or permitted local fallback; U3 requires separate approved working image tool and task generation grant by default. Missing capability is blocked/unverified, not a lower score. Require actual browser evidence and independent review; genuine absent new-target baseline may be NOT APPLICABLE with reason. Setup reports browser and image readiness separately; U0 requires neither solely for backend work. Quick cannot bypass major UI design. No new provider, role, agent or mandatory package dependency.
+For U1–U3 reuse [enhance-ui procedures](templates/runtime/.agents/skills/enhance-ui/SKILL.md#reusable-feature-ui-procedure), not a second workflow. Quick/Standard plan records assessment, canonical UX ACs, design and proof; Extended distributes these across intent/spec/plan. State records receipts/checks. U2/U3 use approved specialist or permitted local fallback; U3 requires separate approved working image tool and task generation grant by default. Missing capability is blocked/unverified, not a lower score. Require actual browser evidence and independent review; genuine absent new-target baseline may be NOT APPLICABLE with reason. Setup reports browser and image readiness separately; U0 requires neither solely for backend work. Quick cannot bypass major UI design. No new provider, role, agent or mandatory package dependency.
 
 ### Canonical task records
 
-The developer confirms one task folder and its write grant. Example (the parent path is configurable):
+The developer confirms one task folder and its mode-specific write grant. Quick/Standard contain only plan.md and state.json. Extended example (the parent path is configurable):
 
 ```text
 docs/development/APP-101/
@@ -224,18 +226,15 @@ docs/development/APP-101/
 └── state.json   # STATUS: revisions, approvals, progress and evidence
 ```
 
-See the [task-record protocol](templates/runtime/.agents/skills/implement-feature/references/task-record.md) and templates for [intent](templates/runtime/.agents/skills/implement-feature/references/task-templates/intent.md), [spec](templates/runtime/.agents/skills/implement-feature/references/task-templates/spec.md), [plan](templates/runtime/.agents/skills/implement-feature/references/task-templates/plan.md) and [state](templates/runtime/.agents/skills/implement-feature/references/task-templates/state.json). Main agent is the single writer of state and journal; resume reconciles actual repository state, provider identities and approvals. Material changes invalidate affected approvals. Updating the journal alone does not invalidate the approved plan contract. Task records are evidence, not new authorization.
+See the [task-record protocol](templates/runtime/.agents/skills/implement-feature/references/task-record.md) and templates for [simple plan](templates/runtime/.agents/skills/implement-feature/references/task-templates/plan-quick.md) (saved as plan.md), [intent](templates/runtime/.agents/skills/implement-feature/references/task-templates/intent.md), [spec](templates/runtime/.agents/skills/implement-feature/references/task-templates/spec.md), [plan](templates/runtime/.agents/skills/implement-feature/references/task-templates/plan.md) and [state](templates/runtime/.agents/skills/implement-feature/references/task-templates/state.json). Main agent is the single writer of state and journal; resume reconciles actual repository state, provider identities and approvals. Material changes invalidate affected approvals. Updating the journal alone does not invalidate the approved plan contract. Task records are evidence, not new authorization.
 
-### Human-first feature review (all three modes)
+### File-first feature review (v2.18)
 
-| Document | Read first | Supporting detail |
-|---|---|---|
-| intent.md | Business objective, current vs expected outcome, scope, decisions and open questions | Source, domain terminology, brainstorming evidence |
-| spec.md | User flow, functional requirements, data, rules, examples and canonical ACs | Detailed contracts, provenance and AC verification seams |
-| plan.md | Architecture, impact, decisions, ordered slices, tests, risks and approval items | Exact source/scope/commands inside the contract; execution journal outside |
-| state.json | Current stage, receipts, blockers and next action | Machine-readable evidence references |
+The review templates adapt [Anthropic's AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s1): problem/outcome, expected behavior and concerns, then files, work order and proof. Quick uses a simple plan; Standard includes requirements and acceptance criteria in its plan; Extended creates each short document only after the previous approval. The main agent saves the actual file, checks its identity and asks for confirmation with path and revision only (plus material blockers). No repeated document, summary or table in chat. For example:
 
-The main agent converts specialist findings into these templates and checks readability, accuracy, completeness and traceability before showing a concise review brief. Meaningful diagrams and examples clarify complex behavior; stable IDs avoid repeated requirements. Supporting detail may use collapsible Markdown appendices (ordinary headings when unsupported). Material constraints and risks stay visible. Approvals cover the full exact artifacts, including contract appendices; journal updates do not alter the approved plan. Quick/Standard keep the combined Stop 1; Extended retains separate intent, spec, plan and implementation-evidence approvals. Existing approved task records are not automatically reformatted.
+`Plan ready: docs/development/APP-101/plan.md (r1). Approve this plan to start implementation?`
+
+State is machine-readable, not a routine human review document. Exact scope, authority, required checks, business/UI constraints and independent review remain mandatory. Approval binds the entire plan contract; the execution journal remains outside it. Existing active records are not automatically migrated. Token savings require measurement.
 
 ## 6. Other development workflows
 
@@ -387,7 +386,7 @@ Upgrade mode proposes exact pins, dependency changes, adapter changes, affected 
 
 ## 11. Validation and readiness
 
-The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency, business-awareness and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.17.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
+The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency, business-awareness, simplified feature planning and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.18.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
 
 ## 12. Upstream sources and design principles
 
