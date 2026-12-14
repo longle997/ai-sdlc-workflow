@@ -10,6 +10,9 @@ Revision: 1
 |---|---|
 | <problem> | <observable outcome> |
 
+### Business context (conditional)
+<B0–B3/UNKNOWN, affected domain IDs, relevant objectives/constraints, material conflicts and owner decisions. B0 one concise reason. Reference existing guide/authority; no copied domain catalog.>
+
 ### UI/UX impact (conditional)
 <For U0 one concise evidence-backed line. For U1–U3 UX objective, impact and reason, route, affected journeys, material unknowns and confirmation item; dimension detail in appendix.>
 

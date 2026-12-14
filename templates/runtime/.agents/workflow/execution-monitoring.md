@@ -21,7 +21,8 @@ Use host-native visible progress/task UI if it accurately conveys these fields, 
 | Feature Extended | E0 baseline → E1 brainstorming / intent confirmation → E2 spec confirmation → E3 plan / Stop 1 → E4 implementation confirmation → E5 independent review → E6 report / Stop 2 |
 | Fix bug | B1 establish defect → B2 diagnose/plan / Stop 1 → B3a regression and repair → B3b verification and independent review → B4 report / Stop 2 |
 | Explain code (both modes) | X1 scope → X2 source investigation → X3 compose explanation/diagram → X4 evidence validation and answer |
-| Documentation | DOC1 scope → DOC2 business/source discovery → DOC3 guide draft → DOC4 evidence check → DOC5 approved local save (preview ends after DOC4) |
+| Documentation onboarding | DOC1 scope → DOC2 business/source discovery → DOC3 guide draft → DOC4 evidence check → DOC5 approved local save (preview ends after DOC4) |
+| Documentation business | BG1 scope → BG2 business evidence → BG3 source trace → BG4 analysis → BG5 draft → BG6 evidence/audit/preview → BG7 approved Stop 0 knowledge save (preview/audit end by BG6) |
 | Enhance UI | U0 environment → U1 browser baseline → U2 audit → U3 design brief / image generation and selection (redesign) / Stop 1 → U4 implementation → U5 visual verification/review → U6 acceptance/report / Stop 2 |
 | Manual provider maintenance | M1 inventory → M2 compare → M3 report (check ends) → M4 update proposal / Stop 0 → M5 stage/validate/activate → M6 final report |
 | Refactor code | R0 stack/scope → R1 select practices → R2 inspect/triage → R3 proposal (audit ends; apply Stop 1) → R4 implementation → R5 verification/review/report / Stop 2 |
@@ -81,3 +82,6 @@ For U3 redesign, report the actual selected specialist binding/mode separately f
 
 ## Adaptive feature UI activity
 Retain Q/S/E stage IDs and existing state/journal; report impact U0–U3 (not standalone stage), dimension evidence/unknowns, route, confirmation, reassessment and next action. For U1–U3 report actual baseline/consumer coverage, proposal and provider/tool/fallback, pending generation grant and exact image selection when applicable, Stop 1, actual visual check/viewport, independent review, mismatch and final acceptance status. Distinguish NOT APPLICABLE absent baseline from unavailable existing baseline. No invented screenshots, executor/model claims or extra monitoring file.
+
+## Business knowledge activity
+For explicit documentation business report BG1 scope, BG2 authority research, BG3 source trace, BG4 analysis/clarification, BG5 draft, BG6 evidence/audit/preview (ends here), BG7 exact Stop 0 publication (only approved). Main only, actual provider/mode/revision/fallback and selected domain coverage, unresolved conflicts and confirmed vs observed status, exact proposed/saved paths and read-back; no new state or delivery. Ordinary tasks report B0–B3 or UNKNOWN, selected domain/rule references and material conflicts/refresh recommendation only at meaningful transitions; no duplicate logs or automatic BG activity.

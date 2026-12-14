@@ -24,7 +24,7 @@ Based on: intent.md r<revision>
 |---|---|---|
 | BR-01 | <rule> | <D-ID or authoritative requirement> |
 
-<Keep material authorization, compatibility, error semantics and accepted nonfunctional requirements visible. Distinguish deferred/nonblocking choices from blockers.>
+<Reference applicable existing domain rule/invariant IDs and exact accepted authority; distinguish confirmed, observed, inferred and proposed behavior. Map applicable invariants to canonical ACs, no duplicate list. Keep material authorization, compatibility, error semantics and accepted nonfunctional requirements visible. Distinguish deferred/nonblocking choices from blockers.>
 
 ## 5. Representative example
 <Concrete input, action and result; label illustrative values. Examples do not introduce additional requirements.>

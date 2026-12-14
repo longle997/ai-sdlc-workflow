@@ -8,7 +8,7 @@
         "repository": "https://github.com/mattpocock/skills",
         "skill_path": "skills/engineering/grill-with-docs/SKILL.md",
         "publisher_class": "third-party",
-        "compatibility_review_hint": "Requires grilling and domain-modeling plus companion docs; writes glossary/ADRs; use scoped interview adaptation only if authorized."
+        "compatibility_review_hint": "Requires grilling and domain-modeling plus companion docs; writes glossary/ADRs; use scoped interview adaptation only if authorized. Explicit documentation business mode/approved setup requires reviewed compatible phase/output grant; in-memory findings only, no shared knowledge write by provider."
       }
     ],
     "plan": [
@@ -148,7 +148,7 @@
         "repository": "https://github.com/microsoft/skills",
         "skill_path": ".github/plugins/deep-wiki/skills/wiki-researcher/SKILL.md",
         "publisher_class": "vendor",
-        "compatibility_review_hint": "Local static cross-file research only; adapt repo resolution and research depth to approved roots and scope; no generated reports, external access or worker dispatch."
+        "compatibility_review_hint": "Local static cross-file research only; adapt repo resolution and research depth to approved roots and scope; no generated reports, external access or worker dispatch. Explicit documentation business mode/approved setup requires reviewed compatible phase/output grant; in-memory findings only, no shared knowledge write by provider."
       }
     ],
     "documentation-onboarding": [
@@ -156,7 +156,7 @@
         "repository": "https://github.com/microsoft/skills",
         "skill_path": ".github/plugins/deep-wiki/skills/wiki-onboarding/SKILL.md",
         "publisher_class": "vendor",
-        "compatibility_review_hint": "Requires multiple audience guides upstream; reviewed adaptation selects newcomer contributor guidance, optionally relevant product journey material, one scoped in-memory draft; no file writes or remote citations to mismatched snapshots."
+        "compatibility_review_hint": "Requires multiple audience guides upstream; reviewed adaptation selects newcomer contributor guidance, optionally relevant product journey material, one scoped in-memory draft; no file writes or remote citations to mismatched snapshots. Explicit documentation business mode/approved setup requires reviewed compatible phase/output grant; in-memory findings only, no shared knowledge write by provider."
       }
     ],
     "documentation-page": [
@@ -164,7 +164,7 @@
         "repository": "https://github.com/microsoft/skills",
         "skill_path": ".github/plugins/deep-wiki/skills/wiki-page-writer/SKILL.md",
         "publisher_class": "vendor",
-        "compatibility_review_hint": "Reviewed adaptation for focused beginner module draft; no mandatory VitePress site, frontmatter, fixed diagram/source counts, theme or file writes; no renderer installation or execution."
+        "compatibility_review_hint": "Reviewed adaptation for focused beginner module draft; no mandatory VitePress site, frontmatter, fixed diagram/source counts, theme or file writes; no renderer installation or execution. Explicit documentation business mode/approved setup requires reviewed compatible phase/output grant; in-memory findings only, no shared knowledge write by provider."
       }
     ],
     "business-analysis": [
@@ -172,7 +172,7 @@
         "repository": "https://github.com/mattpocock/skills",
         "skill_path": "skills/engineering/domain-modeling/SKILL.md",
         "publisher_class": "third-party",
-        "compatibility_review_hint": "Reviewed adaptation only: learn existing domain, challenge ambiguous terms and validate scenarios against code; resolve companion reference closure; never create/update glossary, glossary map, ADR or domain model in documentation workflow. No feature-design interview or automatic handoff."
+        "compatibility_review_hint": "Reviewed adaptation only: learn existing domain, challenge ambiguous terms and validate scenarios against code; resolve companion reference closure; never create/update glossary, glossary map, ADR or domain model in documentation workflow. No feature-design interview or automatic handoff. Explicit documentation business mode/approved setup requires reviewed compatible phase/output grant; in-memory findings only, no shared knowledge write by provider."
       }
     ]
   },

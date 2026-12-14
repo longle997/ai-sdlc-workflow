@@ -1,4 +1,4 @@
-# AI Agent Workflow Setup v2.16
+# AI Agent Workflow Setup v2.17
 
 **Complete fresh-install kit · Interactive setup and authentication · Skill composition · Onboarding documentation · Image-first UI redesign · Manual provider maintenance**
 
@@ -77,7 +77,7 @@ ai_agent_workflow_setup/
 ├── README.md
 ├── coordinator.md
 ├── validation/
-│   ├── VALIDATION-v2.16.md
+│   ├── VALIDATION-v2.17.md
 │   └── Historical validation reports
 ├── setup/
 │   ├── project.md
@@ -116,11 +116,13 @@ ai_agent_workflow_setup/
         ├── explain-code/SKILL.md
         ├── refactor-code/SKILL.md
         ├── enhance-ui/SKILL.md
-        ├── documentation/SKILL.md
+        ├── documentation/
+        │   ├── SKILL.md
+        │   └── references/business-guidance.md
         └── update-skills/SKILL.md
 ```
 
-The 33 files include the setup guides, canonical runtime templates, task templates, guardrail scripts and validation report. Upstream provider files and generated project-specific configuration are not included in this count.
+The package contains 33 non-report files plus 14 versioned validation reports (47 total). Upstream provider files and generated project-specific configuration are not included in this count.
 
 ### Setup files (used during configuration)
 
@@ -160,6 +162,11 @@ Use slash invocation in Copilot/Cursor/Claude where supported, `$` in Codex, or 
 | `/refactor-code [audit\|apply] <scope>` | Evidence-based quality/architecture recommendations, optionally apply after approval | Audit |
 | `/enhance-ui [preserve\|redesign] [audit] <page or goal>` | Cross-page consistency or new visual concepts; verify actual rendering | Preserve; optional skill at setup |
 | `/documentation [project\|module] [preview\|save\|refresh] <scope>` | Beginner onboarding guide: business, code, diagrams, examples and reading path | Project overview; propose local save, approval required |
+| `/documentation business project` | Generate reusable business overview and selected domain guidance; exact Stop 0 knowledge-write approval | Propose save |
+| `/documentation business module <domain>` | Generate scoped business domain guidance | Propose save |
+| `/documentation business refresh <project or domain>` | Propose targeted knowledge updates | Stop 0 before write |
+| `/documentation business preview [project or module <domain>]` | Preview proposed business knowledge | Read-only |
+| `/documentation business audit [project or domain]` | Identify missing, stale or conflicting domain knowledge | Read-only |
 | `/update-skills [check\|upgrade] [all or capability/binding]` | Manually inspect or upgrade installed marketplace providers | Check all, read-only |
 
 ## 5. Feature development
@@ -281,6 +288,36 @@ Example: during planning, `implement-feature` requests the `plan` capability. A 
 
 ## 8. Project-specific knowledge and generated layout
 
+### Business-aware development (v2.17)
+
+The same knowledge index routes technical practices and reusable business guidance. During setup choose reuse, overview, selected domains, bounded broader analysis or defer. Existing technical paths and authoritative requirements stay intact. Business generation is explicit through `/documentation business project` or `module <domain>`; use `preview`, `audit` or `refresh` as described in section 4. [Business guidance procedure](templates/runtime/.agents/skills/documentation/references/business-guidance.md) investigates authorized local requirements/source/tests, uses compatible approved existing research/domain-modeling/brainstorm/composition providers or local fallback, clarifies only material decisions and proposes concise knowledge. No source/test/config changes. Exact Stop 0 knowledge-only grant before save (also in setup); onboarding DOC5 remains Stop 1. A save receipt does not confirm inferred rules. No automatic maintenance or provider acquisition.
+
+Suggested generated structure (adapt to existing approved paths):
+
+```text
+.agents/knowledge/
+  README.md                # canonical routing index
+  business/
+    README.md              # compact domain IDs, scope hints, dependencies, paths/status
+    overview.md            # purpose, actors, product principles
+    domains/<domain>.md    # rules, invariants, workflows, permissions, evidence
+    glossary.md            # optional, reuse existing terms
+    domain-map.md          # optional, avoid duplicate dependencies
+  <existing technical references>
+```
+
+Rules use stable IDs and explicit authority/status: CONFIRMED, OBSERVED, INFERRED, PROPOSED, CONFLICTED, UNKNOWN. Static source does not establish intended behavior; material conflicts go to the responsible owner. Use actual authority/source revision, coverage and refresh triggers. The runtime [knowledge resolver](templates/runtime/.agents/workflow/project-knowledge.md) selects only relevant domains and sections, not the whole library. Missing optional guidance falls back to scoped discovery; missing required authority blocks affected decisions.
+
+| Business impact | Routing |
+|---|---|
+| B0 | No business impact; skip unrelated business docs, preserve applicable invariants |
+| B1 | One local domain |
+| B2 | Interacting domains and relevant dependencies |
+| B3 | Core rules, permissions, ownership or critical invariants; authority/owner and proof |
+
+UNKNOWN is not B0. Business impact is independent of UI U0–U3 and technical Q/S/E; no new approval lifecycle. Feature intent references domain impact; spec maps rule IDs to ACs; plan binds guide and authority identities and proof, review checks preserved invariants. Bug, refactor, UI and explanation select relevant context; update-skills does not. Recommend targeted refresh when knowledge becomes stale, never silently edit shared guidance. Existing feature records/schema and historical release reports remain intact. No new mandatory provider, skill, tool or dependency.
+
+
 The kit does not ship a technology-specific best-practice catalog. Setup detects actual manifests, lockfiles, source, frameworks, versions, architecture and test commands; for greenfield projects it asks about intended technologies. It obtains only authorized applicable knowledge from approved official documentation and local policy, records provenance and version applicability, and generates concise project guidance. Reuse that guidance locally and propose targeted refreshes when the stack or policies change.
 
 Illustrative generated project (not a required fixed layout):
@@ -350,7 +387,7 @@ Upgrade mode proposes exact pins, dependency changes, adapter changes, affected 
 
 ## 11. Validation and readiness
 
-The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.16.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
+The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency, business-awareness and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.17.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
 
 ## 12. Upstream sources and design principles
 

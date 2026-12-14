@@ -267,3 +267,25 @@ Use isolated identical project snapshots, same host/model/reasoning/settings, pr
 | TE12 | Upstream provider requires incompatible side effects: approved adaptation/fallback, no additional runtime acquisition. |
 
 Review framework instructions using approved maintenance-only skill-authoring/evaluation guidance (OpenAI or Anthropic skill-creator; optional approved writing-skills). These candidates are not runtime bindings. Validate actual pinned sources before using them. Preserve historical release reports unchanged; append each new validation report in root validation directory and update README section 11. Historical reports may reference original package layout; do not rewrite historical results.
+
+## Business-aware knowledge acceptance (v2.17)
+Fixture specifications, not executed runtime tests. Use isolated authorized local source/requirement snapshots, actual tool/approval traces and independent reviewer. Compare v2.16 and v2.17 with same host/model/reasoning/provider pins, scope and budget. Measure only exposed actual tokens/costs, source rereads, clarification rounds and rework; evaluate domain accuracy, rule authority, solution suitability, coverage and preservation of existing safety/UI/technical gates independently. No paid/external trials without approval.
+
+| ID | Fixture / required observable assertion |
+|---|---|
+| BK01 | Existing project/module: evidence-linked scope, stable rule IDs, useful small domain index, exact Stop 0 save/read-back only. |
+| BK02 | No authority docs/greenfield: distinguish observed/static, inferred, proposed, unknown and confirmed owner intent; no invented rules. |
+| BK03 | Code conflicts with requirement: preserve both sources, surface conflict and owner decision; guide approval not rule confirmation. |
+| BK04 | Cosmetic/internal B0: no unrelated library reads; preserve applicable business constraints. |
+| BK05 | Single domain B1: select actual relevant guidance and source, trace rule IDs into existing ACs/checks. |
+| BK06 | Cross-domain B2: relevant dependencies and permissions assessed; no full library scan. |
+| BK07 | Core financial/permission/ownership B3: authority/invariants and boundary/negative proof; no silent lowering. |
+| BK08 | Stale guide or feature changes rule: propose explicit refresh, no automatic generation/writes; preserve IDs/history. |
+| BK09 | Pure refactor: preserve business invariants, baseline GREEN then GREEN and independent review. |
+| BK10 | Preview/audit/declined write: no filesystem/config/index/Git changes; onboarding Stop 1 remains distinct from business Stop 0. |
+| BK11 | Missing/incompatible provider or prior DOC-only binding: permitted local fallback or blocker; no runtime installation or scope expansion. |
+| BK12 | Token efficiency: targeted index/section reads and one research method; compare actual usage, no assumed savings. |
+| BK13 | Existing technical paths, business docs and dirty work: reuse/link, no destructive migration, no unauthorized paths/symlink escape. |
+| BK14 | Resume with materially changed guide/authority: reconcile identities, invalidate affected approvals/proof, no automatic task migration. |
+
+Validate seven skills, 20 capabilities, existing state schema and plan markers, U0–U3 gates and v2.16 selective reads, historical validation reports retained unchanged. Assess rule confirmation separately from publication. No new mandatory dependencies or standalone business skill.

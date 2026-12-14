@@ -51,6 +51,7 @@ Based on: intent.md r<revision> and spec.md r<revision>
 - Current source snapshot, affected actual root/path/symbol evidence and reuse:
 - Authoritative inputs and exact applicable rule/skill/provider/knowledge/policy identities; concerns/owners:
 - Applicable engineering practice IDs, sources and rationale; material alternatives not already covered:
+- Selected business domain/rule/invariant IDs, guide/authority revisions or content identities, applicability, cross-domain dependencies, AC/slice/check references and unresolved conflicts/owner disposition (if applicable):
 
 ### UI evidence plan (if applicable)
 <Exact baseline/concept identities, design specification/proposal, consumer and viewport/state/interaction/accessibility matrix, screenshot/check seams, tool/artifact bounds, provider/generation grant references, exception/limitations and final acceptance requirement. No duplicate AC list.>
