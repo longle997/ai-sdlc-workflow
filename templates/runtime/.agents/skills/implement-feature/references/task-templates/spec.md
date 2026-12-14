@@ -9,6 +9,9 @@ Based on: intent.md r<revision>
 ## 2. Observable business workflow
 <Show the primary user journey or state transitions. Use a meaningful Mermaid diagram or concise table when useful. Describe UI behavior, not unapproved visual design or implementation.>
 
+### UX behavior (U1–U3 only)
+<Applicable journey, action hierarchy, interactions and relevant loading/empty/error/long-content states, responsive and accessibility expectations. Reference UI ACs in canonical list below; no duplicate list or implementation design.>
+
 ## 3. Functional and data requirements
 | ID | Observable requirement | Intent / decision reference |
 |---|---|---|

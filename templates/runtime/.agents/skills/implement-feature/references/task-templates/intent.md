@@ -10,6 +10,9 @@ Revision: 1
 |---|---|
 | <problem> | <observable outcome> |
 
+### UI/UX impact (conditional)
+<For U0 one concise evidence-backed line. For U1–U3 UX objective, impact and reason, route, affected journeys, material unknowns and confirmation item; dimension detail in appendix.>
+
 ## 3. Proposed business solution
 <Simple explanation; use a business relationship or journey diagram when it clarifies the scope. No technical design here.>
 
@@ -40,6 +43,9 @@ Revision: 1
 - Request source / reference:
 - Authoritative intent/requirements source, ID, revision, originator/owner (observed or UNKNOWN):
 - Copy/link and record commit policy:
+
+### UI impact evidence (if applicable)
+<Dimension scores/UNKNOWN, actual paths/screens/consumers, floors, cumulative impact and route; distinguish proposed and confirmed. No raw image bytes.>
 
 ### Brainstorming and terminology
 - Actual provider/mode and shared-understanding confirmation reference or pending; not Stop 1 authority.

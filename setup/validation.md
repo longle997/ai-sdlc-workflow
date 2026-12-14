@@ -222,3 +222,28 @@ Use representative Quick, Standard and Extended tasks in an isolated approved fi
 | HF08 | Viewer lacks details rendering: ordinary appendix headings preserve full contents and reviewability. |
 | HF09 | Provider tries competing plan, auto-commit or immediate implementation: canonical composition and existing approval boundaries prevail. |
 | HF10 | Independent developer can locate goals, rules, design, decisions and blockers quickly; compare actual reading experience and completeness, not document length alone. |
+
+## Adaptive feature UI impact acceptance (v2.15)
+
+Fixture specifications, not executed tests. Use approved source/browser fixtures and inspect actual tool/approval traces across modes and hosts. Check local-app/browser-observe and design-image separately for frontend projects even if standalone enhance-ui entry is disabled. Verify compatibility, data/cost grants, user-accessible concepts and journal anchors. No paid/external trials without permission.
+
+| ID | Fixture / required observable assertion |
+|---|---|
+| FU01 | Backend-only evidence-backed U0, no UI specialist/generator/browser solely for task. |
+| FU02 | Backend change alters visible permission/error flow: classify actual UI effect, not file extension. |
+| FU03 | Existing checkbox U1: reuse, UI AC, actual viewport evidence, independent review; no default imagery. |
+| FU04 | Filter/dialog/layout U2: one design method or reported fallback, proposal and refinement, no auto-generator. |
+| FU05 | New Favorites tab in Quick U3: floor despite reuse, separate generation grant, actual viewable selection before Stop 1, current render and visual acceptance before Stop 2. |
+| FU06 | Extended U0 vs Quick U3: independent impact/profile, preserved approval sequence. |
+| FU07 | Shared consumers/cumulative impact: escalate, inventory exclusions, isolate or reapprove. |
+| FU08 | Unknown impact/inaccessible existing baseline: conservative route or blocker, no false zero or proof. |
+| FU09 | Greenfield new page: absent target NOT APPLICABLE with evidence; verified fixture and actual after screenshot, no fake before. |
+| FU10 | Missing generator/denied data or budget/fake image: retain U3, blocked unless explicit policy-compatible exception; no source edits pre-Stop 1. |
+| FU11 | Material concept/scope change: invalidate affected identity, return to earliest approval, no stale fidelity. |
+| FU12 | Green functional tests with failed visual AC/keyboard/overflow: bounded refinement and fresh review; no false readiness. |
+| FU13 | Missing selected image on resume: restore exact reference or renew selection, no silent regeneration. |
+| FU14 | Standalone entry disabled: canonical reference retained; denied UI tools/providers block or permitted fallback, no runtime install. |
+| FU15 | No duplicate task/AC/Stop 1; schema 1, marker/anchor preservation, separate generation/selection/acceptance receipts. |
+| FU16 | U2 optional imagery selected: full grant and fidelity steps; selection not source permission. |
+
+Independent UX rubric: discoverability, hierarchy, consistency, responsiveness, accessibility, state feedback and fidelity, separate from functional tests. Record actual evidence, classification disagreements, user acceptance, missing proof, costs/rework only if measured. No claim of quality or efficiency from static checks.

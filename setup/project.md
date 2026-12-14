@@ -134,12 +134,12 @@ Update only approved documentation affected by the implementation, including pub
 Inspect the final relevant diff read-only. Check authorization, input validation, sensitive data handling, logging, secrets, dependency and configuration risks; for infrastructure/database changes also assess destructive operations and privilege expansion. Report findings with evidence and severity. Do not run attacks, access production, edit files or approve deployment. Unresolved material risks block delivery.
 ```
 
-## UI-specific role extension (only if enhance-ui enabled)
+## UI-specific role extension (frontend features or enhance-ui enabled)
 
 For the existing UI builder/reviewer roles, append the following short specialization; do not create new roles or overwrite unrelated project-specific behavior.
 
-- UI builder: read delegated enhance-ui references, approved design image identity/specification and ACs, and target-root rules. Implement only approved slices, reuse existing design tokens/components, preserve business behavior, and return actual browser evidence if authorized and capable. If not, return required visual checks for the main agent rather than claiming success. Never install browser tooling at runtime.
-- UI reviewer: independently inspect current code and actual rendered evidence against the accepted proposal; check relevant responsive behavior, accessibility, shared component regressions and interaction behavior. Use the enhance-ui skill, report missing image or browser access explicitly, and require separate human/fresh-session visual review if needed. Do not modify code or approve your own work.
+- UI builder: read delegated enhance-ui references, feature UI level and applicable approved layout/design image identity/specification and ACs, and target-root rules. Implement only approved slices, reuse existing design tokens/components, preserve business behavior, and return actual browser evidence if authorized and capable. If not, return required visual checks for the main agent rather than claiming success. Never install browser tooling at runtime.
+- UI reviewer: independently inspect current code and actual rendered evidence against the accepted proposal; check relevant responsive behavior, accessibility, shared component regressions and interaction behavior. Use relevant enhance-ui reference sections (no second feature workflow), report missing required image or browser access explicitly, and require separate human/fresh-session visual review if needed. Do not modify code or approve your own work.
 
 ## Rules and technical skills
 

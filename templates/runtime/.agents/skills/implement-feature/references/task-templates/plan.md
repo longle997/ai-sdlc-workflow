@@ -12,6 +12,9 @@ Based on: intent.md r<revision> and spec.md r<revision>
 ### 2. Proposed architecture and contracts
 <Show affected component/module boundaries, state/data ownership, reuse, consumers, contracts and compatibility. Use a meaningful diagram when it helps; include applicable schema/API/UI design summaries. Label proposed vs observed.>
 
+### UI design (U1–U3 only)
+<Level and intent reference; existing UI pattern or U2 layout proposal/U3 exact accepted image+spec identity or explicit approved exception; affected/excluded consumers, design/interaction choices, responsive/accessibility strategy. Selection separate from Stop 1. Material decisions visible here; exact detail in Appendix A.>
+
 ### 3. Impact analysis
 | Root / component | Change | Impact / risk |
 |---|---|---|
@@ -32,7 +35,7 @@ Based on: intent.md r<revision> and spec.md r<revision>
 <Distinguish implementation order from merge/rollout order. Planned roles are not observed dispatches.>
 
 ### 6. Testing and independent review strategy
-<Describe test-first seam or explicitly authorized exception, proof protection, AC coverage, integration/regression checks and independent review. State material verification limitations.>
+<Describe test-first seam or explicitly authorized exception, proof protection, AC coverage, integration/regression checks and independent review. U1–U3 include actual browser routes/states/viewports, UI ACs, consumer scope, independent visual review and applicable design comparison/final acceptance. State material limitations.>
 
 ### 7. Risks, mitigations and approval items
 | Risk / decision | Mitigation / recommended choice | Owner / blocker |
@@ -48,6 +51,9 @@ Based on: intent.md r<revision> and spec.md r<revision>
 - Current source snapshot, affected actual root/path/symbol evidence and reuse:
 - Authoritative inputs and exact applicable rule/skill/provider/knowledge/policy identities; concerns/owners:
 - Applicable engineering practice IDs, sources and rationale; material alternatives not already covered:
+
+### UI evidence plan (if applicable)
+<Exact baseline/concept identities, design specification/proposal, consumer and viewport/state/interaction/accessibility matrix, screenshot/check seams, tool/artifact bounds, provider/generation grant references, exception/limitations and final acceptance requirement. No duplicate AC list.>
 
 ### Exact implementation scope and verification
 | Slice ID | Exact allowed root/path and change | Owner / scope | Check seam / expected result |
@@ -81,6 +87,9 @@ Append actual evidence, do not rewrite history. Reference this section from stat
 
 | Evidence ID | AC / check | Expected | Actual command/cwd/result | Snapshot | Status |
 |---|---|---|---|---|---|
+
+### Visual verification (if applicable)
+Record actual route/consumer, viewport/state, browser screenshot/check reference, snapshot, UX AC, design comparison, mismatch disposition, coverage and final visual acceptance receipt reference where required. No mockup substituted for runtime evidence.
 
 ### Independent review and disposition
 

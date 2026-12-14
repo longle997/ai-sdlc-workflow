@@ -1,4 +1,4 @@
-# AI Agent Workflow Setup v2.14
+# AI Agent Workflow Setup v2.15
 
 **Complete fresh-install kit · Interactive setup and authentication · Skill composition · Onboarding documentation · Image-first UI redesign · Manual provider maintenance**
 
@@ -77,7 +77,7 @@ ai_agent_workflow_setup/
 ├── README.md
 ├── coordinator.md
 ├── validation/
-│   └── VALIDATION-v2.14.md
+│   └── VALIDATION-v2.15.md
 ├── setup/
 │   ├── project.md
 │   ├── tools.md
@@ -169,7 +169,12 @@ Use slash invocation in Copilot/Cursor/Claude where supported, `$` in Codex, or 
 flowchart TD
     A[Request and intake] --> B[Brainstorm and confirm intent]
     B --> C[Specify behavior and acceptance criteria]
-    C --> D[Plan implementation and tests]
+    C --> UI{UI impact U0–U3}
+    UI -->|U0| D[Plan implementation and tests]
+    UI -->|U1/U2| P[Scoped UX requirements or layout proposal]
+    UI -->|U3| V[Image-first design and selection]
+    P --> D
+    V --> D
     D --> E{Stop 1: approve exact scope}
     E -->|Approved| F[Build approved slices and test]
     F --> G[Verify and independently review]
@@ -185,6 +190,19 @@ flowchart TD
 | Extended | Detailed WHY/WHAT/HOW, alternatives, risks, compatibility and rollout readiness | Separate intent/spec approvals, Stop 1, implementation evidence confirmation, independent system review |
 
 All profiles use the same four durable records and delivery gates. Quick is not permission to skip evidence or independent review. Delegate only where actual host capability and scope justify it; otherwise work inline and report missing independent-review capability.
+
+### Adaptive UI/UX workflow for features
+
+During discovery assess six dimensions (visual scope, layout, interaction, journey, design novelty, cross-page impact) from actual source/patterns and authorized screenshots. Use maximum 0–3 score plus mandatory floors and cumulative escalation, not average. Unknown is not zero. Confirm classification with intent and reassess on scope changes. UI impact is independent of development mode.
+
+| Level | Typical change | Required UX route |
+|---|---|---|
+| U0 | Backend-only, no visible effect | Normal workflow |
+| U1 | Existing form checkbox | Reuse pattern, UI ACs, focused browser verification and independent review |
+| U2 | New filters/dialog, changed layout/shared component | UX/layout proposal, one compatible design method, cross-page checks and browser refinement; images optional |
+| U3 | New tab/page/dashboard, major journey/navigation/design system | Image-first design and selection before Stop 1, actual design fidelity and visual acceptance before Stop 2 |
+
+For U1–U3 reuse [enhance-ui procedures](templates/runtime/.agents/skills/enhance-ui/SKILL.md#reusable-feature-ui-procedure), not a second workflow. Intent records assessment, spec canonical UX ACs, plan design and proof, state receipts/checks. U2/U3 use approved specialist or permitted local fallback; U3 requires separate approved working image tool and task generation grant by default. Missing capability is blocked/unverified, not a lower score. Require actual browser evidence and independent review; genuine absent new-target baseline may be NOT APPLICABLE with reason. Setup reports browser and image readiness separately; U0 requires neither solely for backend work. Quick cannot bypass major UI design. No new provider, role, agent or mandatory package dependency.
 
 ### Canonical task records
 
@@ -316,7 +334,7 @@ Upgrade mode proposes exact pins, dependency changes, adapter changes, affected 
 
 ## 11. Validation and readiness
 
-The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact and maintenance evaluation cases. See [the actual package validation report](validation/VALIDATION-v2.14.md) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
+The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact and maintenance evaluation cases. See [the actual package validation report](validation/VALIDATION-v2.15.md) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
 
 ## 12. Upstream sources and design principles
 
