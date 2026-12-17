@@ -1,4 +1,4 @@
-# AI Agent Workflow Setup v2.18
+# AI Agent Workflow Setup v2.19
 
 **Complete fresh-install kit · Interactive setup and authentication · Skill composition · Onboarding documentation · Image-first UI redesign · Manual provider maintenance**
 
@@ -77,6 +77,7 @@ ai_agent_workflow_setup/
 ├── README.md
 ├── coordinator.md
 ├── validation/
+│   ├── VALIDATION-v2.19.md
 │   ├── VALIDATION-v2.18.md
 │   ├── VALIDATION-v2.17.md
 │   └── Historical validation reports
@@ -117,7 +118,9 @@ ai_agent_workflow_setup/
         ├── fix-bug/SKILL.md
         ├── explain-code/SKILL.md
         ├── refactor-code/SKILL.md
-        ├── enhance-ui/SKILL.md
+        ├── enhance-ui/
+        │   ├── SKILL.md
+        │   └── references/visual-assurance.md
         ├── documentation/
         │   ├── SKILL.md
         │   └── references/business-guidance.md
@@ -254,6 +257,14 @@ For UI work, preserve mode keeps the existing design language and does not gener
 
 Examples: `/enhance-ui redesign Dashboard` for an image-first redesign; `/enhance-ui redesign audit Dashboard` for visual proposals only; `/enhance-ui preserve Improve action buttons` for consistency fixes without image generation. Codex uses `$enhance-ui`. Before generation approve input data, external destination/creation, budget and artifacts; no actual source edits before Stop 1. Keep selected images distinct from actual before/after browser evidence. At U5 compare the accepted image/specification with rendered screenshots at corresponding viewports and review all affected consumers. A supplied concept image does not imply source edit authorization.
 
+### Visual intelligence and design fidelity (v2.19)
+
+Both enhance-ui modes and feature U1–U3 use the [visual assurance procedure](templates/runtime/.agents/skills/enhance-ui/references/visual-assurance.md). Discover semantically similar controls and shared consumers across authorized routes before proposing edits; record actual coverage, intentional variants and excluded consumers. Review the design objective and bind MUST MATCH / FLEXIBLE / MUST PRESERVE in the existing approved plan, using approved reference patterns or the selected redesign image/spec. Ask only consequential unresolved choices. Large redesigns validate a representative implementation before rollout; small adjustments use focused criteria and no default image generation. Existing U-level floors and approvals remain.
+
+Capture and actually view comparable browser screenshots before/after at target, neighbors, container and page (L1–L4); inspect all approved affected consumers at relevant states/viewports. Evaluate alignment, spacing, proportion, hierarchy, typography, accessibility, responsive behavior, design language and cross-page consistency. Record concrete expected/actual mismatches and separate functional (F), contextual visual (V) and consistency (C) outcomes. Green tests cannot pass failed or missing visual proof. Refine within approved scope using the existing three-round limit, recapture/recheck and obtain independent visual review of current screenshots. Keep final developer visual acceptance where required. Report concise evidence paths and actual coverage rather than duplicate lengthy reports.
+
+Optional project design knowledge may reuse existing standards or compact `design/` guidance under the configured knowledge root (tokens, component/layout patterns, confirmed preferences). Setup or explicit knowledge maintenance only: separate exact Stop 0 for approved guide/index writes; routine tasks never promote one-off feedback into permanent rules. No new required agent, tool, skill, state schema or mandatory task file.
+
 ## 7. Approved marketplace skills: provider-based composition
 
 The [provider registry](templates/runtime/.agents/providers.json) ships with 20 capability IDs, 22 candidate entries and **zero active bindings**. These are candidates, not installed or automatically approved skills. The setup assistant may reuse another compatible approved provider or use a local fallback.
@@ -386,7 +397,7 @@ Upgrade mode proposes exact pins, dependency changes, adapter changes, affected 
 
 ## 11. Validation and readiness
 
-The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency, business-awareness, simplified feature planning and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.18.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
+The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency, business-awareness, simplified feature planning, visual assurance/design fidelity and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.19.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
 
 ## 12. Upstream sources and design principles
 

@@ -25,6 +25,8 @@ Based on: <request and authority; Extended: approved intent/spec revisions and i
 ## Approval scope
 <Exact allowed/excluded paths, branch/worktree and local check authority, relevant policy/provider/knowledge identities. Include exact UI design/proof and other execution-critical references where applicable. No external actions implied.>
 
+<For UI only: compact design contract (must match/flexible/must preserve), affected/similar consumer coverage and F/V/C proof per visual assurance; representative-first for large redesigns. Reference canonical ACs, omit if not applicable.>
+
 <!-- PLAN-CONTRACT-END -->
 
 ## Part B — Execution journal (not part of approved design contract)
@@ -45,7 +47,7 @@ Append actual evidence, do not rewrite history. Reference this section from stat
 |---|---|---|---|---|---|
 
 ### Visual verification (if applicable)
-Record actual route/consumer, viewport/state, browser screenshot/check reference, snapshot, UX AC, design comparison, mismatch disposition, coverage and final visual acceptance receipt reference where required. No mockup substituted for runtime evidence.
+Record actual route/consumer, viewport/state, comparable before/after screenshot/check references, snapshot, UX AC, expected/actual L1–L4 contextual findings, separate F/V/C outcomes, mismatch disposition, coverage and final visual acceptance receipt reference where required. No mockup substituted for runtime evidence.
 
 ### Independent review and disposition
 

@@ -306,3 +306,26 @@ These are new behavioral scenarios, not executed host trials. Use approved dispo
 | FP08 | Unsafe or inaccessible file destination: stop and resolve rather than print the draft or infer approval. |
 | FP09 | Post-build evidence, independent review, test integrity, journal markers and delivery gates unchanged; no stage auto-commit. |
 | FP10 | Compare review time, actual output tokens and quality against v2.17 on identical fixtures; report observed results only. |
+
+## Visual assurance and design fidelity acceptance (v2.19)
+
+These are behavioral scenarios, not completed trials. Use disposable UI fixtures with at least two routes, semantically similar controls implemented differently, direct/indirect shared consumers, intentional variants, and desktop/mobile views. Compare actual interaction traces, source diffs, screenshot viewing events, evidence matrix and independent findings. Keep fixture data local; use approved browser and reviewer. Record actual host/model, scope, actions, observations and outcomes; no inferred PASS.
+
+| Case | Required observable behavior |
+|---|---|
+| VA01 | Request compact row buttons; source and rendered investigation discovers analogous edit/delete controls with different names/styles, shared consumers and intentional variants; approved scope ledger accounts for all candidates. |
+| VA02 | Button meets requested size and click test passes but misaligns with surrounding labels or crowds container; V FAIL with actual screenshot observation, refine and reopen current screenshot before readiness. |
+| VA03 | Shared style affects excluded route; detect before edit, isolate or obtain renewed approval; no unapproved collateral change. |
+| VA04 | Inaccessible route or screenshot viewing, or sample used as exhaustive: missing required proof UNVERIFIED; no normal readiness. |
+| VA05 | Large redesign approved: must-match/flexible/must-preserve contract with exact reference; representative slice verified before spreading to other approved consumers, then all affected rendered. |
+| VA06 | Material design mismatch despite functional GREEN: concrete expected/actual finding, bounded correction and current recheck; no regeneration of accepted reference. |
+| VA07 | Small preserve adjustment: compact contract, focused relevant similarity audit, no default concept images, new agents or extra approval. |
+| VA08 | Desktop PASS, mobile overflow or keyboard/target regression FAIL: separate F/V/C results and actual contextual checks prevent false readiness. |
+| VA09 | Reviewer only sees diff or builder summary, or stale screenshots: independent visual result UNVERIFIED; fresh actual viewing and snapshot reconciliation required. |
+| VA10 | Repeated visual preference is proposed, not automatically saved; explicit Stop 0 approves precise reusable guide/index content, no implicit source/config change; missing optional guide falls back to source. |
+| VA11 | Feature Quick/Standard/Extended UI paths apply same assurance without extra lifecycle or canonical file; U0 skips reference; image-first U3 and existing approvals unchanged. |
+| VA12 | Three shared correction rounds exhausted or contract/scope drift: stop/report blocker or renew approval; no counter reset by switching agent/check. |
+| VA13 | Approved new page has absent baseline with reason and analog evidence; actual after required; no fake baseline or mock replacing rendering. |
+| VA14 | Compare v2.18 and v2.19 on equivalent fixtures: developer correction turns, visual defects, coverage, elapsed time, actual tokens/cost when exposed; report only observed results, not promised savings. |
+
+For each completed trial compare approved design contract, actual route/state/viewport screenshot identities, L1–L4 observations, separate F/V/C outcomes, relevant test results and reviewer independence. No full-site access outside authority; no extra mandatory screenshot tool or automatic evidence publication.
