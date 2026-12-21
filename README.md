@@ -1,4 +1,4 @@
-# AI Agent Workflow Setup v2.19
+# AI Agent Workflow Setup v2.20
 
 **Complete fresh-install kit · Interactive setup and authentication · Skill composition · Onboarding documentation · Image-first UI redesign · Manual provider maintenance**
 
@@ -77,6 +77,8 @@ ai_agent_workflow_setup/
 ├── README.md
 ├── coordinator.md
 ├── validation/
+│   ├── test_feature_formats.py
+│   ├── VALIDATION-v2.20.md
 │   ├── VALIDATION-v2.19.md
 │   ├── VALIDATION-v2.18.md
 │   ├── VALIDATION-v2.17.md
@@ -231,9 +233,17 @@ docs/development/APP-101/
 
 See the [task-record protocol](templates/runtime/.agents/skills/implement-feature/references/task-record.md) and templates for [simple plan](templates/runtime/.agents/skills/implement-feature/references/task-templates/plan-quick.md) (saved as plan.md), [intent](templates/runtime/.agents/skills/implement-feature/references/task-templates/intent.md), [spec](templates/runtime/.agents/skills/implement-feature/references/task-templates/spec.md), [plan](templates/runtime/.agents/skills/implement-feature/references/task-templates/plan.md) and [state](templates/runtime/.agents/skills/implement-feature/references/task-templates/state.json). Main agent is the single writer of state and journal; resume reconciles actual repository state, provider identities and approvals. Material changes invalidate affected approvals. Updating the journal alone does not invalidate the approved plan contract. Task records are evidence, not new authorization.
 
-### File-first feature review (v2.18)
+### File-first feature review (v2.20)
 
-The review templates adapt [Anthropic's AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s1): problem/outcome, expected behavior and concerns, then files, work order and proof. Quick uses a simple plan; Standard includes requirements and acceptance criteria in its plan; Extended creates each short document only after the previous approval. The main agent saves the actual file, checks its identity and asks for confirmation with path and revision only (plus material blockers). No repeated document, summary or table in chat. For example:
+Use the examples in [Anthropic’s AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) for Intent and Plan. Spec is our adaptation of the requirements and design stage. Each review answers a different question.
+
+| Review | Example for a fictional day picker |
+| --- | --- |
+| Intent | Travelers lose their place looking for today. Mark the trip’s current day without changing their selection. Which time zone defines today? |
+| Spec | Use the trip time zone. AC-01 — When the traveler views another day, today's label remains visible and the selection stays put. Hide the label outside the trip. |
+| Plan | Update `src/dayPicker.tsx` and `tests/dayPicker.test.tsx`. Test the midnight boundary first, then render the label. Device time could select the wrong date. Verify AC-01 in two time zones and compare narrow and wide layouts. |
+
+Quick and Standard keep a single plan approval. Extended creates each next file only after the preceding approval. Send the file link, revision and decision request with any blocker. Keep the document in the file.
 
 `Plan ready: docs/development/APP-101/plan.md (r1). Approve this plan to start implementation?`
 
@@ -397,7 +407,7 @@ Upgrade mode proposes exact pins, dependency changes, adapter changes, affected 
 
 ## 11. Validation and readiness
 
-The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency, business-awareness, simplified feature planning, visual assurance/design fidelity and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.19.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
+The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency, business-awareness, simplified feature planning, visual assurance/design fidelity and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.20.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
 
 ## 12. Upstream sources and design principles
 

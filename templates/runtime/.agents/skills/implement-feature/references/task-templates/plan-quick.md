@@ -1,24 +1,30 @@
 <!-- PLAN-CONTRACT-START -->
-# Quick plan: <feature>
+# Quick plan: [Feature]
 
-Revision: 1  
-Request: <actual source / reference>
+Request — [Source] · Revision 1
 
-## Goal
-<One or two sentences describing the outcome and scope; concise B/U impact and relevant rule or policy reference.>
+[One sentence on the outcome and boundaries. Include compact B/U evidence and the applicable rule.]
 
-## Changes
-- SL-01: <actual root/path, specific change; add only necessary steps in order>
-- <Explicit exclusions and branch strategy if relevant>
+## Files that change
+
+- [Root/path] — [Change and affected test.]
+
+## Order of work
+
+1. SL-01 — [Smallest change and AC ID.]
 
 ## Risks
-<Material concerns or none; escalate if complexity exceeds Quick.>
+
+[Main risk and mitigation or no known material risk. Escalate if scope exceeds Quick.]
 
 ## Proof
-- AC-01: <observable expected behavior and targeted test/command, cwd and expected result>
-- <Test-first and frozen proof, independent review, exact local edit/check scope and policy/provider identity; applicable exceptions and UI/business evidence if required>
 
-<For UI only: compact design contract (must match/flexible/must preserve), affected/similar consumer coverage and F/V/C proof per visual assurance; representative-first for large redesigns. Reference canonical ACs, omit if not applicable.>
+- AC-01 — [Observable outcome] → [Working directory, targeted check and expected result.]
+
+**Approval scope** — [Local edits and checks, exclusions, branch strategy, policy and provider references, test-first and frozen proof, independent review and exceptions.]
+
+<!-- Include applicable rule and design references, must match / flexible / must preserve, shared consumers and
+function, visual fit and consistency checks. Remove prompts and authoring comments. Keep both marker lines. -->
 
 <!-- PLAN-CONTRACT-END -->
 

@@ -1,4 +1,4 @@
-# Feature task record — mode-specific review and recovery (v2.18)
+# Feature task record — mode-specific review and recovery (v2.20)
 
 This is the single persistence protocol for implement-feature in every mode. It takes precedence over generic single-note guidance for features only. Use the stage-selective execution map: read 1–2 before record creation, 3–5 before approval/persistence, applicable composition/UI/monitoring/proof sections at their stages, and 6 on resume. Read the current template when its stage starts; do not reload unchanged sections at every checkpoint. Read complete applicable prerequisites when in doubt. It is an instruction protocol, not a programmatic enforcement engine. No extra service, hook, scheduler or agent is required.
 
@@ -20,7 +20,15 @@ Use [quick plan](task-templates/plan-quick.md) for Quick and [plan](task-templat
 
 ### Human-readable review
 
-Follow the short artifact approach in [Anthropic's AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s1): intent describes the problem and outcome, spec defines expected behavior and flags policy concerns, plan names affected files, work sequence, risk and proof. The spec format here is a local adaptation of the playbook's requirements/design guidance, not a supplied verbatim template. Quick targets one compact screen/page; Standard a short actionable plan; Extended keeps each document focused on its own question. These are flexible readability goals, not hard limits. Omit empty sections, generic process prose, repeated requirements, redundant diagrams and large tables. Use a concise example or diagram only when helpful. Main reconciles provider findings to actual evidence and owns the final files.
+Use [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) as a format reference. It gives worked intent and plan examples. Our spec adapts its requirements and design guidance.
+
+| Review question | Draft from | What the reviewer should see |
+| --- | --- | --- |
+| Intent — Why change? | The requester's account and verified context | Current pain, observable outcome, affected people and systems, limits and open decisions. Avoid prescribing implementation. |
+| Spec — What should happen? | Approved intent, current product and governing rules | Lead with concerns. Trace each question to a decision, named blocker or authorized deferral. Explain requirements and design together, then state observable acceptance criteria. |
+| Plan — How will we prove it? | Approved requirements and inspected code | Actual files, ordered steps, material risks with mitigations and expected checks. Link each step and check to acceptance criteria. Record actual results only in the journal. |
+
+Replace bracketed prompts and remove authoring guidance. Preserve the plan boundary markers. Keep Quick to a compact plan and Standard to one self-contained plan. Extended links each document to its approved predecessor. Use the request as input when a GitHub brief already exists. Reuse verified decisions, respecting all separate approvals. Keep the draft label as the submission status. Record decisions in state.json without editing approved bytes. Never reformat an active record solely because a template changed.
 
 Keep material risks, constraints, exceptions and unresolved decisions visible. Preserve exact authorized paths, checks, source/authority/policy/knowledge/provider identities, AC-to-slice/check mapping and other execution-critical detail in concise references or a short optional appendix within the approval contract. Use stable IDs where needed; one canonical AC list (plan for Quick/Standard, spec for Extended), no repeated list. Do not omit required evidence to meet a length goal. Read back the actual files and verify accuracy, traceability, readability and no unresolved blocking gaps before requesting approval.
 

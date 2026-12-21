@@ -20,7 +20,7 @@ Quick/Standard discovery and specification are internal analysis, not separate r
 
 ## Review files, not chat transcripts
 
-Use the concise playbook-inspired templates and mode-specific editorial rules in [task record](references/task-record.md). Save each required Markdown, read back and bind its actual identity, record pending gate, then provide only path, revision, precise approval question and material blocker if any. Do not echo, summarize or reprint the artifact in chat. Wait for confirmation; on change update the file and request fresh approval. If safe write or file review is unavailable, stop and resolve it rather than dumping content into chat. Keep essential authorization, risks, evidence, ACs and proof; optional detail only where necessary.
+Use the [review format](references/task-record.md#human-readable-review) for new records. Keep the problem and outcome in Intent, requirements and design decisions in Spec, and files, sequence, risks and proof in Plan. In plan-only modes fold relevant requirements into the plan. Resolve blocking concerns before seeking approval. Save each required Markdown, read back and bind its actual identity, record pending gate, then provide only path, revision, precise approval question and material blocker if any. Do not echo, summarize or reprint the artifact in chat. Wait for confirmation; on change update the file and request fresh approval. If safe write or file review is unavailable, stop and resolve it rather than dumping content into chat. Keep essential authorization, risks, evidence, ACs and proof; optional detail only where necessary.
 
 ## Adaptive UI/UX impact assessment (all feature profiles)
 

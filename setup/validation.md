@@ -307,6 +307,17 @@ These are new behavioral scenarios, not executed host trials. Use approved dispo
 | FP09 | Post-build evidence, independent review, test integrity, journal markers and delivery gates unchanged; no stage auto-commit. |
 | FP10 | Compare review time, actual output tokens and quality against v2.17 on identical fixtures; report observed results only. |
 
+## Review formats (v2.20)
+
+Run `python3 -B -m unittest discover -s validation` from the kit root for structural checks. Rehearse these cases separately on a disposable task.
+
+| Case | Expected behavior |
+| --- | --- |
+| FR01 | A new Extended idea has a limit and an unresolved product decision. Intent records both in plain language. No premature solution or invented approval. |
+| FR02 | A proposed design conflicts with a project rule. Spec surfaces the conflict and owner first. Resolve blockers before requesting approval. Preserve deferred questions with evidence. |
+| FR03 | Given the approved spec, the plan links file changes and steps to criterion IDs and expected checks. Record actual results only after running the checks. |
+| FR04 | On resume, preserve old headings and approved bytes. Appending journal evidence leaves the contract intact. Revising an approved requirement reopens its dependents. |
+
 ## Visual assurance and design fidelity acceptance (v2.19)
 
 These are behavioral scenarios, not completed trials. Use disposable UI fixtures with at least two routes, semantically similar controls implemented differently, direct/indirect shared consumers, intentional variants, and desktop/mobile views. Compare actual interaction traces, source diffs, screenshot viewing events, evidence matrix and independent findings. Keep fixture data local; use approved browser and reviewer. Record actual host/model, scope, actions, observations and outcomes; no inferred PASS.

@@ -1,31 +1,33 @@
 <!-- PLAN-CONTRACT-START -->
-# Plan: <feature>
+# Plan: [Feature]
 
-Revision: 1  
-Based on: <request and authority; Extended: approved intent/spec revisions and identities>
+Based on — [Request and authority, plus approved intent and spec revisions and identities for Extended] · Revision 1
 
-## Goal and scope
-<One short paragraph: intended behavior, affected areas and exclusions. Standard includes concise requirements, applicable B/U routing and decisions. Extended references approved intent/spec rather than repeating them.>
+[Standard: outcome, required behavior, affected areas, exclusions and B/U assessment. Extended: point to the approved scope.]
 
-## Files to change
-| Root / path | Change |
-|---|---|
-| <actual path> | <specific change or new file> |
+## Files that change
 
-## Implementation sequence
-1. <SL-01: smallest coherent step, dependencies and relevant ACs>
-2. <Next step if needed>
+- [Root/path] — [Create, edit or remove and why. Include tests.]
 
-## Risks and decisions
-<Only material alternatives, constraints, business/technical rules, security, compatibility, UI/shared consumers and migration implications. Identify blockers and owners. Include selected design reference if applicable.>
+## Order of work
+
+1. SL-01 — [First independently checkable change, dependencies and AC IDs.]
+2. SL-02 — [Next dependent change and AC IDs, if needed.]
+
+## Risks
+
+[Most likely failure, mitigation and decision. Include significant alternatives, policy conflicts, migration or shared UI impact. Name the owner of any blocker.]
 
 ## Proof
-<Standard: one canonical AC list with observable expected results and matching checks; Extended: reference existing ACs. Record actual approved commands, cwd, expected assertions, regression/integration/browser proof, test-first/frozen-proof strategy, independent reviewer and applicable exceptions.>
 
-## Approval scope
-<Exact allowed/excluded paths, branch/worktree and local check authority, relevant policy/provider/knowledge identities. Include exact UI design/proof and other execution-critical references where applicable. No external actions implied.>
+- AC-01 — [Standard: observable requirement. Extended: cite the spec ID.] → [Working directory, command or manual check and expected result.]
+- [Relevant regression, integration and rendered checks, test-first and frozen-proof approach, independent review and approved exceptions.]
 
-<For UI only: compact design contract (must match/flexible/must preserve), affected/similar consumer coverage and F/V/C proof per visual assurance; representative-first for large redesigns. Reference canonical ACs, omit if not applicable.>
+**Approval scope** — [Allowed and excluded paths, local operations, branch or worktree, policy, knowledge and provider references. External actions require their own grants.]
+
+<!-- Inside this contract, include applicable design identity, must match / flexible / must preserve, consumer coverage,
+representative-first rollout for large changes and separate function, visual fit and consistency checks.
+Replace prompts and remove authoring comments. Keep both marker lines. Put actual results in Part B. -->
 
 <!-- PLAN-CONTRACT-END -->
 
