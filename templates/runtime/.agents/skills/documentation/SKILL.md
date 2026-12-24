@@ -4,8 +4,6 @@ description: Create or refresh source-grounded developer onboarding guides or re
 ---
 # documentation
 
-Apply the Static route of the [resource-aware execution policy](../../workflow/execution.md#resource-aware-execution-v221) (read that section only). Preserve this skill’s read-only/approved-document boundaries; no new VM, browser or image processing for routine static investigation.
-
 For the onboarding route, explicit `documentation [project|module] [preview|save|refresh] <scope or topic>`; infer project/module from the request (project when omitted), default save proposal, never automatic write. `preview` returns the guide in chat without writes. `refresh` proposes a revision of a specifically identified existing onboarding guide. Use user's language; assume a new developer who knows basic programming but not the project or domain unless told otherwise. Explain business before architecture and code. Main agent only. Use home and target AGENTS.md, [monitoring](../../workflow/execution-monitoring.md), [governance](../../workflow/governance.md), [providers](../../workflow/providers.md) and applicable local [project knowledge](../../workflow/project-knowledge.md). Microsoft Deep Wiki is the preferred documentation provider family, subject to approved READY bindings. Matt Pocock domain-modeling is optional, subject to organizational approval. No mandatory provider, tool, template or task state. For onboarding, select relevant existing business knowledge through the runtime knowledge index and reconcile it with original authorities and source; no new business-generation workflow or automatic knowledge writes.
 
 ## Select output mode

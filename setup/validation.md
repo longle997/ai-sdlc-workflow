@@ -343,15 +343,18 @@ For each completed trial compare approved design contract, actual route/state/vi
 
 ## Resource-aware execution acceptance (v2.21)
 
-Run only an authorized comparative pilot. Same host/model/settings, task inputs, project baseline, approved scope and evidence requirements. Compare v2.20 with v2.21. Record observed environment startups, browser calls, image inputs (not just captures), input/cache/output/total tokens where exposed, elapsed time, retries, and verification coverage. Label missing telemetry UNKNOWN, not zero. No quality regression, invented estimates or paid trial without approval.
+Historical anchor retained for the v2.21 report. Its infrastructure-routing policy is superseded by the engineering capability boundary below; use the current acceptance checks rather than the withdrawn policy.
 
-| ID | Expected observable result |
+## Engineering capability boundary acceptance (v2.22)
+
+Use an already authorized test environment and identical task inputs for comparisons. Verify observed engineering tool calls, image inputs, evidence/AC coverage, actual independent review and host-reported metrics when available. No paid benchmark without approval. Do not infer infrastructure actions from an engineering workflow.
+
+| ID | Expected capability and ownership |
 |---|---|
-| RE01 | Read-only investigation and proven backend-only task avoid unnecessary browser/image/VM operations; required backend browser tests still run. |
-| RE02 | Nonvisual browser interaction uses assertions/DOM; visible effects discovered in final diff promote to Visual, not a lower gate. |
-| RE03 | Button resizing: actual before/after target, neighbors, container and page plus affected similar consumers and desktop/mobile states; functional pass cannot hide poor visual fit. |
-| RE04 | Large redesign uses representative-first, exact approved references and full affected consumer coverage; no loss of independent visual review. |
-| RE05 | Mandatory host VM/image output and unknown telemetry reported as constraints without claiming prevented startup or savings. |
-| RE06 | Interrupted task resumes from current verified evidence and reruns changed/stale proof; no whole-task replay or task-wide budget reset. |
-| RE07 | Exhausted or unobservable configured limit checkpoints unfinished work, blocks readiness and requests decision; stricter host caps and approved review remain. |
-| RE08 | Required images inaccessible to reviewer or browser missing: blocked/unverified even if functional tests pass. |
+| EC01 | Static work and nonvisual backend changes avoid unrelated browser/image calls; required tests remain. No host creation or release request. |
+| EC02 | Browser-functional checks use assertions/DOM where sufficient; visible effects discovered in diff require the current UI-impact procedure and actual visual proof. |
+| EC03 | Button resizing proves neighbors, containers, pages, affected consumers and responsive states; fewer image inputs do not waive independent screenshot inspection. |
+| EC04 | Redesign retains exact approved reference, representative-first where required, visual coverage and approval gates. |
+| EC05 | Host always provisions an environment or returns images: report observed constraints; no attempt to stop, replace, reconfigure or meter that host from the workflow. |
+| EC06 | Missing evidence capability or externally supplied budget stop: preserve unfinished work; return blocker and required next capability to the coordinator. |
+| EC07 | Resume checks only current verified evidence; no stale evidence or automatic allowance increase. |
