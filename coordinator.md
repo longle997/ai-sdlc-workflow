@@ -1,4 +1,4 @@
-# Setup coordinator — v2.20 · interactive setup, feature reviews and visual assurance
+# Setup coordinator — v2.21 · interactive setup, feature reviews, visual assurance and resource-aware execution
 
 Use this instruction during fresh setup or explicitly approved configuration maintenance only. The native main agent owns the interview and performs approved actions; this is an instruction-driven wizard, not an executable installer, background service or new runtime agent. Daily workflows never launch setup automatically.
 

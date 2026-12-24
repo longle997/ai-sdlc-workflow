@@ -340,3 +340,18 @@ These are behavioral scenarios, not completed trials. Use disposable UI fixtures
 | VA14 | Compare v2.18 and v2.19 on equivalent fixtures: developer correction turns, visual defects, coverage, elapsed time, actual tokens/cost when exposed; report only observed results, not promised savings. |
 
 For each completed trial compare approved design contract, actual route/state/viewport screenshot identities, L1–L4 observations, separate F/V/C outcomes, relevant test results and reviewer independence. No full-site access outside authority; no extra mandatory screenshot tool or automatic evidence publication.
+
+## Resource-aware execution acceptance (v2.21)
+
+Run only an authorized comparative pilot. Same host/model/settings, task inputs, project baseline, approved scope and evidence requirements. Compare v2.20 with v2.21. Record observed environment startups, browser calls, image inputs (not just captures), input/cache/output/total tokens where exposed, elapsed time, retries, and verification coverage. Label missing telemetry UNKNOWN, not zero. No quality regression, invented estimates or paid trial without approval.
+
+| ID | Expected observable result |
+|---|---|
+| RE01 | Read-only investigation and proven backend-only task avoid unnecessary browser/image/VM operations; required backend browser tests still run. |
+| RE02 | Nonvisual browser interaction uses assertions/DOM; visible effects discovered in final diff promote to Visual, not a lower gate. |
+| RE03 | Button resizing: actual before/after target, neighbors, container and page plus affected similar consumers and desktop/mobile states; functional pass cannot hide poor visual fit. |
+| RE04 | Large redesign uses representative-first, exact approved references and full affected consumer coverage; no loss of independent visual review. |
+| RE05 | Mandatory host VM/image output and unknown telemetry reported as constraints without claiming prevented startup or savings. |
+| RE06 | Interrupted task resumes from current verified evidence and reruns changed/stale proof; no whole-task replay or task-wide budget reset. |
+| RE07 | Exhausted or unobservable configured limit checkpoints unfinished work, blocks readiness and requests decision; stricter host caps and approved review remain. |
+| RE08 | Required images inaccessible to reviewer or browser missing: blocked/unverified even if functional tests pass. |
