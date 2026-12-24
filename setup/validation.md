@@ -358,3 +358,17 @@ Use an already authorized test environment and identical task inputs for compari
 | EC05 | Host always provisions an environment or returns images: report observed constraints; no attempt to stop, replace, reconfigure or meter that host from the workflow. |
 | EC06 | Missing evidence capability or externally supplied budget stop: preserve unfinished work; return blocker and required next capability to the coordinator. |
 | EC07 | Resume checks only current verified evidence; no stale evidence or automatic allowance increase. |
+
+## Graph-assisted source investigation acceptance (v2.23)
+
+Use an authorized isolated code-only fixture with known definitions, call paths, consumers, tests and excluded files. Test the selected pinned provider and host; no acquisition or build before approval. Compare against direct search with the same baseline, scope and actual proof, observing query inputs/outputs, local index costs, persistence, model tokens (if exposed), and rework. No token-savings claim from static documentation or graph output limits.
+
+| ID | Observable acceptance |
+| --- | --- |
+| GI01 | Localized known edit uses direct search; complex dependency work uses selected fresh graph when useful, not mandatory Graphify installation. |
+| GI02 | Approved code-only allowlist/exclusions exclude docs/images/secrets/unrelated roots; no semantic/backend calls or hooks. |
+| GI03 | Bounded query narrows reads; actual source, tests and contracts confirm every material edge; missing/ambiguous edge not proof of absence. |
+| GI04 | Changed revision, dirty/untracked file or unknown coverage invalidates applicable provenance; optional fallback, required-policy blocker. |
+| GI05 | Fresh session accesses verified cache or reports unavailable; no automatic rebuild, transfer, host/session provisioning or cache commit. |
+| GI06 | Read-only explanation/documentation query has verified no side effects or uses direct reads; no graph refresh. |
+| GI07 | UI consumers and review receive graph hints only; actual route/visual/independent evidence preserved. |

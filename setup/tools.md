@@ -17,7 +17,7 @@ Show an inventory first: capability | required by workflow/policy | detected pro
 | Capability ID | When needed | Example implementations (not defaults) | Acceptable fallback / blocker |
 |---|---|---|---|
 | source-control | managed Git roots | Git CLI or verified native Git interface | reliable HEAD/index/worktree/diff needed; block edits/review/delivery if missing |
-| source-discovery | all code workflows | host search, language server, ripgrep, Graphify, approved internal index | direct source inspection; no separate index required |
+| source-discovery | all code workflows | host search, language server, ripgrep, approved internal index; Graphify preferred optional candidate for complex investigation when no suitable tool is approved | direct source inspection; no separate index required unless project policy explicitly requires it |
 | issue-read | explicit ticket and chosen tracker | Jira, Azure Boards, Linear, GitHub Issues, internal tracker; CLI/MCP/native/API | supplied ticket text; unresolved material requirements block planning |
 | issue-comment | optional delivery traceability | selected tracker adapter | paste-ready comment; no claim of posting |
 | remote-review | remote collaboration selected | GitHub/gh, GitLab/glab, Bitbucket, Azure Repos, internal service | manual PR/MR handoff; local-only may be N/A |
@@ -36,6 +36,16 @@ Show an inventory first: capability | required by workflow/policy | detected pro
 | external-skill | optional specialist instructions | approved public/vendor/internal skill | bundled kit guidance; no full plugin required |
 
 Capabilities can share one implementation. Separate read and write capabilities/permissions. A tool can be READY for reads and not approved for writes. Multiple hosts may share an executable only if they actually share its environment; registration may differ per host. For one capability/root/operation choose one primary adapter and a documented fallback, not redundant installs.
+
+## Optional Graphify source discovery
+
+For unfamiliar/large codebases, cross-component dependencies, unclear bug paths or repeated source investigation, recommend [Graphify](https://github.com/Graphify-Labs/graphify) during SET3–SET4 if the existing approved navigation tools are insufficient. Keep compatible existing tools; for small known edits prefer direct search. This is an optional implementation of the existing `source-discovery` tool capability, not a new specialist binding in providers.json. Set up only on explicit approved selection and Stop 0. No vendor-wide skill install, automatic hook, network upload or graph generation by default.
+
+Use the exact approved version's official documentation to verify supported code-only AST extraction, bounded local queries, offline invocation, dependencies, license, logging and output behavior. Do not assume pointing the tool at a repository is code-only: restrict inputs to explicitly approved source paths/types, exclude secrets/credentials, unrelated roots, generated/binary files, dependencies, documents, PDFs and images from indexing. Only permit semantic extraction through separate explicit approval; not part of ordinary development. If the selected version cannot enforce the required allowlist, exclusions, privacy or local-only operations, use direct source investigation.
+
+Record in the existing non-secret source-discovery tool profile (AGENTS.md) the observed version and source; per-root allowlist/exclusions; target graph/cache path and access; covered file inventory, snapshot/branch and relevant tracked/dirty/untracked content identity or equivalent validated provenance; exact approved build/query/refresh operations, bounded result settings and permitted logging; and expected cross-session persistence/retention in the selected host. Do not commit graph artifacts or transfer cache between hosts without separate approval.
+
+Initial indexing and later refresh require separately approved exact scope and operation; a bounded preapproved local refresh policy may be reused only within its grant. Reuse a current graph rather than rebuild at each task. For ephemeral hosts verify durable access in a fresh session; otherwise label persistence unverified and use a current session-local graph only if verified or use direct reads. Do not start/stop infrastructure to maintain a graph. Smoke-check using a small approved source fixture and compare bounded symbol/path answers against actual source, including an edit/untracked-file freshness control. No paid semantic trial or automatic install; graph absence never waives source inspection.
 
 ## 3. Generic tool profile (repeat for each selected implementation)
 

@@ -1,4 +1,4 @@
-# AI Agent Workflow Setup v2.22
+# AI Agent Workflow Setup v2.23
 
 **Complete fresh-install kit · Interactive setup and authentication · Skill composition · Onboarding documentation · Image-first UI redesign · Manual provider maintenance**
 
@@ -78,6 +78,7 @@ ai_agent_workflow_setup/
 ├── coordinator.md
 ├── validation/
 │   ├── test_feature_formats.py
+│   ├── VALIDATION-v2.23.md
 │   ├── VALIDATION-v2.22.md
 │   ├── VALIDATION-v2.21.md
 │   ├── VALIDATION-v2.20.md
@@ -377,6 +378,8 @@ All four code-writing skills use the [compact execution contract](templates/runt
 | Final review | Fresh independent reviewer on actual current snapshot; consolidate overlapping reviews where permitted |
 | Interrupted/long task | Existing durable records and optional verified native fresh context; reconcile exact identities before edits |
 
+**Graph-assisted investigation (v2.23).** Graphify is the preferred optional candidate for unfamiliar, complex or cross-component source investigation if no suitable source-navigation tool is already approved. Existing compatible tools remain valid; small known changes use direct source search. Query a current approved code-only graph with bounded results, then inspect actual source. Reuse graphs across tasks only with verified scope, freshness and persistence. See [source-discovery setup](setup/tools.md#optional-graphify-source-discovery) and [runtime discovery](templates/runtime/.agents/workflow/development-tools.md#b-graph-assisted-code-discovery). No mandatory Graphify installation, new skill registry, semantic indexing or automatic rebuild.
+
 **Engineering capability boundary (v2.22).** The workflow specifies required tools and acceptance evidence for the current stage, using the existing UI-impact and verification rules. Use deterministic checks for function and actual viewed contextual images for visual quality. Avoid redundant model inputs and reuse only valid evidence. Environment provisioning, scheduling, VM/browser lifecycle and provider metering belong to the executing host or a separately authorized infrastructure controller; the workflow does not select or manage that infrastructure. See [engineering capabilities](templates/runtime/.agents/workflow/execution.md#engineering-capabilities-and-evidence). No additional runtime optimizer, model switch, telemetry or automatic session reset. Use host-native context management and usage metrics only when supported/observed. A soft budget can trigger a safe checkpoint, not skipped quality gates. See [validation procedure](setup/validation.md) for comparative trials; static instruction sizes do not prove billed token savings.
 
 
@@ -409,7 +412,7 @@ Upgrade mode proposes exact pins, dependency changes, adapter changes, affected 
 
 ## 11. Validation and readiness
 
-The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency, business-awareness, simplified feature planning, visual assurance/design fidelity and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.22.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
+The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency, business-awareness, simplified feature planning, visual assurance/design fidelity and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.23.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
 
 ## 12. Upstream sources and design principles
 

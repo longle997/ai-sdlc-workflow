@@ -4,6 +4,8 @@ description: Explain real source with clear diagrams, actual snippets and worked
 ---
 # explain-code
 
+For complex source investigation an already approved, current, local read-only graph may narrow source reads using [graph-assisted discovery](../../workflow/development-tools.md#b-graph-assisted-code-discovery). No index generation/refresh, query-log/cache mutation, vendor skill invocation or new network access in this workflow; direct source inspection is the fallback and evidence authority.
+
 Explicit `explain-code [simple|technical] <question or symbol>` (simple default). Main agent only, answer in user's language. Read home/target AGENTS.md and [monitoring](../../workflow/execution-monitoring.md); use [providers](../../workflow/providers.md) `explain` and optional [project knowledge](../../workflow/project-knowledge.md) locally. No implementation lifecycle, application/test/build execution, graph refresh/cache writes, network retrieval, endpoint calls, agent dispatch, notes, source/config changes, commits or installs. Use local static reads only; no credentials. Optional separately requested artifact requires distinct authorization outside workflow.
 
 - **X1 scope:** identify question, roots and actual inspected revision/dirty state; select relevant existing business guidance via project knowledge if useful to explain why, distinguish confirmed purpose from inferred behavior, no generation; ask only material missing target. Never access excluded roots.

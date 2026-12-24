@@ -4,6 +4,8 @@ description: Create or refresh source-grounded developer onboarding guides or re
 ---
 # documentation
 
+For complex source investigation an already approved, current, local read-only graph may narrow source reads using [graph-assisted discovery](../../workflow/development-tools.md#b-graph-assisted-code-discovery). No index generation/refresh, query-log/cache mutation, vendor skill invocation or new network access in this workflow; direct source inspection is the fallback and evidence authority.
+
 For the onboarding route, explicit `documentation [project|module] [preview|save|refresh] <scope or topic>`; infer project/module from the request (project when omitted), default save proposal, never automatic write. `preview` returns the guide in chat without writes. `refresh` proposes a revision of a specifically identified existing onboarding guide. Use user's language; assume a new developer who knows basic programming but not the project or domain unless told otherwise. Explain business before architecture and code. Main agent only. Use home and target AGENTS.md, [monitoring](../../workflow/execution-monitoring.md), [governance](../../workflow/governance.md), [providers](../../workflow/providers.md) and applicable local [project knowledge](../../workflow/project-knowledge.md). Microsoft Deep Wiki is the preferred documentation provider family, subject to approved READY bindings. Matt Pocock domain-modeling is optional, subject to organizational approval. No mandatory provider, tool, template or task state. For onboarding, select relevant existing business knowledge through the runtime knowledge index and reconcile it with original authorities and source; no new business-generation workflow or automatic knowledge writes.
 
 ## Select output mode
