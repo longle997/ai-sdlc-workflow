@@ -4,7 +4,7 @@ description: Explain real source with clear diagrams, actual snippets and worked
 ---
 # explain-code
 
-Apply the Static route of the [resource-aware execution policy](../../workflow/execution.md#resource-aware-execution-v221) (read that section only). Preserve this skill’s read-only/approved-document boundaries; no new VM, browser or image processing for routine static investigation.
+For complex source investigation an already approved, current, local read-only graph may narrow source reads using [graph-assisted discovery](../../workflow/development-tools.md#b-graph-assisted-code-discovery). No index generation/refresh, query-log/cache mutation, vendor skill invocation or new network access in this workflow; direct source inspection is the fallback and evidence authority.
 
 Explicit `explain-code [simple|technical] <question or symbol>` (simple default). Main agent only, answer in user's language. Read home/target AGENTS.md and [monitoring](../../workflow/execution-monitoring.md); use [providers](../../workflow/providers.md) `explain` and optional [project knowledge](../../workflow/project-knowledge.md) locally. No implementation lifecycle, application/test/build execution, graph refresh/cache writes, network retrieval, endpoint calls, agent dispatch, notes, source/config changes, commits or installs. Use local static reads only; no credentials. Optional separately requested artifact requires distinct authorization outside workflow.
 
