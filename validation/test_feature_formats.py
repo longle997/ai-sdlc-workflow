@@ -60,8 +60,10 @@ class ReviewTemplates(unittest.TestCase):
 
     def test_mode_and_resume_contract(self):
         state = json.loads(template("state.json"))
-        for stage in ("intent", "spec", "plan"):
-            self.assertEqual(state["stages"][stage]["artifact"], stage + ".md")
+        self.assertEqual(state["schema_version"], 2)
+        self.assertEqual(state["stage"], "plan")
+        self.assertLessEqual(len(template("state.json").splitlines()), 30)
+        self.assertFalse({"monitoring", "stages", "history", "checks"} & set(state))
         skill = (FEATURE / "SKILL.md").read_text(encoding="utf-8")
         self.assertEqual(skill.count("One plan confirmation (Stop 1)"), 2)
         self.assertIn("Confirm intent before writing spec", skill)

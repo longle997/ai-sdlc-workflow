@@ -1,4 +1,6 @@
-# AI Agent Workflow Setup v2.23
+# AI Agent Workflow Setup v2.24
+
+**Compact checkpoints and optional autonomous execution.** New feature tasks use [schema 2 and the local checkpoint helper](templates/runtime/.agents/skills/implement-feature/references/task-record.md#4-compact-state-schema-2). Keep schema 1 tasks on their original protocol. Interactive remains the default. An authorized host can validate a confirmed task against the [execution contract](templates/runtime/.agents/workflow/execution.md#autonomous-execution-contract) and reuse explicitly scoped grants. No trigger, autonomous merge or deployment is installed.
 
 **Complete fresh-install kit · Interactive setup and authentication · Skill composition · Onboarding documentation · Image-first UI redesign · Manual provider maintenance**
 
@@ -78,6 +80,9 @@ ai_agent_workflow_setup/
 ├── coordinator.md
 ├── validation/
 │   ├── test_feature_formats.py
+│   ├── test_autonomy.py
+│   ├── test_checkpoint.py
+│   ├── VALIDATION-v2.24.md
 │   ├── VALIDATION-v2.23.md
 │   ├── VALIDATION-v2.22.md
 │   ├── VALIDATION-v2.21.md
@@ -103,6 +108,7 @@ ai_agent_workflow_setup/
     ├── providers.json
     ├── workflow/
     │   ├── providers.md
+    │   ├── autonomy.py
     │   ├── execution.md
     │   ├── governance.md
     │   ├── verification.md
@@ -113,6 +119,7 @@ ai_agent_workflow_setup/
         ├── implement-feature/
         │   ├── SKILL.md
         │   └── references/
+        │       ├── state.py
         │       ├── task-record.md
         │       └── task-templates/
         │           ├── intent.md
@@ -231,7 +238,7 @@ docs/development/APP-101/
 ├── intent.md    # WHY: goal, decisions, scope, constraints
 ├── spec.md      # WHAT: behavior, rules, acceptance criteria
 ├── plan.md      # HOW: approved contract and mutable execution journal
-└── state.json   # STATUS: revisions, approvals, progress and evidence
+└── state.json   # STATUS: current progress and checkpoint references
 ```
 
 See the [task-record protocol](templates/runtime/.agents/skills/implement-feature/references/task-record.md) and templates for [simple plan](templates/runtime/.agents/skills/implement-feature/references/task-templates/plan-quick.md) (saved as plan.md), [intent](templates/runtime/.agents/skills/implement-feature/references/task-templates/intent.md), [spec](templates/runtime/.agents/skills/implement-feature/references/task-templates/spec.md), [plan](templates/runtime/.agents/skills/implement-feature/references/task-templates/plan.md) and [state](templates/runtime/.agents/skills/implement-feature/references/task-templates/state.json). Main agent is the single writer of state and journal; resume reconciles actual repository state, provider identities and approvals. Material changes invalidate affected approvals. Updating the journal alone does not invalidate the approved plan contract. Task records are evidence, not new authorization.
@@ -412,7 +419,7 @@ Upgrade mode proposes exact pins, dependency changes, adapter changes, affected 
 
 ## 11. Validation and readiness
 
-The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency, business-awareness, simplified feature planning, visual assurance/design fidelity and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.23.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
+The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency, business-awareness, simplified feature planning, visual assurance/design fidelity and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.24.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
 
 ## 12. Upstream sources and design principles
 

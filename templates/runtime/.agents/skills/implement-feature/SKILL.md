@@ -4,7 +4,7 @@ description: Implement an explicitly requested feature using a document-grounded
 ---
 # implement-feature
 
-Run only on explicit invocation. Read the [compact execution contract](../../workflow/execution.md) and follow its stage-selective reference map; main owns approvals, evidence and monitoring. Do not load unrelated sections/providers or bypass required rules.
+Run only on explicit invocation, including a verified scoped dispatch under [autonomous governance](../../workflow/governance.md#opt-in-autonomous-execution). Reuse confirmed decisions and grants only under those rules. New features use [compact checkpoints](references/task-record.md#4-compact-state-schema-2). Read the [compact execution contract](../../workflow/execution.md) and follow its stage-selective reference map; main owns approvals, evidence and monitoring. Do not load unrelated sections/providers or bypass required rules.
 
 ## Mode and required review files (v2.18)
 

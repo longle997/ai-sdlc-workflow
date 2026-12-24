@@ -21,4 +21,4 @@ Based on — [Approved intent revision and identity] · Revision 1 · Draft for 
 <!-- Extended only. Account for all intent questions. Keep proposed behavior distinct from observed behavior.
 Escalate blocking conflicts to their owners before approval. Include material edge cases.
 Keep one authoritative AC list here. Save file paths, sequence and test commands for the plan.
-Remove prompts and authoring comments. Approval receipts live in state.json. -->
+Remove prompts and authoring comments. Preserve the original approval reference and index it in Part B when available. -->

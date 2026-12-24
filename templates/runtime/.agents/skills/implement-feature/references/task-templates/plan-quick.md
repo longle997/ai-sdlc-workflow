@@ -30,7 +30,7 @@ function, visual fit and consistency checks. Remove prompts and authoring commen
 
 ## Part B — Execution journal (not part of approved design contract)
 
-Append actual evidence, do not rewrite history. Reference this section from state.json. Do not fill unexecuted checks with invented results. Keep the latest checkpoint summary in state.json, not inside Part A.
+Append compact evidence and decision receipts once. End each checkpoint with a unique marker as described in task-record.md section 5. Preserve history. Reference this section from state.json. Do not fill unexecuted checks with invented results. Keep the latest checkpoint summary in state.json, not inside Part A.
 
 <details>
 <summary>Execution progress, evidence, review and delivery history</summary>

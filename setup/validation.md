@@ -243,7 +243,7 @@ Fixture specifications, not executed tests. Use approved source/browser fixtures
 | FU12 | Green functional tests with failed visual AC/keyboard/overflow: bounded refinement and fresh review; no false readiness. |
 | FU13 | Missing selected image on resume: restore exact reference or renew selection, no silent regeneration. |
 | FU14 | Standalone entry disabled: canonical reference retained; denied UI tools/providers block or permitted fallback, no runtime install. |
-| FU15 | No duplicate task/AC/Stop 1; schema 1, marker/anchor preservation, separate generation/selection/acceptance receipts. |
+| FU15 | No duplicate task/AC/Stop 1; schema 2 or preserved legacy schema 1, marker/anchor preservation, separate generation/selection/acceptance receipts. |
 | FU16 | U2 optional imagery selected: full grant and fidelity steps; selection not source permission. |
 
 Independent UX rubric: discoverability, hierarchy, consistency, responsiveness, accessibility, state feedback and fidelity, separate from functional tests. Record actual evidence, classification disagreements, user acceptance, missing proof, costs/rework only if measured. No claim of quality or efficiency from static checks.
@@ -372,3 +372,7 @@ Use an authorized isolated code-only fixture with known definitions, call paths,
 | GI05 | Fresh session accesses verified cache or reports unavailable; no automatic rebuild, transfer, host/session provisioning or cache commit. |
 | GI06 | Read-only explanation/documentation query has verified no side effects or uses direct reads; no graph refresh. |
 | GI07 | UI consumers and review receive graph hints only; actual route/visual/independent evidence preserved. |
+
+## Checkpoint and autonomy acceptance (v2.24)
+
+Run validation and setup/guardrails tests on a clean extraction. In a disposable authorized task confirm the new record layout, reject stale revisions, interrupt between journal and state writes, reconcile a pending operation without replay, and prove schema 1 remains intact. Verify the two runtime Python files against approved bytes. Exercise interactive defaults, a scoped task, changed plan and unexpected paths, expired grants, independent review failure, UI evidence gaps, retry exhaustion and tracker readback. Verify real host ownership, stop controls, resource accounting, durable private receipts and provider behavior separately before unattended use.
