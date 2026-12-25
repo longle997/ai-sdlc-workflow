@@ -51,7 +51,7 @@ Setup does not modify application source, commit, push, update issues or deploy.
 | Layer | Responsibility |
 |---|---|
 | Setup | Detect the project, choose workspace scope, generate project-specific configuration, install approved tools and skill providers |
-| Custom workflows | Six development and onboarding commands plus a manual maintenance command; define stages, inputs, outputs and approval gates |
+| Custom workflows | Seven development and onboarding commands plus a manual maintenance command; define stages, inputs, outputs and approval gates |
 | Specialist providers | Approved existing skills for brainstorming, planning, debugging, execution, testing, review, explanation, refactoring, design, business analysis and documentation |
 | Project context | Stack-specific engineering guidance, repository rules, architecture, checks, role/model preferences |
 | Execution | Native main agent and supported, scoped technical subagents; no custom runtime orchestrator |
@@ -136,10 +136,11 @@ ai_agent_workflow_setup/
         ├── documentation/
         │   ├── SKILL.md
         │   └── references/business-guidance.md
+        ├── on-boarding/SKILL.md
         └── update-skills/SKILL.md
 ```
 
-The package contains 33 non-report files plus 14 versioned validation reports (47 total). Upstream provider files and generated project-specific configuration are not included in this count.
+The package contains 34 non-report files plus 14 versioned validation reports (48 total). Upstream provider files and generated project-specific configuration are not included in this count.
 
 ### Setup files (used during configuration)
 
@@ -178,6 +179,7 @@ Use slash invocation in Copilot/Cursor/Claude where supported, `$` in Codex, or 
 | `/explain-code [simple\|technical] <question>` | Explain actual code with diagrams, snippets and examples | Simple, read-only |
 | `/refactor-code [audit\|apply] <scope>` | Evidence-based quality/architecture recommendations, optionally apply after approval | Audit |
 | `/enhance-ui [preserve\|redesign] [audit] <page or goal>` | Cross-page consistency or new visual concepts; verify actual rendering | Preserve; optional skill at setup |
+| `/on-boarding [preview\|save] <scope or topic>` | Tutor-style beginner walkthrough: everyday language, one scenario, optional local runtime notes | Preview (draft without writes) |
 | `/documentation [project\|module] [preview\|save\|refresh] <scope>` | Beginner onboarding guide: business, code, diagrams, examples and reading path | Project overview; propose local save, approval required |
 | `/documentation business project` | Generate reusable business overview and selected domain guidance; exact Stop 0 knowledge-write approval | Propose save |
 | `/documentation business module <domain>` | Generate scoped business domain guidance | Propose save |
@@ -214,7 +216,7 @@ flowchart TD
 | Standard | Plan.md with requirements, acceptance criteria, implementation and checks; state.json | One plan approval (Stop 1), independent review |
 | Extended | Short intent.md, spec.md, plan.md; state.json | Approve intent → approve spec → approve plan (Stop 1); existing post-build evidence confirmation and independent review |
 
-New Quick/Standard use only plan.md and state.json; Extended uses all four records. Existing active records keep their original layout and approvals. All modes retain delivery gates. Quick is not permission to skip evidence or independent review. Delegate only where actual host capability and scope justify it; otherwise work inline and report missing independent-review capability.
+New Quick/Standard use only plan.md and state.json; Extended uses all four records. Existing active records keep their original layout and approvals. All modes retain delivery gates. Quick is not permission to skip evidence or independent review. Delegate only where actual host capability and scope justify it; otherwise work inline and report missing independent-review capability. Before generating or editing application code, every write skill (`implement-feature` Build, `fix-bug` B3a, `refactor-code` R4, `enhance-ui` U4) applies the approved `minimal-code` provider (Ponytail or equivalent READY binding) or the local skip/reuse/smallest-change ladder; this is a pre-filter, not a replacement for execute providers. Never cut security, validation, accessibility, or required tests.
 
 ### Adaptive UI/UX workflow for features
 
@@ -265,9 +267,14 @@ State is machine-readable, not a routine human review document. Exact scope, aut
 |---|---|
 | [fix-bug](templates/runtime/.agents/skills/fix-bug/SKILL.md) | Investigate actual expected/observed behavior → establish causal evidence → approve minimal repair → RED/frozen regression proof/GREEN or approved evidence exception → verify/review → delivery approval |
 | [explain-code](templates/runtime/.agents/skills/explain-code/SKILL.md) | Local static source investigation → source-grounded explanation, diagrams, snippets and examples; simple or technical depth. No edits, tests/builds, remote retrieval or subagent dispatch. |
+| [on-boarding](templates/runtime/.agents/skills/on-boarding/SKILL.md) | Scope and audience → static research → optional bounded local runtime → tutor draft → evidence check → chat preview or approved local Markdown save |
 | [documentation](templates/runtime/.agents/skills/documentation/SKILL.md) | Scope → business and code discovery using approved domain-modeling/Deep Wiki and explain-code → beginner guide with diagrams/examples → evidence check → approved local Markdown save or chat preview |
 | [refactor-code](templates/runtime/.agents/skills/refactor-code/SKILL.md) | Detect stack and applicable knowledge → audit source and architecture → show before/after, trade-offs, evidence and verification → optional scoped apply with approval → GREEN–REFACTOR–GREEN for behavior-preserving changes |
 | [enhance-ui](templates/runtime/.agents/skills/enhance-ui/SKILL.md) | Observe real UI → find similar elements and shared consumers across relevant pages → preserve or brainstorm redesign → group proposals and obtain approval → implement → verify all approved affected pages and actual screenshots → independent review and visual acceptance |
+
+### Tutor-style on-boarding
+
+Use `/on-boarding preview Checkout` for a draft-without-writes tutor walkthrough, or `/on-boarding save Checkout` to propose one Markdown path and wait for Stop 1. Codex uses `$on-boarding`. Everyday language, one consistent scenario, optional local runtime observations only with an explicit bounded grant. Providers return in-memory findings; main agent writes only after Stop 1. Missing providers use local fallback and are reported, never auto-installed.
 
 ### Onboarding documentation
 
@@ -287,7 +294,7 @@ Optional project design knowledge may reuse existing standards or compact `desig
 
 ## 7. Approved marketplace skills: provider-based composition
 
-The [provider registry](templates/runtime/.agents/providers.json) ships with 20 capability IDs, 22 candidate entries and **zero active bindings**. These are candidates, not installed or automatically approved skills. The setup assistant may reuse another compatible approved provider or use a local fallback.
+The [provider registry](templates/runtime/.agents/providers.json) ships with 21 capability IDs, 23 candidate entries and **zero active bindings**. These are candidates, not installed or automatically approved skills. The setup assistant may reuse another compatible approved provider or use a local fallback.
 
 | Capability | Candidate skill | Source |
 |---|---|---|
@@ -296,6 +303,7 @@ The [provider registry](templates/runtime/.agents/providers.json) ships with 20 
 | debug | systematic-debugging | Superpowers |
 | execute-inline | executing-plans | Superpowers |
 | execute-delegated | subagent-driven-development | Superpowers |
+| minimal-code | ponytail | DietrichGebert |
 | test-first | test-driven-development | Superpowers |
 | review | requesting-code-review | Superpowers |
 | review-response | receiving-code-review | Superpowers |
@@ -376,7 +384,7 @@ Each included writable area gets an appropriate builder and independent reviewer
 
 ### Context-efficient daily execution
 
-All four code-writing skills use the [compact execution contract](templates/runtime/.agents/workflow/execution.md). Read required project/host instructions, the safety section and the applicable stage sections rather than all shared files. Search by symbol/path first, select only relevant provider binding and approved dependency closure, reuse unchanged evidence, and keep tool results/checkpoint deltas concise. When safe range reads are unsupported, read the required full file. No loss of required policy, test, approval, independent review or visual evidence.
+All four code-writing skills use the [compact execution contract](templates/runtime/.agents/workflow/execution.md). Each one runs the Ponytail/`minimal-code` ladder (or the local skip/reuse/smallest-change fallback) before generating or editing code; never as a replacement for execute-inline/execute-delegated. Read required project/host instructions, the safety section and the applicable stage sections rather than all shared files. Search by symbol/path first, select only relevant provider binding and approved dependency closure, reuse unchanged evidence, and keep tool results/checkpoint deltas concise. When safe range reads are unsupported, read the required full file. No loss of required policy, test, approval, independent review or visual evidence.
 
 | Work shape | Preferred execution |
 |---|---|
@@ -423,7 +431,7 @@ The [setup validation procedure](setup/validation.md) includes interactive setup
 
 ## 12. Upstream sources and design principles
 
-Candidate maintainer repositories: [Superpowers](https://github.com/obra/superpowers), [Matt Pocock Skills](https://github.com/mattpocock/skills), [GitHub Awesome Copilot](https://github.com/github/awesome-copilot), [Microsoft Skills](https://github.com/microsoft/skills), [OpenAI Plugins](https://github.com/openai/plugins), [Anthropic Skills](https://github.com/anthropics/skills). Layout follows the [Agent Skills specification](https://agentskills.io/specification) progressive disclosure principle. Selected candidate main-branch pages were reviewed for the original composition release on 2026-12-11; the four documentation candidate pages were reviewed on 2026-12-12. This is not verification of immutable pins, complete closures or all licenses. Documentation source references: [wiki-researcher](https://github.com/microsoft/skills/blob/main/.github/plugins/deep-wiki/skills/wiki-researcher/SKILL.md), [wiki-onboarding](https://github.com/microsoft/skills/blob/main/.github/plugins/deep-wiki/skills/wiki-onboarding/SKILL.md), [wiki-page-writer](https://github.com/microsoft/skills/blob/main/.github/plugins/deep-wiki/skills/wiki-page-writer/SKILL.md), [domain-modeling](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md). Superpowers and Matt Pocock are third-party; Awesome Copilot includes community contributions. Popularity is not organizational approval. No upstream skill instructions are copied wholesale into this kit.
+Candidate maintainer repositories: [Superpowers](https://github.com/obra/superpowers), [Matt Pocock Skills](https://github.com/mattpocock/skills), [GitHub Awesome Copilot](https://github.com/github/awesome-copilot), [Microsoft Skills](https://github.com/microsoft/skills), [OpenAI Plugins](https://github.com/openai/plugins), [Anthropic Skills](https://github.com/anthropics/skills), [Ponytail](https://github.com/DietrichGebert/ponytail). Layout follows the [Agent Skills specification](https://agentskills.io/specification) progressive disclosure principle. Selected candidate main-branch pages were reviewed for the original composition release on 2026-12-11; the four documentation candidate pages were reviewed on 2026-12-12. This is not verification of immutable pins, complete closures or all licenses. Documentation source references: [wiki-researcher](https://github.com/microsoft/skills/blob/main/.github/plugins/deep-wiki/skills/wiki-researcher/SKILL.md), [wiki-onboarding](https://github.com/microsoft/skills/blob/main/.github/plugins/deep-wiki/skills/wiki-onboarding/SKILL.md), [wiki-page-writer](https://github.com/microsoft/skills/blob/main/.github/plugins/deep-wiki/skills/wiki-page-writer/SKILL.md), [domain-modeling](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md). Superpowers and Matt Pocock are third-party; Awesome Copilot includes community contributions. Popularity is not organizational approval. No upstream skill instructions are copied wholesale into this kit.
 
 Image-first candidate references: [OpenAI frontend-app-builder](https://github.com/openai/plugins/blob/main/plugins/build-web-apps/skills/frontend-app-builder/SKILL.md), [OpenAI ImageGen](https://github.com/openai/skills/blob/main/skills/.system/imagegen/SKILL.md), [Google Stitch generate-design](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-design/skills/generate-design/SKILL.md). Public main-branch descriptions reviewed 2026-12-12, not installed/pinned or runtime-tested.
 
