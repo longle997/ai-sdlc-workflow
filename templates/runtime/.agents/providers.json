@@ -43,6 +43,14 @@
         "compatibility_review_hint": "Inspect worker prompts, review skills and dependencies; native dispatch only, parent owns scope/state."
       }
     ],
+    "minimal-code": [
+      {
+        "repository": "https://github.com/DietrichGebert/ponytail",
+        "skill_path": "skills/ponytail/SKILL.md",
+        "publisher_class": "third-party",
+        "compatibility_review_hint": "Main agent stays in control. Pre-filter before every write-code skill; never a replacement for execute-inline/execute-delegated. Never cut security, validation, accessibility, or required tests. Do not let session-wide/native auto-invocation bypass Stop 1 or expand scope. Missing READY binding uses the local skip/reuse/smallest-change ladder and reports fallback; no auto-install."
+      }
+    ],
     "test-first": [
       {
         "repository": "https://github.com/obra/superpowers",
