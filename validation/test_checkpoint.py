@@ -1,4 +1,4 @@
-"""Exercise the CLI against disposable task folders, including interrupted writes."""
+"""Exercise the optional resume helper on current and old disposable task folders."""
 import json
 from pathlib import Path
 import subprocess
@@ -8,6 +8,9 @@ import unittest
 
 REF = Path(__file__).resolve().parents[1] / "templates/runtime/.agents/skills/implement-feature/references"
 CLI = REF / "state.py"
+FIELDS = {"task_id", "purpose", "effective_mode", "current_stage", "status", "documents",
+          "planning_status", "implementation_started", "implementation_authorized", "tests_status",
+          "dependencies", "blockers", "next_action", "notes"}
 
 
 class Checkpoint(unittest.TestCase):
@@ -17,110 +20,97 @@ class Checkpoint(unittest.TestCase):
         self.home = Path(temp.name)
         self.state = self.home / "state.json"
         self.plan = self.home / "plan.md"
-        self.rev = 0
 
     def call(self, *args, fail=False):
-        before = self.state.read_bytes() if self.state.exists() else None
         proc = subprocess.run([sys.executable, "-B", str(CLI), *map(str, args)], cwd=self.home,
                               capture_output=True, text=True)
         if fail:
-            self.assertNotEqual(proc.returncode, 0, args)
+            self.assertNotEqual(proc.returncode, 0)
             self.assertNotIn("Traceback", proc.stderr)
-            self.assertEqual(before, self.state.read_bytes() if self.state.exists() else None)
             return
         self.assertEqual(proc.returncode, 0, proc.stderr)
         s = json.loads(proc.stdout)
-        self.rev = s.get("revision", 0)
+        self.assertEqual(set(s), FIELDS)
         return s
 
-    def event(self, *cmd, fail=False):
-        marker = "CP-" + str(self.rev)
-        with self.plan.open("a") as f:
-            f.write("\nEvidence A-1\n<!-- " + marker + " -->\n")
-        return self.call(*cmd, "--revision", self.rev, "--receipt", "A-1", "--checkpoint", marker,
-                         "--next", "Verify", fail=fail)
-
-    def begin(self, mode="quick"):
-        self.call("init", "T-1", "--mode", mode)
-        self.plan.write_bytes((REF / "task-templates/plan-quick.md").read_bytes())
-        self.event("advance")
-
-    def test_lifecycle(self):
-        self.begin()
-        self.event("start", "SL-01")
-        self.event("complete", "SL-01")
-        self.event("review")
-        self.assertEqual(self.event("retry", "SL-01")["retries"], 1)
-        self.event("complete", "SL-01")
-        self.event("review")
-        self.event("delivery")
-        self.event("pending", "pr-1")
-        self.call("resume", fail=True)
-        self.call("settle", "pr-2", "--revision", self.rev, fail=True)
-        self.event("settle", "pr-1")
-        self.event("issue_update")
-        self.assertEqual(self.event("finish")["status"], "delivered")
+    def test_init_and_update(self):
+        s = self.call("init", "T-1", "--mode", "quick")
+        self.assertEqual(s["documents"], {"plan": "plan.md"})
+        self.assertFalse(s["implementation_authorized"])
+        self.assertEqual(s["planning_status"], "pending")
+        self.call("update", "--patch", '{"planning_status":"approved","next_action":"Wait for implementation grant"}')
+        self.assertFalse(self.call("resume")["implementation_authorized"])
         self.assertLessEqual(len(self.state.read_text().splitlines()), 30)
-        self.call("block", "late", "--revision", self.rev, fail=True)
+        self.assertEqual({p.name for p in self.home.iterdir()}, {"state.json"})
 
-    def test_extended_approvals_and_drift(self):
-        self.call("init", "T", "--mode", "extended")
-        for i, name in enumerate(("intent", "spec")):
-            (self.home / (name + ".md")).write_text(name)
-            self.call("advance", "--receipt", "grant", "--revision", i, "--next", "Draft")
+    def test_extended(self):
+        s = self.call("init", "T-2", "--mode", "extended")
+        self.assertEqual(s["current_stage"], "intent")
+        self.assertEqual(s["documents"], {"intent": "intent.md", "spec": "spec.md", "plan": "plan.md"})
+
+    def test_changed_plan_is_current_and_never_blocks(self):
+        self.call("init", "T-3")
+        self.plan.write_text("GET /api/old")
+        before = self.state.read_bytes()
+        self.plan.write_text("GET /api/product-onboarding/old")
         self.call("resume")
-        (self.home / "intent.md").write_text("changed")
-        self.call("resume", fail=True)
+        self.assertEqual(before, self.state.read_bytes())
+        self.assertEqual(self.plan.read_text(), "GET /api/product-onboarding/old")
 
-    def test_legacy_readonly(self):
-        self.state.write_text('{"schema_version":1,"record_revision":3,"history":[1]}')
-        self.assertTrue(self.call("resume")["legacy_read_only"])
-        self.call("init", "T", fail=True)
-        self.call("block", "test", "--revision", 3, fail=True)
+    def test_old_large_format_can_be_read_and_simplified(self):
+        self.plan.write_text("current plan")
+        original = dict(schema_version=1, task_id="T-4", task_name="date import", effective_mode="standard",
+                        current_stage="implementation", status="blocked", stages={"plan": {"status": "approved"}},
+                        dependencies=["TP-1", {"ticket_id": "TP-2", "obsolete": "ignored"}], blockers=["Need test data"], next_action="Prepare fixture",
+                        **{"history":[{"event":"old"}], "approvals":[{"decision":"approved"}],
+                           "checks":[{"status":"PASS"}]})
+        self.state.write_text(json.dumps(original))
+        before = self.state.read_bytes()
+        s = self.call("resume")
+        self.assertEqual(before, self.state.read_bytes())
+        self.assertEqual(s["purpose"], "date import")
+        self.assertEqual(s["dependencies"], ["TP-1", "TP-2"])
+        self.assertEqual(s["blockers"], ["Need test data"])
+        self.assertEqual(s["planning_status"], "approved")
+        self.assertTrue(s["implementation_started"])
+        self.assertFalse(s["implementation_authorized"])
+        self.call("migrate")
+        self.assertEqual(set(json.loads(self.state.read_text())), FIELDS)
+        self.call("update", "--patch", '{"next_action":"Resume fixture"}')
+        self.assertEqual(set(json.loads(self.state.read_text())), FIELDS)
+        self.assertEqual(self.plan.read_text(), "current plan")
+        self.assertEqual({p.name for p in self.home.iterdir()}, {"state.json", "plan.md"})
 
-    def test_contention_and_stale(self):
-        self.begin()
-        self.call("block", "X", "--revision", 0, fail=True)
-        (self.home / ".state.lock").touch()
-        self.call("block", "X", "--revision", 1, fail=True)
+    def test_previous_compact_format_preserves_pending_operation(self):
+        self.state.write_text(json.dumps(dict(schema_version=2, task_id="T-5", mode="extended",
+                                            stage="delivery", status="in_progress", pending="push-to-feature",
+                                            next_action="Verify remote branch")))
+        s = self.call("migrate")
+        self.assertEqual(s["effective_mode"], "extended")
+        self.assertIn("push-to-feature", s["notes"])
+        self.assertIn("Check the actual outcome", s["notes"])
+        self.assertEqual(s["next_action"], "Verify remote branch")
 
-    def test_crash_window(self):
-        self.begin()
-        self.plan.write_bytes(self.plan.read_bytes() + b"\nEvidence\n<!-- CP-02 -->\n")
-        self.call("resume", fail=True)
-        self.call("checkpoint", "--checkpoint", "CP-02", "--revision", 1, "--next", "Continue")
+    def test_missing_or_malformed(self):
         self.call("resume")
-        self.plan.write_text(self.plan.read_text().replace("SL-01", "SL-02"))
-        self.call("resume", fail=True)
+        self.assertFalse(self.state.exists())
+        self.state.write_text("bad old checkpoint")
+        self.assertIn("current documents", self.call("resume")["notes"])
+        self.assertEqual(self.state.read_text(), "bad old checkpoint")
+        self.call("migrate")
+        self.assertEqual(set(json.loads(self.state.read_text())), FIELDS)
 
-    def test_missing_and_duplicate(self):
-        self.begin()
-        self.call("complete", "SL-01", "--revision", 1, "--checkpoint", "CP-0", "--next", "bad", fail=True)
-        self.event("start", "SL-99", fail=True)
+    def test_resume_hint_cannot_infer_authorization(self):
+        self.state.write_text(json.dumps(dict(mode="standard", stage="review", status="in_progress",
+                                             approvals=[{"decision": "approved"}])))
+        self.assertFalse(self.call("resume")["implementation_authorized"])
 
-    def test_unfinished_slice(self):
-        self.begin()
-        self.event("start", "SL-01")
-        self.event("review", fail=True)
-
-    def test_stale_receipt_and_bad_marker(self):
-        self.begin()
-        self.call("checkpoint", "--checkpoint", "CP-0", "--revision", 1, "--next", "bad", fail=True)
-        self.call("checkpoint", "--checkpoint", "CP-2", "--revision", 1, "--next", "bad", fail=True)
-
-    def test_wait_and_block(self):
+    def test_reject_unrequested_fields_and_symlink(self):
         self.call("init", "T")
-        self.call("wait", "approve", "--revision", 0)
-        self.plan.write_bytes((REF / "task-templates/plan.md").read_bytes())
-        self.event("advance")
-        self.call("block", "no tool", "--revision", 2)
-        self.call("continue", "--revision", 3, "--next", "work", fail=True)
-        self.call("continue", "--revision", 3, "--next", "work", "--receipt", "reconciled")
-        self.event("start", "SL-01")
-        self.event("complete", "SL-01")
-        self.event("review", fail=True)
-
-    def test_corrupt(self):
-        for bad in ('{"revision": 1, "revision": 2}', '{"schema_version": 99}', 'invalid'):
-            self.state.write_text(bad)
-            self.call("status", fail=True)
+        self.call("update", "--patch", '{"history": []}', fail=True)
+        self.state.unlink()
+        target = self.home / "unrelated"
+        target.write_text("do not modify")
+        self.state.symlink_to(target)
+        self.call("migrate", fail=True)
+        self.assertEqual(target.read_text(), "do not modify")

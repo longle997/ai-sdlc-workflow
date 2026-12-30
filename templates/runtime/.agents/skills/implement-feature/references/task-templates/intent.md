@@ -1,6 +1,6 @@
 # Intent: [Outcome in the requester's words]
 
-Source — [Originator and request link, or unknown] · Revision 1 · Draft for review
+Source — [Originator and request link, or unknown] · Draft for review
 
 ## Problem
 
@@ -24,4 +24,4 @@ Source — [Originator and request link, or unknown] · Revision 1 · Draft for 
 
 <!-- Extended only. Preserve confirmed choices and concise B0–B3 and U0–U3/UNKNOWN reasoning with evidence.
 Use the original request as the source of intent. Leave technical solutions for later stages.
-Replace prompts and remove authoring comments. Preserve the original approval reference and index it in Part B when available. -->
+Replace prompts and remove authoring comments. Keep useful decisions in the document. -->

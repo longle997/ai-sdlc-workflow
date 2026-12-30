@@ -1,4 +1,4 @@
-# Setup coordinator — v2.24 · compact checkpoints and optional autonomous execution
+# Setup coordinator — v2.25 · lightweight resume and proportional approvals
 
 Use this instruction during fresh setup or explicitly approved configuration maintenance only. The native main agent owns the interview and performs approved actions; this is an instruction-driven wizard, not an executable installer, background service or new runtime agent. Daily workflows never launch setup automatically.
 

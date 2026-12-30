@@ -1,6 +1,6 @@
 # Spec: [Feature]
 
-Based on — [Approved intent revision and identity] · Revision 1 · Draft for review
+Based on — [Link to approved intent.md] · Draft for review
 
 ## Concerns and decisions
 
@@ -21,4 +21,4 @@ Based on — [Approved intent revision and identity] · Revision 1 · Draft for 
 <!-- Extended only. Account for all intent questions. Keep proposed behavior distinct from observed behavior.
 Escalate blocking conflicts to their owners before approval. Include material edge cases.
 Keep one authoritative AC list here. Save file paths, sequence and test commands for the plan.
-Remove prompts and authoring comments. Preserve the original approval reference and index it in Part B when available. -->
+Remove prompts and authoring comments. Keep useful decisions in the document. -->
