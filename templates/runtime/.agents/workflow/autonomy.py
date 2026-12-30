@@ -17,7 +17,7 @@ STATES = {
 }
 DISABLED = {"mode": "interactive"}
 BIND = ("project", "repository", "actor", "base", "policy_ref", "configuration", "task",
-        "plan", "brief", "approval_ref", "branch", "base_revision", "workflow_pin")
+        "approval_ref", "branch", "base_revision", "workflow_pin")  # Git base, not task text
 
 
 def check(ok, reason):
@@ -81,6 +81,11 @@ def gate(p, grant, now, action):
           "Scope drift")
     check(items(grant["acs"]) and all(re.fullmatch(r"AC-(?:0[1-9]|[1-9][0-9]+)", k) for k in grant["acs"]), "Missing ACs")
     check(items(grant["checks"]), "Missing checks")
+    # The trusted host establishes the user's actual authorized scope by
+    # reading current requirements and decisions. Do not compare plan/brief
+    # file bytes or legacy content identifiers.
+    check(now["acs"] == grant["acs"] and now["checks"] == grant["checks"],
+          "Reconcile changed acceptance criteria or required checks with the authorized scope")
     check(present(now["doctor_ref"]), "Missing Doctor evidence")
     for flag in ("human_gates_met", "approved", "current", "eligible", "dependencies_ready", "doctor_ready", "budget_ok",
                  "ordinary_change", "branch_safe", "reconciled", "no_pending_write", "running_allowed"):
@@ -97,7 +102,7 @@ def gate(p, grant, now, action):
         check(now["retries"] < p["max_retries"] and now["repairable"] is True and present(now["failure_ref"]),
               "Repair unavailable")
     if action == "resume":
-        check(now["event"] == "resume" and present(now["checkpoint_ref"]), "Missing recovery identity")
+        check(now["event"] == "resume", "Expected resume event")
     if action == "finish":
         check(now["event"] == "merged", "Verified merge event required")
     if action in ("build", "repair") + DELIVERY:

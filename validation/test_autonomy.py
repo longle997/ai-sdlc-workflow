@@ -14,7 +14,7 @@ def example():
     g = dict(project="Example", actor="builder", policy_ref="owner/1", task="example/app#12",
              repository="example/app", configuration="cfg1", workflow_pin="pin1", base="main",
              branch="feature/T-12", base_revision="base1", risk="low", ui="U0", paths=["src/date.py"],
-             plan="contract1", brief="brief1", approval_ref="approval1", acs=["AC-01"], checks=["unit"],
+             approval_ref="approval1", acs=["AC-01"], checks=["unit"],
              actions=list(contract.ACTIONS))
     f = dict(g, human_gates_met=True, doctor_ref="drill1", approved=True, approved_sections=["intent", "spec", "plan"], current=True,
              eligible=True, dependencies_ready=True, doctor_ready=True, budget_ok=True, ordinary_change=True,
@@ -34,6 +34,16 @@ class Gates(unittest.TestCase):
 
     def gate(self, action="commit"):
         return contract.gate(self.p, self.g, self.f, action)
+
+    def test_document_only_change_does_not_block_grant(self):
+        # Old host inputs may contain different doc markers; only trusted
+        # authorized scope and real proof matter to this gate.
+        self.g.update(plan="old-plan", brief="old-brief")
+        self.f.update(plan="edited-plan", brief="edited-brief")
+        self.assertEqual(self.gate()["decision"], "eligible")
+        self.f["acs"] = ["AC-02"]
+        with self.assertRaises(ValueError):
+            self.gate()
 
     def test_interactive_and_expired(self):
         for policy in [contract.DISABLED, dict(self.p, expires="2020-01-01T00:00:00Z"),
@@ -84,7 +94,7 @@ class Gates(unittest.TestCase):
         self.f.update(retries=2)
         with self.assertRaises(ValueError):
             self.gate("repair")
-        self.f.update(event="resume", checkpoint_ref="CP-04")
+        self.f.update(event="resume")
         self.gate("resume")
 
     def test_completion(self):

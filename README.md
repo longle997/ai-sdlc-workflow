@@ -1,6 +1,6 @@
-# AI Agent Workflow Setup v2.24
+# AI Agent Workflow Setup v2.25
 
-**Compact checkpoints and optional autonomous execution.** New feature tasks use [schema 2 and the local checkpoint helper](templates/runtime/.agents/skills/implement-feature/references/task-record.md#4-compact-state-schema-2). Keep schema 1 tasks on their original protocol. Interactive remains the default. An authorized host can validate a confirmed task against the [execution contract](templates/runtime/.agents/workflow/execution.md#autonomous-execution-contract) and reuse explicitly scoped grants. No trigger, autonomous merge or deployment is installed.
+**Lightweight resume and proportional approvals.** `state.json` is a 14-field resume checkpoint. Existing tasks can be resumed and simplified when record writes are authorized. Task documents contain the current intent, requirements and plan, using plain links. [Advance approval wins](templates/runtime/.agents/workflow/governance.md#proportional-work-and-ordered-approval-rules), small edits need no repeat decision, and only other material edits need additional approval. Initial implementation permission and separate delivery permissions remain required. Interactive is the default; opt-in autonomous execution still needs verified host authority and actual proof.
 
 **Complete fresh-install kit · Interactive setup and authentication · Skill composition · Onboarding documentation · Image-first UI redesign · Manual provider maintenance**
 
@@ -82,6 +82,8 @@ ai_agent_workflow_setup/
 │   ├── test_feature_formats.py
 │   ├── test_autonomy.py
 │   ├── test_checkpoint.py
+│   ├── test_proportional_edits.py
+│   ├── VALIDATION-v2.25.md
 │   ├── VALIDATION-v2.24.md
 │   ├── VALIDATION-v2.23.md
 │   ├── VALIDATION-v2.22.md
@@ -216,7 +218,7 @@ flowchart TD
 | Standard | Plan.md with requirements, acceptance criteria, implementation and checks; state.json | One plan approval (Stop 1), independent review |
 | Extended | Short intent.md, spec.md, plan.md; state.json | Approve intent → approve spec → approve plan (Stop 1); existing post-build evidence confirmation and independent review |
 
-New Quick/Standard use only plan.md and state.json; Extended uses all four records. Existing active records keep their original layout and approvals. All modes retain delivery gates. Quick is not permission to skip evidence or independent review. Delegate only where actual host capability and scope justify it; otherwise work inline and report missing independent-review capability. Before generating or editing application code, every write skill (`implement-feature` Build, `fix-bug` B3a, `refactor-code` R4, `enhance-ui` U4) applies the approved `minimal-code` provider (Ponytail or equivalent READY binding) or the local skip/reuse/smallest-change ladder; this is a pre-filter, not a replacement for execute providers. Never cut security, validation, accessibility, or required tests.
+New Quick/Standard use only plan.md and state.json; Extended uses all four records. Existing records use current documents and actual decisions; old state can be simplified with permission to write. All modes retain delivery gates. Quick is not permission to skip evidence or independent review. Delegate only where actual host capability and scope justify it; otherwise work inline and report missing independent-review capability. Before generating or editing application code, every write skill (`implement-feature` Build, `fix-bug` B3a, `refactor-code` R4, `enhance-ui` U4) applies the approved `minimal-code` provider (Ponytail or equivalent READY binding) or the local skip/reuse/smallest-change ladder; this is a pre-filter, not a replacement for execute providers. Never cut security, validation, accessibility, or required tests.
 
 ### Adaptive UI/UX workflow for features
 
@@ -239,11 +241,11 @@ The developer confirms one task folder and its mode-specific write grant. Quick/
 docs/development/APP-101/
 ├── intent.md    # WHY: goal, decisions, scope, constraints
 ├── spec.md      # WHAT: behavior, rules, acceptance criteria
-├── plan.md      # HOW: approved contract and mutable execution journal
-└── state.json   # STATUS: current progress and checkpoint references
+├── plan.md      # HOW: current plan and useful actual results
+└── state.json   # STATUS: lightweight resume checkpoint
 ```
 
-See the [task-record protocol](templates/runtime/.agents/skills/implement-feature/references/task-record.md) and templates for [simple plan](templates/runtime/.agents/skills/implement-feature/references/task-templates/plan-quick.md) (saved as plan.md), [intent](templates/runtime/.agents/skills/implement-feature/references/task-templates/intent.md), [spec](templates/runtime/.agents/skills/implement-feature/references/task-templates/spec.md), [plan](templates/runtime/.agents/skills/implement-feature/references/task-templates/plan.md) and [state](templates/runtime/.agents/skills/implement-feature/references/task-templates/state.json). Main agent is the single writer of state and journal; resume reconciles actual repository state, provider identities and approvals. Material changes invalidate affected approvals. Updating the journal alone does not invalidate the approved plan contract. Task records are evidence, not new authorization.
+See the [task-record protocol](templates/runtime/.agents/skills/implement-feature/references/task-record.md) and templates for [simple plan](templates/runtime/.agents/skills/implement-feature/references/task-templates/plan-quick.md) (saved as plan.md), [intent](templates/runtime/.agents/skills/implement-feature/references/task-templates/intent.md), [spec](templates/runtime/.agents/skills/implement-feature/references/task-templates/spec.md), [plan](templates/runtime/.agents/skills/implement-feature/references/task-templates/plan.md) and [state](templates/runtime/.agents/skills/implement-feature/references/task-templates/state.json). Main agent writes the checkpoint only when meaningful progress or the next action changes. The current documents are authoritative about their content. Follow the ordered approval rules; an edited ticket does not trigger dependent approvals. Resume uses actual work and user decisions, never authorizes actions by state alone.
 
 ### File-first feature review (v2.20)
 
@@ -255,11 +257,11 @@ Use the examples in [Anthropic’s AI-native SDLC playbook](https://claude.com/r
 | Spec | Use the trip time zone. AC-01 — When the traveler views another day, today's label remains visible and the selection stays put. Hide the label outside the trip. |
 | Plan | Update `src/dayPicker.tsx` and `tests/dayPicker.test.tsx`. Test the midnight boundary first, then render the label. Device time could select the wrong date. Verify AC-01 in two time zones and compare narrow and wide layouts. |
 
-Quick and Standard keep a single plan approval. Extended creates each next file only after the preceding approval. Send the file link, revision and decision request with any blocker. Keep the document in the file.
+Quick and Standard keep a single plan approval. Extended creates each next file only after the preceding approval. Send the file link and decision request with any blocker only when a new decision is actually needed. Keep the document in the file.
 
 `Plan ready: docs/development/APP-101/plan.md (r1). Approve this plan to start implementation?`
 
-State is machine-readable, not a routine human review document. Exact scope, authority, required checks, business/UI constraints and independent review remain mandatory. Approval binds the entire plan contract; the execution journal remains outside it. Existing active records are not automatically migrated. Token savings require measurement.
+State exists only for resume. It has no approval ledger, document identity or dependency tracking beyond plain IDs/links. For an approved URL-only edit, update the relevant files directly and report the result once. Real application changes still require scoped implementation permission, applicable tests, business/UI constraints and independent review. Existing state never blocks work by itself. Estimated token savings require measurement.
 
 ## 6. Other development workflows
 
@@ -359,7 +361,7 @@ Rules use stable IDs and explicit authority/status: CONFIRMED, OBSERVED, INFERRE
 | B2 | Interacting domains and relevant dependencies |
 | B3 | Core rules, permissions, ownership or critical invariants; authority/owner and proof |
 
-UNKNOWN is not B0. Business impact is independent of UI U0–U3 and technical Q/S/E; no new approval lifecycle. Feature intent references domain impact; spec maps rule IDs to ACs; plan binds guide and authority identities and proof, review checks preserved invariants. Bug, refactor, UI and explanation select relevant context; update-skills does not. Recommend targeted refresh when knowledge becomes stale, never silently edit shared guidance. Existing feature records/schema and historical release reports remain intact. No new mandatory provider, skill, tool or dependency.
+UNKNOWN is not B0. Business impact is independent of UI U0–U3 and technical Q/S/E; no new approval lifecycle. Feature intent references domain impact; spec maps rule IDs to ACs; plan links current guidance and defines proof, review checks preserved invariants. Bug, refactor, UI and explanation select relevant context; update-skills does not. Recommend targeted refresh when knowledge becomes stale, never silently edit shared guidance. Existing planning documents stay intact and old state can be simplified during an authorized resume. Historical release reports describe their own releases. No new mandatory provider, skill, tool or dependency.
 
 
 The kit does not ship a technology-specific best-practice catalog. Setup detects actual manifests, lockfiles, source, frameworks, versions, architecture and test commands; for greenfield projects it asks about intended technologies. It obtains only authorized applicable knowledge from approved official documentation and local policy, records provenance and version applicability, and generates concise project guidance. Reuse that guidance locally and propose targeted refreshes when the stack or policies change.
@@ -433,7 +435,7 @@ Upgrade mode proposes exact pins, dependency changes, adapter changes, affected 
 
 ## 11. Validation and readiness
 
-The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency, business-awareness, simplified feature planning, visual assurance/design fidelity and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.24.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
+The [setup validation procedure](setup/validation.md) includes interactive setup, authentication and interrupted-setup acceptance, host discovery, provider compatibility, scope/approval checks, test integrity, resume, read-only workflows, UI evidence and image-first review, composition, onboarding documentation, human-first feature artifact, adaptive UI impact, context-efficiency, business-awareness, simplified feature planning, visual assurance/design fidelity and maintenance evaluation cases. See [the latest package validation report](validation/VALIDATION-v2.25.md) and the [historical validation directory](validation/) for tests performed and limitations. No upstream skill is bundled or preinstalled. Exact upstream revisions, licenses and dependencies must be checked during approved setup. Native invocation, agent compliance, end-to-end upgrades, actual code quality and token savings are not established by static package validation.
 
 ## 12. Upstream sources and design principles
 
@@ -445,3 +447,15 @@ Keep the custom workflow layer focused on coordination, project context, governa
 
 ### Framework maintenance methodology
 Use [OpenAI skill-creator](https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md) for concise instruction design and [Anthropic skill-creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) for evaluation methodology, when exact versions/licenses/closures are approved and available to maintainers. Optional [Superpowers writing-skills](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md) is third-party and needs separate approval. These are maintenance references, not installed daily providers; no new registry entry or dependency. Existing executing-plans and subagent-driven-development bindings are unchanged; inspect their pinned compatibility before invoking. Preserve original validation reports in `validation/` cumulatively, append the new versioned report and link it from section 11. Older reports describe historical packages; relative links and file counts reflect their original versions.
+
+
+## Changelog
+
+### v2.25 — Simplify resume records and approval rules
+
+- Replace task state with 14 fields for resume only. Allow authorized old-state conversion without requiring old metadata to match.
+- Simplify intent, spec and both plan templates; use links and current content.
+- Respect advance permission first, allow small edits within existing write scope, and ask only about other material edits. Keep implementation, visual acceptance, delivery and setup permissions separate.
+- Keep source-of-truth runtime, tutor/onboarding, minimal-code, Graphify, provider maintenance, verification and independent review. Remove task-document checks from the optional autonomous validator; hosts must attest to actual authorized scope and current proof.
+
+See the [validation report](validation/VALIDATION-v2.25.md) for executed checks and limits. For downstream copies, re-sync the canonical `.agents/` files from the accepted v2.25 commit, regenerate host-native skill entries (including `.github/skills/` and `.cursor/skills/` where used), and update the AI SDLC workflow section in `AGENTS.md` and `copilot-instructions.md` with the new version and commit. Preserve project-specific rules, approved provider bindings and task documents. Do not overwrite custom settings or mass-convert task files.

@@ -1,18 +1,16 @@
 {
-  "schema_version": 2,
-  "revision": 0,
   "task_id": null,
-  "mode": "standard",
-  "stage": "plan",
+  "purpose": "",
+  "effective_mode": "standard",
+  "current_stage": "plan",
   "status": "in_progress",
-  "branch": null,
-  "approval_ref": null,
-  "checkpoint_ref": null,
-  "progress": {
-    "completed": [],
-    "current": null
-  },
-  "retries": 0,
-  "blocker": null,
-  "next_action": "Prepare plan"
+  "documents": {"plan": "plan.md"},
+  "planning_status": "pending",
+  "implementation_started": false,
+  "implementation_authorized": false,
+  "tests_status": "not_run",
+  "dependencies": [],
+  "blockers": [],
+  "next_action": "Prepare plan",
+  "notes": ""
 }
